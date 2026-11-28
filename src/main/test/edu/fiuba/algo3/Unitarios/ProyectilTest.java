@@ -4,6 +4,8 @@ import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.Visitante.Visitante.Disparo;
 import edu.fiuba.algo3.modelo.Visitante.Visitante.Proyectil;
+import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
+import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
@@ -11,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ProyectilTest {
 
