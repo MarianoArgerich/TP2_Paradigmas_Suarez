@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.Visitante.SegundoVisitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones;
 
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
@@ -10,7 +10,7 @@ import edu.fiuba.algo3.modelo.excepciones.NoSePuedeDeshacerMovimiento;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 
-public class DeshacerMovimientoDesdeCasilla extends SegundoVisitante {
+public class DeshacerMovimientoDesdeCasilla extends VisitanteDeAcciones {
 
     private final Casilla casillaActual;
     private final Tablero tablero;

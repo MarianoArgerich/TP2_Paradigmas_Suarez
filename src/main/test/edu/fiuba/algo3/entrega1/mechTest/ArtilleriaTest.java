@@ -2,7 +2,10 @@ package edu.fiuba.algo3.entrega1.mechTest;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
+import edu.fiuba.algo3.modelo.direccion.Abajo;
+import edu.fiuba.algo3.modelo.direccion.Arriba;
+import edu.fiuba.algo3.modelo.direccion.Derecha;
+import edu.fiuba.algo3.modelo.direccion.Izquierda;
 import edu.fiuba.algo3.modelo.excepciones.DistanciaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
@@ -67,7 +70,6 @@ public class ArtilleriaTest {
 
     }
 
-    /* TODO: Refactorizar sin usar tablero.unidadEstaEn(posicion)
     @Test
     public void testArtilleriaAtacaALaCasillaObjetivoYLaEmpujaHaciaAfueraALasUnidadesDeLas4CasillasAdyacentes() {
 
@@ -185,5 +187,5 @@ public class ArtilleriaTest {
         assertTrue(tablero.unidadEstaEn(vekArriba, posicionFinalEsperada));
 
     }
-    */
+
 }

@@ -2,7 +2,7 @@ package edu.fiuba.algo3.entrega2.mech;
 
 import edu.fiuba.algo3.TableroTestFactory; // Ajustá el paquete/nombre si la dejaste como TableroFactory
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Empuje;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Empuje;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Agua;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.direccion.Arriba;

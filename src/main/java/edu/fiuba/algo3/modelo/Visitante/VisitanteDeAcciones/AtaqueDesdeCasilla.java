@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.Visitante.SegundoVisitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
@@ -10,7 +10,7 @@ import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 
-public class AtaqueDesdeCasilla extends SegundoVisitante {
+public class AtaqueDesdeCasilla extends VisitanteDeAcciones {
     private final Posicion origen;
     private final Posicion objetivo;
     private final Tablero tablero;

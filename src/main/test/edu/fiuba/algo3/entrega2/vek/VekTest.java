@@ -5,7 +5,7 @@ import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.Turno.Fases.FaseEmergencia;
 import edu.fiuba.algo3.modelo.Turno.Fases.FaseResolucion;
 import edu.fiuba.algo3.modelo.Turno.Fases.FaseVek;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Empuje;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Empuje;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Acido;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Agua;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;

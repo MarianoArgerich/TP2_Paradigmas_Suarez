@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.Visitante.Visitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
@@ -8,7 +8,7 @@ import edu.fiuba.algo3.modelo.casillas.obstaculo.Destruible;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
-public class DanioPorColision extends Visitante {
+public class DanioPorColision extends VisitanteDeTablero {
 
     @Override
     public void visitar(Unidad unidad, Terreno terreno, Casilla casillaActual, Tablero tablero) {

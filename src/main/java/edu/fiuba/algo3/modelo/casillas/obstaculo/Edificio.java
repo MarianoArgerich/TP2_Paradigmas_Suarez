@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.modelo.casillas.obstaculo;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.SegundoVisitante;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 
@@ -15,7 +15,7 @@ public class Edificio extends Destruible {
 
 
     @Override
-    public void aceptar(SegundoVisitante visitante) {
+    public void aceptar(VisitanteDeAcciones visitante) {
         visitante.visitar(this);
     }
 

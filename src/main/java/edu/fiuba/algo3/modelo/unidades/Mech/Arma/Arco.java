@@ -1,12 +1,10 @@
 package edu.fiuba.algo3.modelo.unidades.Mech.Arma;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Disparo;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Empuje;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Disparo;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Empuje;
 import edu.fiuba.algo3.modelo.direccion.*;
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
-import edu.fiuba.algo3.modelo.unidades.Vek.Ataque.DisparoAcido;
 
 import java.util.List;
 

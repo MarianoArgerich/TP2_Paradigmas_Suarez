@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.Visitante.SegundoVisitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
@@ -6,7 +6,7 @@ import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 
 import java.util.List;
 
-public class EjecutarTurnoVek extends SegundoVisitante{
+public class EjecutarTurnoVek extends VisitanteDeAcciones{
 
     private final Posicion posicionActual;
     private final Tablero tablero;

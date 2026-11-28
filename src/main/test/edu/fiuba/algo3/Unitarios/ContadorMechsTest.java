@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.Unitarios;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.ContadorMechs;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContadorMechs;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;

@@ -3,7 +3,7 @@ package edu.fiuba.algo3.Unitarios;
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.MoverDesdeCasilla;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.MoverDesdeCasilla;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;

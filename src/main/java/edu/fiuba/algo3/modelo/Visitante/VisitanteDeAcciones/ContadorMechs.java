@@ -1,8 +1,8 @@
-package edu.fiuba.algo3.modelo.Visitante.SegundoVisitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones;
 
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 
-public class ContadorMechs extends SegundoVisitante{
+public class ContadorMechs extends VisitanteDeAcciones{
 
     private int cantidad = 0;
 

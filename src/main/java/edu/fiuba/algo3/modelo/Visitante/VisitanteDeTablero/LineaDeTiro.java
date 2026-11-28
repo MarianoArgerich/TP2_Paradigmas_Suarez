@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.Visitante.Visitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
@@ -13,7 +13,7 @@ import edu.fiuba.algo3.modelo.unidades.Unidad;
 import java.util.ArrayList;
 import java.util.List;
 
-public class LineaDeTiro extends Visitante {
+public class LineaDeTiro extends VisitanteDeTablero {
     private final Direccion direccion;
     private Posicion posicionActual;
     private final List<Posicion> casillasValidas = new ArrayList<>();

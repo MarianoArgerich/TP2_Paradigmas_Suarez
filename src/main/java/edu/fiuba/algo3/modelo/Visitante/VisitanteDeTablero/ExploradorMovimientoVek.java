@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.Visitante.Visitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
@@ -14,7 +14,7 @@ import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 
 import java.util.List;
 
-public class ExploradorMovimientoVek extends Visitante {
+public class ExploradorMovimientoVek extends VisitanteDeTablero {
     private final Vek vek;
     private final Posicion origen;
     private final Direccion direccion;

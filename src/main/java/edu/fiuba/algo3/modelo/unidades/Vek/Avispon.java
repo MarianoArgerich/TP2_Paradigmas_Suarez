@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.modelo.unidades.Vek;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.ExploradorMovimientoVek;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.ExploradorMovimientoVek;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
 

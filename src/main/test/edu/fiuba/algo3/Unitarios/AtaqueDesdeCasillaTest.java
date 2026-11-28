@@ -3,7 +3,7 @@ package edu.fiuba.algo3.Unitarios;
 import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.AtaqueDesdeCasilla;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.AtaqueDesdeCasilla;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Agua;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Suelo;

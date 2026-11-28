@@ -4,9 +4,10 @@ package edu.fiuba.algo3.modelo.Tablero;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.EmergenciaAnunciada;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.SinEmergencia;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.AparicionVek;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.ContadorMechs;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.SegundoVisitante;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.*;
+
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContadorMechs;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.VisitanteDeTablero;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
 import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
@@ -34,7 +35,7 @@ public class Tablero {
         this.redElectrica = new RedElectrica();
     }
 
-    public void aplicarEfecto(Posicion posicion, Visitante visitante){
+    public void aplicarEfecto(Posicion posicion, VisitanteDeTablero visitante){
         try {
             casillaEn(posicion).aceptar(visitante, this);
         } catch (CasillaInvalidaException e){
@@ -170,7 +171,7 @@ public class Tablero {
         return posiciones;
     }
 
-    public void aplicarEnOcupante(Posicion posicion, SegundoVisitante visitante) {
+    public void aplicarEnOcupante(Posicion posicion, VisitanteDeAcciones visitante) {
         try {
             casillaEn(posicion).aceptar(visitante);
         } catch (CasillaInvalidaException e){

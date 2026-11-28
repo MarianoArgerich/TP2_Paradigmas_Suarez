@@ -1,7 +1,8 @@
 package edu.fiuba.algo3.modelo.unidades.Vek.IA.Regla;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.SegundoVisitante;
+
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
 import edu.fiuba.algo3.modelo.posicion.Desplazamiento;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
@@ -12,7 +13,7 @@ import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 
 import java.util.List;
 
-public abstract class ReglaAtacar extends SegundoVisitante implements ReglaIA {
+public abstract class ReglaAtacar extends VisitanteDeAcciones implements ReglaIA {
 
     private Desplazamiento desplazamientoActual;
     private Posicion objetivoActual;

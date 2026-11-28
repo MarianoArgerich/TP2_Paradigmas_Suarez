@@ -2,7 +2,7 @@ package edu.fiuba.algo3.Unitarios;
 
 import edu.fiuba.algo3.modelo.Ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.ImpactoDeEmpuje;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.ImpactoDeEmpuje;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;

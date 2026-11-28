@@ -1,4 +1,4 @@
- package edu.fiuba.algo3.modelo.Visitante.Visitante;
+ package edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
@@ -7,7 +7,7 @@ import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
-public class DesplazamientoUnidad extends Visitante {
+public class DesplazamientoUnidad extends VisitanteDeTablero {
     private final Casilla origen;
     private final Unidad unidad;
     private final Direccion direccion;

@@ -2,8 +2,8 @@ package edu.fiuba.algo3.Unitarios;
 
 import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Disparo;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Proyectil;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Disparo;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Proyectil;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
@@ -56,5 +56,40 @@ public class ProyectilTest {
         tablero.aplicarEfecto(new Posicion(1, 0), new Proyectil(new Derecha(), new Disparo(1)));
 
         assertTrue(mechAtras.suVidaEsIgualA(3));
+    }
+
+    @Test
+    public void proyectilImpactaEnEdificioSinAlcanzarLaUnidadPosteriorDaniaElEdificio() {
+        Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(1, 0), new Edificio());
+        Mech mech = combate();
+        tablero.colocarUnidad(new Posicion(2, 0), mech);
+        int energia = tablero.getEnergia();
+
+        tablero.aplicarEfecto(new Posicion(0, 0), new Proyectil(new Derecha(), new Disparo(1)));
+
+        assertEquals(energia - 1, tablero.getEnergia());
+    }
+
+    @Test
+    public void proyectilImpactaEnEdificioSinAlcanzarLaUnidadPosteriorNoAlcanzaLaUnidadPosterior() {
+        Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(1, 0), new Edificio());
+        Mech mech = combate();
+        tablero.colocarUnidad(new Posicion(2, 0), mech);
+        int energia = tablero.getEnergia();
+
+        tablero.aplicarEfecto(new Posicion(0, 0), new Proyectil(new Derecha(), new Disparo(1)));
+
+        assertTrue(mech.suVidaEsIgualA(3));
+    }
+
+    @Test
+    public void proyectilSeDetieneEnUnaMontaniaSinAlcanzarLaUnidadPosterior() {
+        Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(1, 0), new Montania());
+        Mech mech = combate();
+        tablero.colocarUnidad(new Posicion(2, 0), mech);
+
+        tablero.aplicarEfecto(new Posicion(0, 0), new Proyectil(new Derecha(), new Disparo(1)));
+
+        assertTrue(mech.suVidaEsIgualA(3));
     }
 }

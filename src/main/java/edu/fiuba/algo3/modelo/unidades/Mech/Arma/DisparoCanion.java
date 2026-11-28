@@ -1,10 +1,9 @@
 package edu.fiuba.algo3.modelo.unidades.Mech.Arma;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Golpe;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Proyectil;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Golpe;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Proyectil;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 
 public class DisparoCanion extends Arma {

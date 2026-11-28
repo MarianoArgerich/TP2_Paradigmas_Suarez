@@ -1,7 +1,8 @@
 package edu.fiuba.algo3.modelo.unidades.Mech;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.SegundoVisitante;
+
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
@@ -73,7 +74,7 @@ public class Mech extends Unidad implements DeshaceMovimiento, Atacante {
     }
 
     @Override
-    public void aceptar(SegundoVisitante visitante) {
+    public void aceptar(VisitanteDeAcciones visitante) {
         visitante.visitar(this);
     }
 

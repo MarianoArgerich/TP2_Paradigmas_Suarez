@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.modelo.Visitante.Visitante;
+package edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
@@ -9,7 +9,7 @@ import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 
-public class ImpactoDeEmpuje extends Visitante {
+public class ImpactoDeEmpuje extends VisitanteDeTablero {
     private final Casilla origen;
 
     public ImpactoDeEmpuje(Casilla origen) {

@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.Unitarios;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.EjecutarTurnoVek;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.EjecutarTurnoVek;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;

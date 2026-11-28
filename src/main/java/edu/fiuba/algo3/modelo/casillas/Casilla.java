@@ -2,8 +2,8 @@ package edu.fiuba.algo3.modelo.casillas;
 import edu.fiuba.algo3.modelo.Ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.*;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Visitante;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.*;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.VisitanteDeTablero;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Suelo;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
@@ -28,11 +28,11 @@ public class Casilla {
         this.ocupante = new SinOcupante();
     }
 
-    public void aceptar(Visitante visitante, Tablero tablero){
+    public void aceptar(VisitanteDeTablero visitante, Tablero tablero){
         this.ocupante.aceptar(visitante, terreno, this, tablero);
     }
 
-    public void aceptar(SegundoVisitante visitante){
+    public void aceptar(VisitanteDeAcciones visitante){
         this.ocupante.aceptar(visitante);
     }
 
@@ -69,7 +69,7 @@ public class Casilla {
     }
 
     public void ejecutarAtaque(Posicion objetivo, Tablero tablero) {
-        SegundoVisitante ataque = new AtaqueDesdeCasilla(
+        VisitanteDeAcciones ataque = new AtaqueDesdeCasilla(
                 this.posicion,
                 objetivo,
                 tablero,
@@ -80,7 +80,7 @@ public class Casilla {
     }
 
     public void deshacerMovimientoOcupante(Tablero tablero) {
-        SegundoVisitante deshacer = new DeshacerMovimientoDesdeCasilla(
+        VisitanteDeAcciones deshacer = new DeshacerMovimientoDesdeCasilla(
                 this,
                 tablero
         );
@@ -89,7 +89,7 @@ public class Casilla {
     }
 
     public void moverOcupante(Direccion direccion, int distancia, Tablero tablero) {
-        SegundoVisitante movimiento = new MoverDesdeCasilla(
+        VisitanteDeAcciones movimiento = new MoverDesdeCasilla(
                 this,
                 direccion,
                 distancia,

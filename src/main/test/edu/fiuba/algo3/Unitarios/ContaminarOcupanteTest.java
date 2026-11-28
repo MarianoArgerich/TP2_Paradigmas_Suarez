@@ -1,14 +1,13 @@
 package edu.fiuba.algo3.Unitarios;
 
 import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.ContaminarOcupante;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContaminarOcupante;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
-import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
