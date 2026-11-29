@@ -58,4 +58,20 @@ public class Juego {
     public EstadoJuego getEstado() {
         return this.estado;
     }
+
+    /*
+    public void jugar() {
+        turnosTotales = 5;
+        for (int i = 0; i < this.turnosTotales; i++) {
+            this.turnoActual++;
+            this.tablero.mostrarTablero();
+            this.turno.ejecutarTurno(); Inicia en la fase Vek y termina en la Emergencia.
+            if(this.condicionDeVictoria){
+                return this.evaluarFinDePartida();
+            }
+        }
+        return this.evaluarFinDePartida(); Devuelve el estado del juego al finalizar, si gano el jugador o gano el vek
+    }
+    * */
 }
+
