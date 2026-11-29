@@ -32,10 +32,10 @@ public class Movido implements Estado {
     public void deshacerMovimiento(Mech mech, Casilla casillaActual, Tablero tablero) {
         try {
             tablero.transferirOcupanteA(casillaActual, this.posicionAnterior);
-            mech.salirDeAcido();
-            mech.cambiarEstado(new MovimientoDeshecho());
         } catch (CasillaInvalidaException e) {
             throw new NoSePuedeDeshacerMovimiento("No se puede colocar la unidad en una casilla ocupada");
         }
+        mech.salirDeAcido();
+        mech.cambiarEstado(new MovimientoDeshecho());
     }
 }

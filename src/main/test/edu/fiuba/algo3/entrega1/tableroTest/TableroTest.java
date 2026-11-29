@@ -3,12 +3,14 @@ package edu.fiuba.algo3.entrega1.tableroTest;
 import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Suelo;
+import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
 import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TableroTest {
@@ -27,8 +29,10 @@ public class TableroTest {
         }
 
         Mech mechFuera = combate();
-        tablero.colocarUnidad(new Posicion(8, 0), mechFuera);
-        assertFalse(tablero.unidadEstaEn(mechFuera, new Posicion(8, 0)));
+        Posicion posicionFuera = new Posicion(8, 0);
+        assertThrows(CasillaInvalidaException.class,
+                () -> tablero.colocarUnidad(posicionFuera, mechFuera));
+        assertFalse(tablero.unidadEstaEn(mechFuera, posicionFuera));
     }
 
     @Test

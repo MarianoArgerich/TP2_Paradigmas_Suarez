@@ -2,6 +2,7 @@ package edu.fiuba.algo3.Unitarios.Tablero;
 
 import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
+import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TableroTest {
@@ -32,12 +34,12 @@ public class TableroTest {
     }
 
     @Test
-    public void tableroIgnoraColocarUnidadEnPosicionInexistente() {
+    public void tableroLanzaExcepcionAlColocarUnidadEnPosicionInexistente() {
         Posicion posicionFuera = new Posicion(8, 8);
         Mech mech = combate();
 
-        tablero.colocarUnidad(posicionFuera, mech);
-
+        assertThrows(CasillaInvalidaException.class,
+                () -> tablero.colocarUnidad(posicionFuera, mech));
         assertFalse(tablero.unidadEstaEn(mech, posicionFuera));
     }
 }

@@ -35,56 +35,48 @@ public class Tablero {
         this.redElectrica = new RedElectrica();
     }
 
-    public void aplicarEfecto(Posicion posicion, VisitanteDeTablero visitante){
+    public void aplicarEfecto(Posicion posicion, VisitanteDeTablero visitante) {
+        Casilla casilla;
         try {
-            casillaEn(posicion).aceptar(visitante, this);
-        } catch (CasillaInvalidaException e){
+            casilla = casillaEn(posicion);
+        } catch (CasillaInvalidaException e) {
+            return;
         }
+        casilla.aceptar(visitante, this);
     }
 
     private Casilla casillaEn(Posicion posicion) {
-        return casillas.stream()
-                .filter(casilla -> casilla.estaEn(posicion))
-                .findFirst()
-                .orElseThrow(() -> new CasillaInvalidaException("No se encontro la casilla con esa posicion"));
+        for (Casilla casilla : casillas) {
+            if (casilla.estaEn(posicion)) {
+                return casilla;
+            }
+        }
+        throw new CasillaInvalidaException("No se encontro la casilla con esa posicion");
     }
 
-    public void transferirOcupanteA(Casilla origen, Posicion destino){
-        try {
-            origen.transferirOcupanteA(casillaEn(destino));
-        }
-        catch (CasillaInvalidaException e){}
+    public void transferirOcupanteA(Casilla origen, Posicion destino) {
+        origen.transferirOcupanteA(casillaEn(destino));
     }
 
     public void colocarUnidad(Posicion posicion, Unidad unidad) {
-        try {
-            casillaEn(posicion).colocarOcupante(unidad);
-        }catch (CasillaInvalidaException e){
-        }
+        casillaEn(posicion).colocarOcupante(unidad);
     }
 
-    public void mover(Posicion origen, Direccion direccion, int distancia){
-        try {
-            casillaEn(origen).moverOcupante(direccion, distancia, this);
-        }
-        catch (CasillaInvalidaException e){
-        }
+    public void mover(Posicion origen, Direccion direccion, int distancia) {
+        casillaEn(origen).moverOcupante(direccion, distancia, this);
     }
 
     public void atacar(Posicion origen, Posicion objetivo) {
-        try {
-            casillaEn(origen).ejecutarAtaque(objetivo, this);
-        }
-        catch (CasillaInvalidaException e){
-        }
+        casillaEn(origen).ejecutarAtaque(objetivo, this);
     }
 
     public boolean unidadEstaEn(Unidad unidad, Posicion posicion) {
-        try {
-            return casillaEn(posicion).tieneUnidad(unidad);
-        } catch (CasillaInvalidaException e){
-            return false;
+        for (Casilla casilla : casillas) {
+            if (casilla.estaEn(posicion) && casilla.tieneUnidad(unidad)) {
+                return true;
+            }
         }
+        return false;
     }
 
     public void anunciarAtaque(Vek atacante, Direccion direccion) {
@@ -93,11 +85,7 @@ public class Tablero {
     }
 
     public void deshacerMovimiento(Posicion posicionActual) {
-        try {
-            casillaEn(posicionActual).deshacerMovimientoOcupante(this);
-        }
-        catch (CasillaInvalidaException e){
-        }
+        casillaEn(posicionActual).deshacerMovimientoOcupante(this);
     }
 
     public void reducirRedElectrica() {
@@ -119,20 +107,12 @@ public class Tablero {
         ataquesAnunciados.clear();
     }
 
-    private Casilla casillaDe(Unidad unidad) {
-        return casillas.stream()
-                .filter(casilla -> casilla.tieneUnidad(unidad))
-                .findFirst()
-                .orElseThrow(() -> new CasillaInvalidaException("No se encontro la casilla con esa unidad"));
-    }
-
-
-
     public void ejecutarAtaqueVek(Vek atacante, Direccion direccion) {
-        try {
-            casillaDe(atacante).ejecutarAtaqueVek(atacante, direccion, this);
-        }
-        catch (CasillaInvalidaException e){
+        for (Casilla casilla : casillas) {
+            if (casilla.tieneUnidad(atacante)) {
+                casilla.ejecutarAtaqueVek(atacante, direccion, this);
+                return;
+            }
         }
     }
 
@@ -148,19 +128,17 @@ public class Tablero {
         }
         Collections.shuffle(candidatas, new Random());
 
-        try {
-            casillaEn(candidatas.get(0)).validarEmergencia();
-            this.emergenciaActual = new EmergenciaAnunciada(candidatas.get(0), vek);
-        }
-        catch (CasillaInvalidaException e){
-        }
+        casillaEn(candidatas.get(0)).validarEmergencia();
+        this.emergenciaActual = new EmergenciaAnunciada(candidatas.get(0), vek);
     }
 
     public void anunciarEmergencia(Posicion posicion, Vek vek) {
         try {
             casillaEn(posicion).validarEmergencia();
-            this.emergenciaActual = new EmergenciaAnunciada(posicion, vek);
-        } catch (CasillaInvalidaException e) {}
+        } catch (CasillaInvalidaException e) {
+            return;
+        }
+        this.emergenciaActual = new EmergenciaAnunciada(posicion, vek);
     }
 
     public List<Posicion> obtenerPosicionesDisponiblesParaEmergencia(){
@@ -172,10 +150,13 @@ public class Tablero {
     }
 
     public void aplicarEnOcupante(Posicion posicion, VisitanteDeAcciones visitante) {
+        Casilla casilla;
         try {
-            casillaEn(posicion).aceptar(visitante);
-        } catch (CasillaInvalidaException e){
+            casilla = casillaEn(posicion);
+        } catch (CasillaInvalidaException e) {
+            return;
         }
+        casilla.aceptar(visitante);
     }
 
     //se usa pa los test, NO BORRAR
@@ -184,13 +165,13 @@ public class Tablero {
     }
 
     //se usa SOLO PARA LOS TESTS, NO BORRAR
-     public boolean vekAmenazaEnDireccion(Vek atacante, Direccion direccion, Posicion posicionObjetivo) {
-        try {
-            return casillaDe(atacante).amenazaPosicion(atacante, direccion, posicionObjetivo, this);
+    public boolean vekAmenazaEnDireccion(Vek atacante, Direccion direccion, Posicion posicionObjetivo) {
+        for (Casilla casilla : casillas) {
+            if (casilla.tieneUnidad(atacante)) {
+                return casilla.amenazaPosicion(atacante, direccion, posicionObjetivo, this);
+            }
         }
-        catch (CasillaInvalidaException e){
-            return false;
-        }
+        return false;
     }
 
 

@@ -72,6 +72,6 @@ public class Juego {
         }
         return this.evaluarFinDePartida(); Devuelve el estado del juego al finalizar, si gano el jugador o gano el vek
     }
-    * */
+     */
 }
 
