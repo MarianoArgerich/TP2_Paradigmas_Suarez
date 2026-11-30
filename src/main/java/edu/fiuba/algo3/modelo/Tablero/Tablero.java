@@ -210,4 +210,8 @@ public class Tablero {
         }
         return contador.cantidad();
     }
+
+    public Casilla getCasilla(Posicion posicion) {
+        return this.casillaEn(posicion);
+    }
 }

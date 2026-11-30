@@ -19,6 +19,10 @@ public class ContaminadoPorLuciernaga implements EstadoContaminacion {
         unidad.aplicarDanio(danio * 2, casillaActual);
     }
 
+    @Override
+    public boolean estaContaminado() {
+        return true;
+    }
 
 
 }

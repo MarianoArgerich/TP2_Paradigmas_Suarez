@@ -112,4 +112,16 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
     }
 
     public void verificarAtaqueEnAgua() {}
+
+    public int getVidaActual() {
+        return vidaActual;
+    }
+
+    public int getVidaMax() {
+        return vidaMax;
+    }
+
+    public boolean estaContaminada() {
+        return this.estadoContaminacion.estaContaminado();
+    }
 }

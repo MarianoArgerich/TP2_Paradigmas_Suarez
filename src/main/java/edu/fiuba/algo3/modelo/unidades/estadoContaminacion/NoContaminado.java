@@ -22,5 +22,10 @@ public class NoContaminado implements EstadoContaminacion{
         unidad.aplicarDanio(danio, casillaActual);
     }
 
+    @Override
+    public boolean estaContaminado() {
+        return false;
+    }
+
 
 }

@@ -59,6 +59,22 @@ public class Juego {
         return this.estado;
     }
 
+    public Tablero getTablero() {
+        return this.tablero;
+    }
+
+    public int getTurnoActual() {
+        return this.turnoActual;
+    }
+
+    public int getTurnosTotales() {
+        return this.turnosTotales;
+    }
+
+    public String getNombreFase() {
+        return this.turno.getNombreFase();
+    }
+
     /*
     public void jugar() {
         turnosTotales = 5;

@@ -129,4 +129,16 @@ public class Casilla {
     public void reiniciarTurnoMech() {
         this.ocupante.aceptar(new ReiniciarTurnoMech());
     }
+
+    public Posicion getPosicion() {
+        return posicion;
+    }
+
+    public Terreno getTerreno() {
+        return terreno;
+    }
+
+    public Ocupante getOcupante() {
+        return ocupante;
+    }
 }

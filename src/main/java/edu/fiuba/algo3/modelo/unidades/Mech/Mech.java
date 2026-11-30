@@ -81,4 +81,8 @@ public class Mech extends Unidad implements DeshaceMovimiento, Atacante {
     public void reiniciarTurno() {
         this.estado = new InicioTurno();
     }
+
+    public Arma getArma() {
+        return arma;
+    }
 }
