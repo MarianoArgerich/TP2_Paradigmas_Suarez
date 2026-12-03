@@ -8,10 +8,10 @@ import edu.fiuba.algo3.modelo.casillas.Terreno.Agua;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GeneradorEmergenciasFijoTest {
@@ -61,7 +61,7 @@ public class GeneradorEmergenciasFijoTest {
     @Test
     public void testGenerarSobreUnaCasillaConUnidadAnunciaLaEmergenciaParaBloquearla() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(POSICION, combate());
+        tablero.colocarUnidad(POSICION, new FabricaCombate().crear());
 
         new GeneradorEmergenciasFijo(POSICION, new Saltador()).generarEn(tablero);
 

@@ -6,10 +6,10 @@ import edu.fiuba.algo3.modelo.direccion.Arriba;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.posicion.Desplazamiento;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -42,7 +42,7 @@ public class DesplazamientoTest {
     public void testAplicarEnMueveLaUnidadEnElTableroCuandoLaDistanciaEsMayorACero() {
         Tablero tablero = TableroTestFactory.crearVacio();
         Posicion origen = new Posicion(2, 2);
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(origen, mech);
 
         Desplazamiento desplazamiento = new Desplazamiento(origen, new Arriba(), 2);
@@ -55,7 +55,7 @@ public class DesplazamientoTest {
     public void aplicarEnSinMoverDejaLaUnidadEnSuLugar() {
         Tablero tablero = TableroTestFactory.crearVacio();
         Posicion origen = new Posicion(2, 2);
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(origen, mech);
 
         Desplazamiento.sinMover(origen).aplicarEn(tablero);

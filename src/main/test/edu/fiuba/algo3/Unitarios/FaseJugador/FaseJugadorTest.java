@@ -14,10 +14,10 @@ import edu.fiuba.algo3.modelo.excepciones.DistanciaInvalidaException;
 import edu.fiuba.algo3.modelo.excepciones.NoSePuedeDeshacerMovimiento;
 import edu.fiuba.algo3.modelo.excepciones.YaSeMovioException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FaseJugadorTest {
@@ -25,7 +25,7 @@ public class FaseJugadorTest {
     @Test
     public void testMoverDesplazaAlMechEnLaDireccionIndicada() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 2), mech);
 
         new FaseJugador().mover(tablero, new Posicion(2, 2), new Derecha(), 2);
@@ -36,7 +36,7 @@ public class FaseJugadorTest {
     @Test
     public void testMoverMasAllaDelRangoDelMechLanzaExcepcionYNoLoMueve() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(0, 0), mech);
 
         assertThrows(DistanciaInvalidaException.class,
@@ -47,7 +47,7 @@ public class FaseJugadorTest {
     @Test
     public void testMoverDosVecesAlMismoMechLanzaYaSeMovio() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
         FaseJugador fase = new FaseJugador();
 
         fase.mover(tablero, new Posicion(2, 2), new Derecha(), 1);
@@ -59,7 +59,7 @@ public class FaseJugadorTest {
     @Test
     public void testAtacarEjecutaElArmaDelMechSobreElObjetivo() {
         Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(3, 3), new Edificio());
-        tablero.colocarUnidad(new Posicion(3, 2), combate());
+        tablero.colocarUnidad(new Posicion(3, 2), new FabricaCombate().crear());
 
         new FaseJugador().atacar(tablero, new Posicion(3, 2), new Posicion(3, 3));
 
@@ -69,7 +69,7 @@ public class FaseJugadorTest {
     @Test
     public void testDeshacerMovimientoDevuelveAlMechASuPosicionAnterior() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 2), mech);
         FaseJugador fase = new FaseJugador();
 
@@ -82,7 +82,7 @@ public class FaseJugadorTest {
     @Test
     public void testDeshacerMovimientoSinHaberMovidoAlMechLanzaExcepcion() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
 
         assertThrows(NoSePuedeDeshacerMovimiento.class,
                 () -> new FaseJugador().deshacerMovimiento(tablero, new Posicion(2, 2)));
@@ -100,7 +100,7 @@ public class FaseJugadorTest {
     @Test
     public void testAvanzarNoModificaElTablero() {
         Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(3, 3), new Edificio());
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(3, 2), mech);
 
         new FaseJugador().avanzar(tablero);
@@ -112,7 +112,7 @@ public class FaseJugadorTest {
     @Test
     public void testAlFinalizarNoEvaluaElFinDePartida() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(0, 0), combate());
+        tablero.colocarUnidad(new Posicion(0, 0), new FabricaCombate().crear());
         Juego juego = new Juego(tablero, new Turno(tablero), 1);
 
         new FaseJugador().alFinalizar(juego);

@@ -4,13 +4,13 @@ import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class RedElectricaTest {
@@ -22,7 +22,7 @@ public class RedElectricaTest {
 
     @BeforeEach
     public void setUp() {
-        combate = combate();
+        combate = new FabricaCombate().crear();
         posicionMech = new Posicion(2, 2);
         posicionEdificio = new Posicion(2, 3);
         tablero = TableroTestFactory.crearConOcupanteEn(posicionEdificio, new Edificio());
@@ -67,7 +67,7 @@ public class RedElectricaTest {
 
     @Test
     public void testAtacarUnEdificioPreviamenteDestruidoNoReduceLaEnergia() {
-        Mech mech2 = combate();
+        Mech mech2 = new FabricaCombate().crear();
         Posicion posicionMech2 = new Posicion(3, 3);
         tablero.colocarUnidad(posicionMech, combate);
         tablero.colocarUnidad(posicionMech2, mech2);
@@ -82,7 +82,7 @@ public class RedElectricaTest {
     public void testAtacarDosEdificiosEnElMismoTurnoReduceLaEnergiaEn2() {
         Posicion posicionEdificio2 = new Posicion(3, 2);
         Posicion posicionMech2 = new Posicion(3, 3);
-        Mech mech2 = combate();
+        Mech mech2 = new FabricaCombate().crear();
 
         tablero = TableroTestFactory.iniciar()
                 .conOcupanteEn(posicionEdificio, new Edificio())
@@ -120,7 +120,7 @@ public class RedElectricaTest {
 
         for (int i = 0; i < 5; i++) {
             Posicion origen = new Posicion(i, 0);
-            tablero.colocarUnidad(origen, combate());
+            tablero.colocarUnidad(origen, new FabricaCombate().crear());
             tablero.atacar(origen, new Posicion(i, 1));
         }
 

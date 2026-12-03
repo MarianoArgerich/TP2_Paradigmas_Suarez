@@ -14,13 +14,13 @@ import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Finalizado;
 import edu.fiuba.algo3.modelo.unidades.Mech.Estado.InicioTurno;
 import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Movido;
 import edu.fiuba.algo3.modelo.unidades.Mech.Estado.MovimientoDeshecho;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -30,7 +30,7 @@ public class EstadoMechTest {
     public void testEstadoInicioTurnoPermiteMover() {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(0, 1));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(origen, destino));
         Estado estado = new InicioTurno();
@@ -44,7 +44,7 @@ public class EstadoMechTest {
     public void testEstadoInicioTurnoNoPermiteDeshacerMovimiento() {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(0, 1));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(origen, destino));
         Estado estado = new InicioTurno();
@@ -57,7 +57,7 @@ public class EstadoMechTest {
     public void testEstadoInicioTurnoLuegoDeAtacarNoPermiteAtacarOtraVez() {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla objetivo = new Casilla(new Posicion(0, 1));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         Luciernaga vek = new Luciernaga();
         origen.colocarOcupante(mech);
         objetivo.colocarOcupante(vek);
@@ -72,7 +72,7 @@ public class EstadoMechTest {
     @Test
     public void testEstadoMovidoNoPermiteVolverAMoverse() {
         Casilla casilla = new Casilla(new Posicion(0, 1));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         Tablero tablero = new Tablero(List.of(casilla));
         Estado movido = new Movido(new Posicion(0, 0));
 
@@ -84,7 +84,7 @@ public class EstadoMechTest {
     public void testEstadoMovidoAlDeshacerMovimientoVuelveAPosicionAnterior() {
         Casilla anterior = new Casilla(new Posicion(0, 0));
         Casilla actualConAcido = new Casilla(new Posicion(0, 1), new Acido());
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         actualConAcido.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(anterior, actualConAcido));
 
@@ -97,7 +97,7 @@ public class EstadoMechTest {
     public void testEstadoMovidoAlDeshacerMovimientoQuitaEfectoDelAcido() {
         Casilla anterior = new Casilla(new Posicion(0, 0));
         Casilla actualConAcido = new Casilla(new Posicion(0, 1), new Acido());
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         actualConAcido.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(anterior, actualConAcido));
 
@@ -111,7 +111,7 @@ public class EstadoMechTest {
     public void testEstadoMovimientoDeshechoPermiteMover() {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(0, 1));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(origen, destino));
         Estado estado = new MovimientoDeshecho();
@@ -125,7 +125,7 @@ public class EstadoMechTest {
     public void testEstadoMovimientoDeshechoNoPermiteDeshacerMovimientoNuevamente() {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(0, 1));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(origen, destino));
         Estado estado = new MovimientoDeshecho();
@@ -137,7 +137,7 @@ public class EstadoMechTest {
     @Test
     public void testEstadoFinalizadoRechazaMover() {
         Casilla casilla = new Casilla(new Posicion(0, 0));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         Tablero tablero = new Tablero(List.of(casilla));
         Estado finalizado = new Finalizado();
 
@@ -148,7 +148,7 @@ public class EstadoMechTest {
     @Test
     public void testEstadoFinalizadoRechazaAtacar() {
         Casilla casilla = new Casilla(new Posicion(0, 0));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         Tablero tablero = new Tablero(List.of(casilla));
         Estado finalizado = new Finalizado();
 
@@ -159,7 +159,7 @@ public class EstadoMechTest {
     @Test
     public void testEstadoFinalizadoRechazaDeshacer() {
         Casilla casilla = new Casilla(new Posicion(0, 0));
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         Tablero tablero = new Tablero(List.of(casilla));
         Estado finalizado = new Finalizado();
 

@@ -13,12 +13,12 @@ import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaEnFaseException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FaseVekTest {
@@ -89,7 +89,7 @@ public class FaseVekTest {
     @Test
     public void testAvanzarReiniciaElTurnoDeLosMechsParaQuePuedanVolverAActuar() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 2), mech);
         tablero.mover(new Posicion(2, 2), new Derecha(), 1);
 
@@ -102,7 +102,7 @@ public class FaseVekTest {
     @Test
     public void testNoSePuedeMoverUnMechDuranteLaFaseVek() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
 
         assertThrows(AccionInvalidaEnFaseException.class,
                 () -> crearFase().mover(tablero, new Posicion(2, 2), new Derecha(), 1));
@@ -111,7 +111,7 @@ public class FaseVekTest {
     @Test
     public void testNoSePuedeAtacarDuranteLaFaseVek() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
 
         assertThrows(AccionInvalidaEnFaseException.class,
                 () -> crearFase().atacar(tablero, new Posicion(2, 2), new Posicion(2, 3)));
@@ -120,7 +120,7 @@ public class FaseVekTest {
     @Test
     public void testNoSePuedeDeshacerMovimientoDuranteLaFaseVek() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
 
         assertThrows(AccionInvalidaEnFaseException.class,
                 () -> crearFase().deshacerMovimiento(tablero, new Posicion(2, 2)));
@@ -129,7 +129,7 @@ public class FaseVekTest {
     @Test
     public void testAlFinalizarNoEvaluaElFinDePartida() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(0, 0), combate());
+        tablero.colocarUnidad(new Posicion(0, 0), new FabricaCombate().crear());
         Juego juego = new Juego(tablero, new Turno(tablero, crearFase()), 1);
 
         crearFase().alFinalizar(juego);

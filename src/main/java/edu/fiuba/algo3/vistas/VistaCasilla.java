@@ -12,6 +12,7 @@ import edu.fiuba.algo3.modelo.unidades.Mech.Arma.DisparoCanion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
+import javafx.beans.binding.DoubleBinding;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -27,36 +28,36 @@ import java.util.Map;
 
 public class VistaCasilla extends StackPane {
 
-    private static final int TAMANIO = 72;
+    private static final int TAMANIO_INICIAL = 72;
     private static final Map<String, Image> cacheImagenes = new HashMap<>();
 
     public VistaCasilla() {
-        this.setPrefSize(TAMANIO, TAMANIO);
-        this.setMinSize(TAMANIO, TAMANIO);
-        this.setMaxSize(TAMANIO, TAMANIO);
+        this.setPrefSize(TAMANIO_INICIAL, TAMANIO_INICIAL);
+        this.setMinSize(0, 0);
+        this.setMaxSize(TAMANIO_INICIAL, TAMANIO_INICIAL);
     }
 
-    public void actualizar(Casilla casilla, boolean seleccionada ,boolean amenazada, boolean emergencia) {
+    public void actualizar(Casilla casilla, boolean seleccionada, boolean amenazada, boolean emergencia) {
         this.getChildren().clear();
 
         String nombreTerreno = casilla.getTerreno().getClass().getSimpleName().toLowerCase();
         Image imgTerreno = cargarImagen(nombreTerreno + ".png");
         if (imgTerreno != null) {
-            this.getChildren().add(crearImageView(imgTerreno, TAMANIO));
+            this.getChildren().add(crearImageView(imgTerreno, 1.0));
         } else {
-            Rectangle fondo = new Rectangle(TAMANIO, TAMANIO, colorTerreno(casilla));
+            Rectangle fondo = crearRectanguloAjustable(0, colorTerreno(casilla));
             fondo.setStroke(Color.rgb(40, 45, 50));
             this.getChildren().add(fondo);
         }
 
         if (emergencia) {
-            Rectangle alerta = new Rectangle(TAMANIO - 4, TAMANIO - 4, Color.rgb(255, 200, 0, 0.35));
+            Rectangle alerta = crearRectanguloAjustable(4, Color.rgb(255, 200, 0, 0.35));
             alerta.setStroke(Color.GOLD);
             alerta.setStrokeWidth(2);
             this.getChildren().add(alerta);
         }
         if (amenazada) {
-            Rectangle peligro = new Rectangle(TAMANIO - 4, TAMANIO - 4, Color.rgb(220, 30, 30, 0.35));
+            Rectangle peligro = crearRectanguloAjustable(4, Color.rgb(220, 30, 30, 0.35));
             peligro.setStroke(Color.ORANGERED);
             peligro.setStrokeWidth(2);
             this.getChildren().add(peligro);
@@ -67,7 +68,7 @@ public class VistaCasilla extends StackPane {
             String nombreSprite = resolverNombreSprite(ocupante);
             Image imgOcupante = cargarImagen(nombreSprite + ".png");
             if (imgOcupante != null) {
-                this.getChildren().add(crearImageView(imgOcupante, TAMANIO - 10));
+                this.getChildren().add(crearImageView(imgOcupante, 0.85));
             } else {
                 Label etiqueta = new Label(nombreCorto(ocupante));
                 etiqueta.setStyle("-fx-font-weight: bold; -fx-text-fill: white; -fx-background-color: "
@@ -91,7 +92,7 @@ public class VistaCasilla extends StackPane {
         }
 
         if (seleccionada) {
-            Rectangle borde = new Rectangle(TAMANIO - 3, TAMANIO - 3, Color.TRANSPARENT);
+            Rectangle borde = crearRectanguloAjustable(3, Color.TRANSPARENT);
             borde.setStroke(Color.CYAN);
             borde.setStrokeWidth(3);
             this.getChildren().add(borde);
@@ -106,11 +107,32 @@ public class VistaCasilla extends StackPane {
             Color color = (i < unidad.getVidaActual())
                     ? (unidad instanceof Mech ? Color.LIMEGREEN : Color.CRIMSON)
                     : Color.DARKSLATEGRAY;
-            Rectangle punto = new Rectangle(12, 5, color);
+            Rectangle punto = new Rectangle();
+            punto.widthProperty().bind(this.widthProperty().multiply(0.16));
+            punto.heightProperty().bind(this.heightProperty().multiply(0.07));
+            punto.setFill(color);
             punto.setStroke(Color.BLACK);
             barra.getChildren().add(punto);
         }
         return barra;
+    }
+
+    private Rectangle crearRectanguloAjustable(double margen, Color relleno) {
+        Rectangle rect = new Rectangle();
+        DoubleBinding ancho = this.widthProperty().subtract(margen);
+        DoubleBinding alto = this.heightProperty().subtract(margen);
+        rect.widthProperty().bind(ancho);
+        rect.heightProperty().bind(alto);
+        rect.setFill(relleno);
+        return rect;
+    }
+
+    private ImageView crearImageView(Image img, double escala) {
+        ImageView iv = new ImageView(img);
+        iv.fitWidthProperty().bind(this.widthProperty().multiply(escala));
+        iv.fitHeightProperty().bind(this.heightProperty().multiply(escala));
+        iv.setPreserveRatio(true);
+        return iv;
     }
 
     private String resolverNombreSprite(Ocupante ocupante) {
@@ -160,14 +182,5 @@ public class VistaCasilla extends StackPane {
         cacheImagenes.put(nombreArchivo, img);
         return img;
     }
-
-    private ImageView crearImageView(Image img, int tamanio) {
-        ImageView iv = new ImageView(img);
-        iv.setFitWidth(tamanio);
-        iv.setFitHeight(tamanio);
-        iv.setPreserveRatio(true);
-        return iv;
-    }
-
 
 }

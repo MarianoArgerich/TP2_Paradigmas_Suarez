@@ -5,10 +5,10 @@ import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.AparicionVek;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.SinEmergencia;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SinEmergenciaTest {
@@ -24,7 +24,7 @@ public class SinEmergenciaTest {
     @Test
     public void testResolverNoAlteraElTablero() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(3, 3), mech);
 
         new SinEmergencia().resolver(tablero);

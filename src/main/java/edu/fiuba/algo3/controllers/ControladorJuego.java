@@ -120,11 +120,15 @@ public class ControladorJuego {
             vista.mostrarMensaje("Fase actual: " + juego.getNombreFase());
 
             if (juego.getEstado().equals(new Victoria())) {
+                vista.actualizar();
                 ReproductorSonido.reproducir("victoria.wav");
                 vista.mostrarFinDePartida("¡VICTORIA! Sobreviviste a la invasión Vek.");
+                return;
             } else if (juego.getEstado().equals(new Derrota())) {
+                vista.actualizar();
                 ReproductorSonido.reproducir("derrota.wav");
                 vista.mostrarFinDePartida("DERROTA. La red eléctrica o tus Mechs cayeron.");
+                return;
             }
         } catch (RuntimeException e) {
             ReproductorSonido.reproducir("error.wav");

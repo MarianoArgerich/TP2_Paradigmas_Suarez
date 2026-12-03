@@ -12,12 +12,12 @@ import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.excepciones.AccionInvalidaEnFaseException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TurnoTest {
@@ -31,7 +31,7 @@ public class TurnoTest {
     @Test
     public void testElTurnoArrancaEnFaseVekYNoPermiteMoverUnMech() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
         Turno turno = crearTurno(tablero);
 
         assertThrows(AccionInvalidaEnFaseException.class,
@@ -41,7 +41,7 @@ public class TurnoTest {
     @Test
     public void testAvanzarFaseDesdeFaseVekHabilitaLasAccionesDelJugador() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 2), mech);
         Turno turno = crearTurno(tablero);
 
@@ -75,7 +75,7 @@ public class TurnoTest {
     @Test
     public void testAvanzarFaseDesdeFaseJugadorNoPermiteSeguirActuandoElJugador() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
         Turno turno = crearTurno(tablero);
 
         turno.avanzarFase();
@@ -115,7 +115,7 @@ public class TurnoTest {
     @Test
     public void testDespuesDeCuatroFasesElTurnoVuelveAFaseVek() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(2, 2), combate());
+        tablero.colocarUnidad(new Posicion(2, 2), new FabricaCombate().crear());
         Turno turno = crearTurno(tablero);
 
         for (int i = 0; i < 4; i++) {
@@ -129,7 +129,7 @@ public class TurnoTest {
     @Test
     public void testAtacarDuranteFaseJugadorSeDelegaAlTablero() {
         Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(3, 3), new Edificio());
-        tablero.colocarUnidad(new Posicion(3, 2), combate());
+        tablero.colocarUnidad(new Posicion(3, 2), new FabricaCombate().crear());
         Turno turno = crearTurno(tablero);
 
         turno.avanzarFase();
@@ -141,7 +141,7 @@ public class TurnoTest {
     @Test
     public void testDeshacerMovimientoDuranteFaseJugadorSeDelegaAlTablero() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 2), mech);
         Turno turno = crearTurno(tablero);
 
@@ -155,7 +155,7 @@ public class TurnoTest {
     @Test
     public void testAvanzarFaseConJuegoEvaluaElFinDePartidaAlTerminarLaFaseResolucion() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(0, 0), combate());
+        tablero.colocarUnidad(new Posicion(0, 0), new FabricaCombate().crear());
         Turno turno = crearTurno(tablero);
         Juego juego = new Juego(tablero, turno, 1);
 
@@ -171,7 +171,7 @@ public class TurnoTest {
     @Test
     public void testAvanzarFaseConJuegoAvanzaElNumeroDeTurnoAlTerminarLaFaseEmergencia() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        tablero.colocarUnidad(new Posicion(0, 0), combate());
+        tablero.colocarUnidad(new Posicion(0, 0), new FabricaCombate().crear());
         Turno turno = crearTurno(tablero);
         Juego juego = new Juego(tablero, turno, 2);
 

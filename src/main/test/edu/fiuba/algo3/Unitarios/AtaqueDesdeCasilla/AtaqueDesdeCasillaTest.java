@@ -8,6 +8,7 @@ import edu.fiuba.algo3.modelo.casillas.Terreno.Suelo;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
 import org.junit.jupiter.api.Test;
@@ -21,10 +22,10 @@ public class AtaqueDesdeCasillaTest {
     public void test01UnMechAtacaEjecutaElAtaqueDesdeUnaCasillaHaciendoDanioAlObjetivo() {
         Tablero tablero = TableroTestFactory.crearVacio();
 
-        Mech atacante = Mech.combate();
+        Mech atacante = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(1, 0), atacante);
 
-        Mech atacado = Mech.combate();
+        Mech atacado = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 0), atacado);
 
 
@@ -38,7 +39,7 @@ public class AtaqueDesdeCasillaTest {
     @Test
     public void test02UnVekAtacaEjecutaElAtaqueDesdeUnaCasillaHaciendoDanioAlObjetivo() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech objetivo = Mech.combate();
+        Mech objetivo = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(1, 0), objetivo);
 
         new Saltador().aceptar(new AtaqueDesdeCasilla(new Posicion(0, 0), new Posicion(1, 0), tablero, new Suelo()));

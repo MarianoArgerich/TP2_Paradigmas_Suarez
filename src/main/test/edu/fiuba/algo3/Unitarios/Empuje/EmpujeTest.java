@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Empuje;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +19,7 @@ public class EmpujeTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         origen.aceptar(new Empuje(new Derecha()), tablero);
         assertFalse(origen.tieneUnidad(mech));
@@ -29,7 +30,7 @@ public class EmpujeTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         origen.aceptar(new Empuje(new Derecha()), tablero);
         assertTrue(destino.tieneUnidad(mech));

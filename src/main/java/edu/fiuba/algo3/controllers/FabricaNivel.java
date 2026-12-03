@@ -9,7 +9,7 @@ import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
-import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
+import edu.fiuba.algo3.modelo.unidades.Mech.*;
 import edu.fiuba.algo3.modelo.unidades.Vek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
@@ -41,9 +41,13 @@ public class FabricaNivel {
 
         Tablero tablero = new Tablero(casillas);
 
-        tablero.colocarUnidad(new Posicion(2, 1), Mech.combate());
-        tablero.colocarUnidad(new Posicion(4, 1), Mech.canion());
-        tablero.colocarUnidad(new Posicion(3, 0), Mech.artilleria());
+        FabricaMech fabricaCombate = new FabricaCombate();
+        FabricaMech fabricaCanion =  new FabricaCanion();
+        FabricaMech fabricaArtilleria = new FabricaArtilleria();
+
+        tablero.colocarUnidad(new Posicion(2, 1), fabricaCombate.crear());
+        tablero.colocarUnidad(new Posicion(4, 1), fabricaCanion.crear());
+        tablero.colocarUnidad(new Posicion(3, 0), fabricaArtilleria.crear());
 
         tablero.colocarUnidad(new Posicion(1, 7), new Luciernaga());
         tablero.colocarUnidad(new Posicion(4, 6), new Saltador());

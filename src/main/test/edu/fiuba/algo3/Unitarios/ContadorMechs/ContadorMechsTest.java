@@ -4,6 +4,7 @@ import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContadorMechs;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
 import org.junit.jupiter.api.Test;
@@ -25,8 +26,8 @@ public class ContadorMechsTest {
     @Test
     public void test02ElVisitanteVisitaDosMechYActualizaSuContadorCorrectamente() {
         ContadorMechs contador = new ContadorMechs();
-        Mech.combate().aceptar(contador);
-        Mech.canion().aceptar(contador);
+        new FabricaCombate().crear().aceptar(contador);
+        new FabricaCombate().crear().aceptar(contador);
         assertEquals(2, contador.cantidad());
     }
 }

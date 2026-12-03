@@ -7,12 +7,12 @@ import edu.fiuba.algo3.modelo.casillas.Terreno.Suelo;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -45,7 +45,7 @@ public class MontaniaTest {
 
         montania.aceptar(new Disparo(5), new Suelo(), casilla, tablero);
 
-        assertThrows(CasillaInvalidaException.class, () -> casilla.colocarOcupante(combate()));
+        assertThrows(CasillaInvalidaException.class, () -> casilla.colocarOcupante(new FabricaCombate().crear()));
     }
 
     @Test

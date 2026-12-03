@@ -8,13 +8,13 @@ import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.direccion.Izquierda;
 import edu.fiuba.algo3.modelo.excepciones.DistanciaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaArtilleria;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.artilleria;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ArtilleriaTest {
@@ -25,7 +25,7 @@ public class ArtilleriaTest {
     @BeforeEach
     public void setUp() {
         tablero = TableroTestFactory.crearVacio();
-        artillero = artilleria();
+        artillero = new FabricaArtilleria().crear();
     }
 
     @Test

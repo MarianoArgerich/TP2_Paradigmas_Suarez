@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.excepciones.NoSePuedeDeshacerMovimiento;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +20,7 @@ public class DeshacerMovimientoDesdeCasillaTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         tablero.mover(new Posicion(0, 0), new Derecha(), 1);
 
@@ -33,7 +34,7 @@ public class DeshacerMovimientoDesdeCasillaTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         tablero.mover(new Posicion(0, 0), new Derecha(), 1);
         destino.aceptar(new DeshacerMovimientoDesdeCasilla(destino, tablero));
@@ -44,7 +45,7 @@ public class DeshacerMovimientoDesdeCasillaTest {
     @Test
     public void test03LanzaUnaExcepcionAlIntentarDeshacerElMovimientoDeUnMechQueNoSeMovio() {
         Casilla casillaActual = new Casilla(new Posicion(0, 0));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         casillaActual.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(casillaActual));
 

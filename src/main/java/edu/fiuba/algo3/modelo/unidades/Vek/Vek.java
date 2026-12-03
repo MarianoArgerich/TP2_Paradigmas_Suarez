@@ -106,6 +106,8 @@ public abstract class Vek extends Unidad implements Atacante {
     public void aceptar(VisitanteDeAcciones visitante) {visitante.visitar(this);
     }
 
-
+    public int getDanio() {
+        return danio;
+    }
 }
 

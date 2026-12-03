@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +20,7 @@ public class GolpeTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         origen.aceptar(new Golpe(2, new Derecha()), tablero);
         assertTrue(mech.suVidaEsIgualA(1));
@@ -30,7 +31,7 @@ public class GolpeTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         origen.aceptar(new Golpe(2, new Derecha()), tablero);
         assertTrue(destino.tieneUnidad(mech));
@@ -42,7 +43,7 @@ public class GolpeTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         origen.aceptar(new Golpe(3, new Derecha()), tablero);
         assertFalse(destino.tieneUnidad(mech));
@@ -53,7 +54,7 @@ public class GolpeTest {
         Casilla origen = new Casilla(new Posicion(0, 0));
         Casilla destino = new Casilla(new Posicion(1, 0));
         Tablero tablero = new Tablero(List.of(origen, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         origen.aceptar(new Golpe(3, new Derecha()), tablero);
         assertFalse(destino.tieneUnidad(mech));

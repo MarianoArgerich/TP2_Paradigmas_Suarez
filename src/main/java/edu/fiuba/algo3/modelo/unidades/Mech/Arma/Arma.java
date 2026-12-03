@@ -8,4 +8,8 @@ public abstract class Arma {
     protected int danio;
 
     abstract public void ejecutarAtaque(Posicion origen, Posicion objetivo, Tablero tablero);
+
+    public int getDanio() {
+        return danio;
+    }
 }

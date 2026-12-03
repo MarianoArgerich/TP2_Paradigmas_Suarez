@@ -23,22 +23,10 @@ public class Mech extends Unidad implements DeshaceMovimiento, Atacante {
     private final Arma arma;
     private Estado estado;
 
-    private Mech(int vidaMax, int movimiento, Arma arma) {
+    public Mech(int vidaMax, int movimiento, Arma arma) {
         super(vidaMax, movimiento);
         this.arma = arma;
         this.estado = new InicioTurno();
-    }
-
-    public static Mech combate() {
-        return new Mech(3, 3, new Punio());
-    }
-
-    public static Mech canion() {
-        return new Mech(3, 3, new DisparoCanion());
-    }
-
-    public static Mech artilleria() {
-        return new Mech(2, 3, new Arco());
     }
 
     public void cambiarEstado(Estado estado) {

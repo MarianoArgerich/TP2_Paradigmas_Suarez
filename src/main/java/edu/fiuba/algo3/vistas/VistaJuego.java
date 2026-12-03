@@ -2,92 +2,62 @@ package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.controllers.ControladorJuego;
 import edu.fiuba.algo3.modelo.Juego.Juego;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import edu.fiuba.algo3.modelo.casillas.Casilla;
+import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.vistas.componentes.BarraAccionesVista;
+import edu.fiuba.algo3.vistas.componentes.BarraSuperiorVista;
+import edu.fiuba.algo3.vistas.componentes.PanelDetalle;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.application.Platform;
+import javafx.stage.Stage;
 
 public class VistaJuego extends BorderPane {
 
     private final Juego juego;
     private final ControladorJuego controlador;
+    private final BarraSuperiorVista barraSuperior;
     private final VistaTablero vistaTablero;
+    private final PanelDetalle panelDetalle;
+    private final BarraAccionesVista barraAcciones;
 
-    private final Label lblEnergia = new Label();
-    private final Label lblTurno = new Label();
-    private final Label lblFase = new Label();
-    private final Label lblMensaje = new Label("Selecciona un Mech para comenzar.");
 
     public VistaJuego(Juego juego, Runnable alReiniciar) {
         this.juego = juego;
         this.controlador = new ControladorJuego(juego, this);
+
+        this.barraSuperior = new BarraSuperiorVista();
         this.vistaTablero = new VistaTablero(controlador);
+        this.panelDetalle = new PanelDetalle();
+        this.barraAcciones = new BarraAccionesVista(controlador, alReiniciar);
 
         this.setStyle("-fx-background-color: #121417;");
-        this.setTop(crearBarraSuperior());
+        this.setTop(barraSuperior);
         this.setCenter(vistaTablero);
-        this.setBottom(crearBarraInferior(alReiniciar));
+        this.setRight(panelDetalle);
+        this.setBottom(barraAcciones);
 
         actualizar();
     }
 
-    private HBox crearBarraSuperior() {
-        String estiloInfo = "-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;";
-        lblEnergia.setStyle("-fx-text-fill: #ffd166; -fx-font-size: 15px; -fx-font-weight: bold;");
-        lblTurno.setStyle(estiloInfo);
-        lblFase.setStyle("-fx-text-fill: #4cc9f0; -fx-font-size: 15px; -fx-font-weight: bold;");
-
-        HBox barra = new HBox(30, lblEnergia, lblTurno, lblFase);
-        barra.setAlignment(Pos.CENTER);
-        barra.setPadding(new Insets(12));
-        barra.setStyle("-fx-background-color: #212529;");
-        return barra;
-    }
-
-    private VBox crearBarraInferior(Runnable alReiniciar) {
-        Button btnMover = new Button("Mover");
-        Button btnAtacar = new Button("Atacar");
-        Button btnDeshacer = new Button("Deshacer Mov.");
-        Button btnAvanzar = new Button("Avanzar Fase");
-        Button btnReiniciar = new Button("Nueva Partida");
-
-        btnMover.setOnAction(e -> controlador.activarModoMover());
-        btnAtacar.setOnAction(e -> controlador.activarModoAtacar());
-        btnDeshacer.setOnAction(e -> controlador.deshacerMovimiento());
-        btnAvanzar.setOnAction(e -> controlador.avanzarFase());
-        btnReiniciar.setOnAction(e -> alReiniciar.run());
-
-        HBox botones = new HBox(12, btnMover, btnAtacar, btnDeshacer, btnAvanzar, btnReiniciar);
-        botones.setAlignment(Pos.CENTER);
-
-        lblMensaje.setStyle("-fx-text-fill: #e9ecef; -fx-font-size: 13px;");
-
-        VBox contenedor = new VBox(8, lblMensaje, botones);
-        contenedor.setAlignment(Pos.CENTER);
-        contenedor.setPadding(new Insets(12));
-        contenedor.setStyle("-fx-background-color: #212529;");
-        return contenedor;
-    }
-
     public void actualizar() {
-        lblEnergia.setText("Red Eléctrica: " + juego.getTablero().getEnergia());
-        lblTurno.setText("Turno: " + juego.getTurnoActual() + " / " + juego.getTurnosTotales());
-        lblFase.setText("Fase: " + juego.getNombreFase());
-        vistaTablero.actualizar(juego.getTablero(), controlador.getPosicionSeleccionada());
+        Posicion seleccionada = controlador.getPosicionSeleccionada();
+        Casilla casillaSeleccionada = (seleccionada != null)
+                ? juego.getTablero().getCasilla(seleccionada)
+                : null;
+
+        barraSuperior.actualizar(juego);
+        vistaTablero.actualizar(juego.getTablero(), seleccionada);
+        panelDetalle.actualizar(casillaSeleccionada);
+        barraAcciones.actualizarModo(controlador.getModoActual());
     }
 
     public void mostrarMensaje(String texto) {
-        lblMensaje.setStyle("-fx-text-fill: #e9ecef; -fx-font-size: 13px;");
-        lblMensaje.setText(texto);
+        barraAcciones.mostrarMensaje(texto);
     }
 
     public void mostrarError(String texto) {
-        lblMensaje.setStyle("-fx-text-fill: #ff6b6b; -fx-font-size: 13px; -fx-font-weight: bold;");
-        lblMensaje.setText("Error: " + texto);
+        barraAcciones.mostrarError(texto);
     }
 
     public void mostrarFinDePartida(String texto) {
@@ -96,5 +66,8 @@ public class VistaJuego extends BorderPane {
         alerta.setHeaderText(null);
         alerta.setContentText(texto);
         alerta.showAndWait();
+
+        Stage ventana = (Stage) this.getScene().getWindow();
+        ventana.close();
     }
 }

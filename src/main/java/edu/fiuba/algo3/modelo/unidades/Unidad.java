@@ -124,4 +124,8 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
     public boolean estaContaminada() {
         return this.estadoContaminacion.estaContaminado();
     }
+
+    public int getRangoDeMovimiento() {
+        return rangoDeMovimiento;
+    }
 }

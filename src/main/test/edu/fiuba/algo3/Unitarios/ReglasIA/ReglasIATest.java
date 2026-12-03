@@ -4,6 +4,7 @@ import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.IA.Accion.AccionIA;
 import edu.fiuba.algo3.modelo.unidades.Vek.IA.Regla.ReglaAcercarseAEdificio;
@@ -12,7 +13,6 @@ import edu.fiuba.algo3.modelo.unidades.Vek.IA.Regla.ReglaAtacarMech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -59,7 +59,7 @@ public class ReglasIATest {
     public void testReglaAtacarMechEncuentraYAnunciaAtaqueAlMechAlcanzable() {
         Tablero tablero = TableroTestFactory.crearVacio();
         Saltador saltador = new Saltador();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 2), saltador);
         tablero.colocarUnidad(new Posicion(2, 4), mech);
 

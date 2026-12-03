@@ -7,6 +7,7 @@ import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +17,7 @@ public class DanioPorColisionTest {
     @Test
     public void test01ElVisitanteVisitaAUnMechInfligiendoUnPuntoDeDanio() {
         Casilla casilla = new Casilla(new Posicion(0, 0));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         casilla.colocarOcupante(mech);
         casilla.aceptar(new DanioPorColision(), TableroTestFactory.crearVacio());
         assertTrue(mech.suVidaEsIgualA(2));
@@ -39,7 +40,7 @@ public class DanioPorColisionTest {
         casilla.colocarOcupante(new Edificio());
         int energia = tablero.getEnergia();
         casilla.aceptar(new DanioPorColision(), tablero);
-        assertDoesNotThrow(() -> casilla.colocarOcupante(Mech.combate()));
+        assertDoesNotThrow(() -> casilla.colocarOcupante(new FabricaCombate().crear()));
     }
 
     @Test

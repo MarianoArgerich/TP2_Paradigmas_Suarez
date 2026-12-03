@@ -1,5 +1,6 @@
 package edu.fiuba.algo3.vistas;
 
+import edu.fiuba.algo3.controllers.CasillaClick;
 import edu.fiuba.algo3.controllers.ControladorJuego;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
@@ -15,20 +16,42 @@ public class VistaTablero extends GridPane {
         this.setAlignment(Pos.CENTER);
         this.setHgap(2);
         this.setVgap(2);
+        this.setMinSize(0, 0);
         this.setStyle("-fx-background-color: #1b1e23; -fx-padding: 10;");
 
         for (int x = 0; x < 8; x++) {
             for (int y = 0; y < 8; y++) {
                 Posicion posicion = new Posicion(x, y);
                 VistaCasilla vistaCasilla = new VistaCasilla();
-                vistaCasilla.setOnMouseClicked(e -> controlador.alHacerClicEnCasilla(posicion));
+                vistaCasilla.setOnMouseClicked(new CasillaClick(controlador, posicion));
 
                 celdas[x][y] = vistaCasilla;
 
                 this.add(vistaCasilla, x, 7 - y);
             }
         }
+
+        this.widthProperty().addListener((obs, oldVal, newVal) -> redimensionarCeldas());
+        this.heightProperty().addListener((obs, oldVal, newVal) -> redimensionarCeldas());
     }
+
+    private void redimensionarCeldas() {
+        double anchoDisponible = this.getWidth() - 20 - (7 * this.getHgap());
+        double altoDisponible = this.getHeight() - 20 - (7 * this.getVgap());
+        if (anchoDisponible <= 0 || altoDisponible <= 0) {
+            return;
+        }
+
+        double lado = Math.max(24, Math.floor(Math.min(anchoDisponible, altoDisponible) / 8.0));
+
+        for (int x = 0; x < 8; x++) {
+            for (int y = 0; y < 8; y++) {
+                celdas[x][y].setPrefSize(lado, lado);
+                celdas[x][y].setMaxSize(lado, lado);
+            }
+        }
+    }
+
     public void actualizar(Tablero tablero, Posicion seleccionada) {
         for (int x = 0; x < 8; x++) {
             for (int y = 0; y < 8; y++) {

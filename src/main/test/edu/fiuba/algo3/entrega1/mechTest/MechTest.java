@@ -8,13 +8,13 @@ import edu.fiuba.algo3.modelo.direccion.Arriba;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.excepciones.*;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCanion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.canion;
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MechTest {
@@ -26,8 +26,8 @@ public class MechTest {
     @BeforeEach
     public void setUp() {
         tablero = TableroTestFactory.crearVacio();
-        mech1 = combate();
-        mech2 = canion();
+        mech1 = new FabricaCombate().crear();
+        mech2 = new FabricaCanion().crear();
     }
 
     @Test
@@ -52,7 +52,7 @@ public class MechTest {
     public void testMechNoPuedeAtravesarUnidades() {
         Posicion posicionInicial = new Posicion(1, 1);
         tablero.colocarUnidad(posicionInicial, mech1);
-        tablero.colocarUnidad(new Posicion(1, 2), combate());
+        tablero.colocarUnidad(new Posicion(1, 2), new FabricaCombate().crear());
 
         tablero.mover(new Posicion(1, 1), new Arriba(), 2);
 

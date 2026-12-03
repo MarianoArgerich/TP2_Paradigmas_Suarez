@@ -8,11 +8,11 @@ import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ProyectilTest {
@@ -26,7 +26,7 @@ public class ProyectilTest {
 
     @Test
     public void proyectilAtraviesaCasillaVaciaEImpactaEnLaSiguiente() {
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 0), mech);
 
         tablero.aplicarEfecto(new Posicion(1, 0), new Proyectil(new Derecha(), new Disparo(1)));
@@ -36,8 +36,8 @@ public class ProyectilTest {
 
     @Test
     public void proyectilSeDetieneEnCasillaConUnidadYLaDania() {
-        Mech mechAdelante = combate();
-        Mech mechAtras = combate();
+        Mech mechAdelante = new FabricaCombate().crear();
+        Mech mechAtras = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(1, 0), mechAdelante);
         tablero.colocarUnidad(new Posicion(2, 0), mechAtras);
 
@@ -48,8 +48,8 @@ public class ProyectilTest {
 
     @Test
     public void proyectilDetenidoEnCasillaConUnidadNoDaniaALaSiguienteUnidadEnEsaDireccion() {
-        Mech mechAdelante = combate();
-        Mech mechAtras = combate();
+        Mech mechAdelante = new FabricaCombate().crear();
+        Mech mechAtras = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(1, 0), mechAdelante);
         tablero.colocarUnidad(new Posicion(2, 0), mechAtras);
 
@@ -61,7 +61,7 @@ public class ProyectilTest {
     @Test
     public void proyectilImpactaEnEdificioSinAlcanzarLaUnidadPosteriorDaniaElEdificio() {
         Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(1, 0), new Edificio());
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 0), mech);
         int energia = tablero.getEnergia();
 
@@ -73,7 +73,7 @@ public class ProyectilTest {
     @Test
     public void proyectilImpactaEnEdificioSinAlcanzarLaUnidadPosteriorNoAlcanzaLaUnidadPosterior() {
         Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(1, 0), new Edificio());
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 0), mech);
         int energia = tablero.getEnergia();
 
@@ -85,7 +85,7 @@ public class ProyectilTest {
     @Test
     public void proyectilSeDetieneEnUnaMontaniaSinAlcanzarLaUnidadPosterior() {
         Tablero tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(1, 0), new Montania());
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(new Posicion(2, 0), mech);
 
         tablero.aplicarEfecto(new Posicion(0, 0), new Proyectil(new Derecha(), new Disparo(1)));

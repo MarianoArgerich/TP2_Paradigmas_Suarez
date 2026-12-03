@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.excepciones.YaSeMovioException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +21,7 @@ public class DesplazamientoUnidadTest {
         Casilla intermedia = new Casilla(new Posicion(1, 0));
         Casilla destino = new Casilla(new Posicion(2, 0));
         Tablero tablero = new Tablero(List.of(origen, intermedia, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         intermedia.aceptar(new DesplazamientoUnidad(origen, mech, new Derecha(), 2), tablero);
         assertTrue(destino.tieneUnidad(mech));
@@ -32,7 +33,7 @@ public class DesplazamientoUnidadTest {
         Casilla intermedia = new Casilla(new Posicion(1, 0));
         Casilla destino = new Casilla(new Posicion(2, 0));
         Tablero tablero = new Tablero(List.of(origen, intermedia, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         intermedia.aceptar(new DesplazamientoUnidad(origen, mech, new Derecha(), 2), tablero);
         assertFalse(origen.tieneUnidad(mech));
@@ -44,7 +45,7 @@ public class DesplazamientoUnidadTest {
         Casilla intermedia = new Casilla(new Posicion(1, 0));
         Casilla destino = new Casilla(new Posicion(2, 0));
         Tablero tablero = new Tablero(List.of(origen, intermedia, destino));
-        Mech mech = Mech.combate();
+        Mech mech = new FabricaCombate().crear();
         origen.colocarOcupante(mech);
         intermedia.aceptar(new DesplazamientoUnidad(origen, mech, new Derecha(), 2), tablero);
         assertThrows(YaSeMovioException.class, () -> mech.moverDesde(destino, new Derecha(), 1, tablero));

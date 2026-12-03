@@ -5,6 +5,7 @@ import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Acido;
 import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
@@ -13,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -36,7 +36,7 @@ public class AcidoTest {
     public void testAcidoAlContaminarAUnMechDuplicaElDanioQueRecibe() {
         Acido acido = new Acido();
         Casilla casilla = new Casilla(new Posicion(1, 1), acido);
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         acido.reaccionarAlIngresoDe(mech, casilla);
         mech.recibirDanio(1, casilla);
@@ -59,7 +59,7 @@ public class AcidoTest {
     @Test
     public void testAcidoDejaEjecutarAtaqueAUnMech() {
         Acido acido = new Acido();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         assertDoesNotThrow(() -> acido.verificarAtaqueDe(mech));
     }

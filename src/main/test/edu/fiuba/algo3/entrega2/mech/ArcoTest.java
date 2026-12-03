@@ -6,12 +6,12 @@ import edu.fiuba.algo3.modelo.excepciones.DistanciaInvalidaException;
 import edu.fiuba.algo3.modelo.excepciones.ObjetivoDesalineadoException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arco;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaArtilleria;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.artilleria;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -113,7 +113,7 @@ public class ArcoTest {
         Posicion objetivoAdyacente = new Posicion(4, 5);
         Posicion objetivoValido = new Posicion(4, 6);
         Luciernaga vek = new Luciernaga();
-        Mech artillero = artilleria();
+        Mech artillero = new FabricaArtilleria().crear();
 
         tablero.colocarUnidad(origen, artillero);
         tablero.colocarUnidad(objetivoValido, vek);

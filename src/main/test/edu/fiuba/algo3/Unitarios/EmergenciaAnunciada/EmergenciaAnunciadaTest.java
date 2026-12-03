@@ -7,11 +7,11 @@ import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.EmergenciaAnunciada;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Saltador;
 import org.junit.jupiter.api.Test;
 
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EmergenciaAnunciadaTest {
@@ -55,7 +55,7 @@ public class EmergenciaAnunciadaTest {
     @Test
     public void testResolverConUnaUnidadEnLaCasillaLeCausaUnDanio() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         tablero.colocarUnidad(POSICION, mech);
 
         new EmergenciaAnunciada(POSICION, new Saltador()).resolver(tablero);
@@ -66,7 +66,7 @@ public class EmergenciaAnunciadaTest {
     @Test
     public void testResolverConUnaUnidadEnLaCasillaBloqueaLaAparicionDelVek() {
         Tablero tablero = TableroTestFactory.crearVacio();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
         Saltador saltador = new Saltador();
         tablero.colocarUnidad(POSICION, mech);
 
