@@ -1,7 +1,9 @@
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.SystemInfo;
-import edu.fiuba.algo3.controllers.FabricaNivel;
+import edu.fiuba.algo3.controllers.FabricaPartida;
+import edu.fiuba.algo3.controllers.mapas.FabricaMapaCordillera;
+import edu.fiuba.algo3.controllers.mapas.FabricaMapaCostero;
 import edu.fiuba.algo3.modelo.Juego.Juego;
 import edu.fiuba.algo3.vistas.componentes.VistaMenuPrincipal;
 import javafx.application.Application;
@@ -41,7 +43,7 @@ public class App extends Application {
     }
 
     private void iniciarPartida() {
-        Juego juego = FabricaNivel.crearPartidaEstandar();
+        Juego juego = new FabricaPartida(new FabricaMapaCostero()).crear();
         VistaJuego vistaJuego = new VistaJuego(juego, this::iniciarPartida);
         scene.setRoot(vistaJuego);
     }
