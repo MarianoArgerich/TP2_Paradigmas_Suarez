@@ -36,24 +36,31 @@ public class Posicion {
     }
 
     public void validarAdyacenciaCon(Posicion otra) {
-        if (this.distanciaA(otra) != 1) {
+        if (this.distanciaA(otra) != 1 ) {
             throw new DistanciaInvalidaException("El objetivo debe estar en una casilla adyacente.");
         }
     }
 
     public void validarAlineacionCon(Posicion otra) {
-        if (!estaEnLineaRectaCon(otra)) {
+        if (!estaEnLineaRectaCon(otra) ) {
             throw new ObjetivoDesalineadoException("El objetivo no esta alineado para atacar");
         }
     }
 
     public void validarFueraDeAreaDe(Posicion otra) {
-        if (estaEnArea(otra)) {
+        if (estaEnArea(otra) || this.equals(otra)) {
             throw new DistanciaInvalidaException("No se puede atacar a una casilla dentro del rango prohibido 3x3");
         }
     }
 
+    private void validarPosicionObjetivo(Posicion objetivo){
+        if (this.equals(objetivo)) {
+            throw new DistanciaInvalidaException("No se puede apuntar a la misma casilla.");
+        }
+    }
+
     public Direccion calcularDireccionHacia(Posicion objetivo) {
+        validarPosicionObjetivo(objetivo);
         validarAlineacionCon(objetivo);
         int deltaX = objetivo.x - this.x;
         int deltaY = objetivo.y - this.y;

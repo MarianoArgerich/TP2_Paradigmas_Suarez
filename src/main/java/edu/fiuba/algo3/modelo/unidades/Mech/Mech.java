@@ -3,8 +3,10 @@ package edu.fiuba.algo3.modelo.unidades.Mech;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 
 import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.ExploradorMovimientoMech;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
-import edu.fiuba.algo3.modelo.direccion.Direccion;
+import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
+import edu.fiuba.algo3.modelo.direccion.*;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arco;
@@ -17,6 +19,9 @@ import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Movido;
 import edu.fiuba.algo3.modelo.unidades.Unidad;
 import edu.fiuba.algo3.modelo.unidades.capacidades.Atacante;
 import edu.fiuba.algo3.modelo.unidades.capacidades.DeshaceMovimiento;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Mech extends Unidad implements DeshaceMovimiento, Atacante {
 
@@ -72,5 +77,27 @@ public class Mech extends Unidad implements DeshaceMovimiento, Atacante {
 
     public Arma getArma() {
         return arma;
+    }
+
+    public List<Posicion> obtenerCasillasAlcanzables(Posicion origen, Tablero tablero) {
+        return this.estado.obtenerCasillasAlcanzables(this, origen, tablero);
+    }
+
+    public List<Posicion> explorarCasillasAlcanzables(Posicion origen, Tablero tablero) {
+        List<Posicion> alcanzables = new ArrayList<>();
+        List<Direccion> direcciones = List.of(new Arriba(), new Abajo(), new Izquierda(), new Derecha());
+        for (Direccion dir : direcciones) {
+            new ExploradorMovimientoMech(origen, dir, this.getRangoDeMovimiento(), alcanzables).explorarEn(tablero);
+        }
+        return alcanzables;
+    }
+
+    public List<Posicion> obtenerObjetivosValidos(Posicion origen, Terreno terreno, Tablero tablero) {
+        try {
+            this.verificarAtaqueEn(terreno);
+        } catch (AtaqueInvalidoException e) {
+            return List.of();
+        }
+        return this.estado.obtenerObjetivosValidos(this.arma, origen, tablero);
     }
 }

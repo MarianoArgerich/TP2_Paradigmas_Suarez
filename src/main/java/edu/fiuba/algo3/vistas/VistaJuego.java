@@ -47,7 +47,7 @@ public class VistaJuego extends BorderPane {
                 : null;
 
         barraSuperior.actualizar(juego);
-        vistaTablero.actualizar(juego.getTablero(), seleccionada);
+        vistaTablero.actualizar(juego, seleccionada, controlador.getModoActual());
         panelDetalle.actualizar(casillaSeleccionada);
         barraAcciones.actualizarModo(controlador.getModoActual());
     }

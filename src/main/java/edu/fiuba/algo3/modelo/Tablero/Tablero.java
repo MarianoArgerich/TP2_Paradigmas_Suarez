@@ -5,9 +5,7 @@ import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.EmergenciaAnunciada;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.SinEmergencia;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.AparicionVek;
 
-import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContadorMechs;
-import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContadorVeks;
-import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.*;
 import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.VisitanteDeTablero;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
@@ -233,5 +231,31 @@ public class Tablero {
 
     public int cantidadDeVeksEliminados() {
         return this.veksTotales.cantidad() - this.cantidadDeVeksVivos();
+    }
+
+    public boolean contienePosicion(Posicion posicion) {
+        for (Casilla casilla : casillas) {
+            if (casilla.estaEn(posicion)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public List<Posicion> casillasAlcanzablesDesde(Posicion origen) {
+        BuscadorAlcanzables buscador = new BuscadorAlcanzables(origen, this);
+        this.aplicarEnOcupante(origen, buscador);
+        return buscador.obtenerResultados();
+    }
+
+    public List<Posicion> objetivosValidosDesde(Posicion origen) {
+        try {
+            Casilla casilla = casillaEn(origen);
+            BuscadorObjetivos buscador = new BuscadorObjetivos(origen, casilla.getTerreno(), this);
+            casilla.aceptar(buscador);
+            return buscador.obtenerResultados();
+        } catch (CasillaInvalidaException e) {
+            return List.of();
+        }
     }
 }

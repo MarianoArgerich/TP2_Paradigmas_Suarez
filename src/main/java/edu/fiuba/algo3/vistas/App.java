@@ -4,8 +4,10 @@ import edu.fiuba.algo3.SystemInfo;
 import edu.fiuba.algo3.controllers.FabricaPartida;
 import edu.fiuba.algo3.controllers.mapas.FabricaMapaCordillera;
 import edu.fiuba.algo3.controllers.mapas.FabricaMapaCostero;
+import edu.fiuba.algo3.controllers.mapas.FabricaMapa;
 import edu.fiuba.algo3.modelo.Juego.Juego;
 import edu.fiuba.algo3.vistas.componentes.VistaMenuPrincipal;
+import edu.fiuba.algo3.vistas.componentes.VistaSeleccionMapa;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -42,14 +44,14 @@ public class App extends Application {
 
     private void mostrarMenuInicial() {
         this.sonido.reproducirMusicaMenu();
-        VistaMenuPrincipal menu = new VistaMenuPrincipal(this::iniciarPartida);
+        VistaMenuPrincipal menu = new VistaMenuPrincipal(this::mostrarSeleccionMapa);
         scene.setRoot(menu);
     }
 
-    private void iniciarPartida() {
+    private void iniciarPartida(FabricaMapa fabricaMapa) {
         this.sonido.reproducirMusicaJuego();
-        Juego juego = new FabricaPartida(new FabricaMapaCostero()).crear();
-        VistaJuego vistaJuego = new VistaJuego(juego, this::iniciarPartida, this.sonido);
+        Juego juego = new FabricaPartida(fabricaMapa).crear();
+        VistaJuego vistaJuego = new VistaJuego(juego, () -> iniciarPartida(fabricaMapa), this.sonido);
         scene.setRoot(vistaJuego);
     }
 
@@ -62,6 +64,14 @@ public class App extends Application {
         if (this.sonido != null) {
             this.sonido.detenerMusica();
         }
+    }
+
+    private void mostrarSeleccionMapa() {
+        VistaSeleccionMapa seleccion = new VistaSeleccionMapa(
+                this::iniciarPartida,
+                this::mostrarMenuInicial
+        );
+        scene.setRoot(seleccion);
     }
 
 }

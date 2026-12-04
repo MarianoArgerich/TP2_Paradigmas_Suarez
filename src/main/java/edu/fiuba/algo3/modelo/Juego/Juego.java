@@ -5,6 +5,8 @@ import edu.fiuba.algo3.modelo.Turno.Turno;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 
+import java.util.List;
+
 public class Juego {
 
     private static final int TURNOS_POR_DEFECTO = 5;
@@ -80,6 +82,20 @@ public class Juego {
 
     public int getVeksEliminados(){
         return this.tablero.cantidadDeVeksEliminados();
+    }
+
+    public List<Posicion> getCasillasAlcanzables(Posicion origen) {
+        if (!this.getNombreFase().equals("FaseJugador")) {
+            return List.of();
+        }
+        return this.tablero.casillasAlcanzablesDesde(origen);
+    }
+
+    public List<Posicion> getObjetivosValidos(Posicion origen) {
+        if (!this.getNombreFase().equals("FaseJugador")) {
+            return List.of();
+        }
+        return this.tablero.objetivosValidosDesde(origen);
     }
 }
 

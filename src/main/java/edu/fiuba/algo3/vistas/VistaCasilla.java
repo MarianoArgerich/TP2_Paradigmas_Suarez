@@ -37,7 +37,7 @@ public class VistaCasilla extends StackPane {
         this.setMaxSize(TAMANIO_INICIAL, TAMANIO_INICIAL);
     }
 
-    public void actualizar(Casilla casilla, boolean seleccionada, boolean amenazada, boolean emergencia) {
+    public void actualizar(Casilla casilla, boolean seleccionada, boolean amenazada, boolean emergencia, boolean alcanzable, boolean objetivoValido) {
         this.getChildren().clear();
 
         String nombreTerreno = casilla.getTerreno().getClass().getSimpleName().toLowerCase();
@@ -61,6 +61,18 @@ public class VistaCasilla extends StackPane {
             peligro.setStroke(Color.ORANGERED);
             peligro.setStrokeWidth(2);
             this.getChildren().add(peligro);
+        }
+        if (alcanzable) {
+            Rectangle mov = crearRectanguloAjustable(4, Color.rgb(76, 201, 240, 0.30));
+            mov.setStroke(Color.web("#4cc9f0"));
+            mov.setStrokeWidth(2);
+            this.getChildren().add(mov);
+        }
+        if (objetivoValido) {
+            Rectangle obj = crearRectanguloAjustable(4, Color.rgb(128, 237, 153, 0.35));
+            obj.setStroke(Color.web("#80ed99"));
+            obj.setStrokeWidth(2);
+            this.getChildren().add(obj);
         }
 
         Ocupante ocupante = casilla.getOcupante();

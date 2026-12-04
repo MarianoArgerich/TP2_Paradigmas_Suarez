@@ -10,6 +10,8 @@ import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arma;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 
+import java.util.List;
+
 public class Movido implements Estado {
     private final Posicion posicionAnterior;
 
@@ -37,5 +39,15 @@ public class Movido implements Estado {
         }
         mech.salirDeAcido();
         mech.cambiarEstado(new MovimientoDeshecho());
+    }
+
+    @Override
+    public List<Posicion> obtenerCasillasAlcanzables(Mech mech, Posicion origen, Tablero tablero) {
+        return List.of();
+    }
+
+    @Override
+    public List<Posicion> obtenerObjetivosValidos(Arma arma, Posicion origen, Tablero tablero) {
+        return arma.obtenerObjetivosValidos(origen, tablero);
     }
 }
