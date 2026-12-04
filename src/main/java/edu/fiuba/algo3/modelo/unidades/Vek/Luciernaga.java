@@ -41,11 +41,4 @@ public class Luciernaga extends Vek {
         lineaDeTiro.explorarEn(tablero);
         return lineaDeTiro.alcanzaA(objetivo);
     }
-
-
-    @Override
-    public void caerAlAguaEn(Casilla casilla) {
-        this.vidaActual = 0;
-        super.caerAlAguaEn(casilla);
-    }
 }

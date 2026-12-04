@@ -10,10 +10,4 @@ public class Saltador extends Vek {
         super(2, 3, 2);
     }
 
-
-    @Override
-    public void caerAlAguaEn(Casilla casilla) {
-        this.vidaActual = 0;
-        super.caerAlAguaEn(casilla);
-    }
 }
