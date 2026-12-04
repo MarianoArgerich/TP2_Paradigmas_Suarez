@@ -99,6 +99,7 @@ public abstract class Vek extends Unidad implements Atacante {
 
     @Override
     public void caerAlAguaEn(Casilla casilla) {
+        this.vidaActual = 0;
         casilla.vaciar();
     }
 
