@@ -103,7 +103,6 @@ public class Casilla {
     }
 
 
-    //se usa pa los test, NO BORRAR
     public boolean amenazaPosicion(Vek atacante, Direccion direccion, Posicion posicionObjetivo, Tablero tablero) {
         return atacante.amenazaDesde(this.posicion, direccion, posicionObjetivo, tablero);
     }

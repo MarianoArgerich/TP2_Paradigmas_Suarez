@@ -1,4 +1,4 @@
-package edu.fiuba.algo3.Unitarios.mech;
+package edu.fiuba.algo3.Unitarios.Mech;
 
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;

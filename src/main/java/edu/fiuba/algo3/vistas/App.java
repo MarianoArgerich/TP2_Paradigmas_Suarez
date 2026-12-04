@@ -1,7 +1,9 @@
 package edu.fiuba.algo3.vistas;
 
 import edu.fiuba.algo3.SystemInfo;
-import edu.fiuba.algo3.controllers.FabricaNivel;
+import edu.fiuba.algo3.controllers.FabricaPartida;
+import edu.fiuba.algo3.controllers.mapas.FabricaMapaCordillera;
+import edu.fiuba.algo3.controllers.mapas.FabricaMapaCostero;
 import edu.fiuba.algo3.modelo.Juego.Juego;
 import edu.fiuba.algo3.vistas.componentes.VistaMenuPrincipal;
 import javafx.application.Application;
@@ -21,6 +23,7 @@ public class App extends Application {
 
     private Stage stage;
     private Scene scene;
+    public ReproductorSonido sonido;
 
     @Override
     public void start(Stage stage) {
@@ -31,23 +34,34 @@ public class App extends Application {
         stage.setMinHeight(520);
         stage.setScene(scene);
 
+        this.sonido = new ReproductorSonido();
+
         mostrarMenuInicial();
         stage.show();
     }
 
     private void mostrarMenuInicial() {
+        this.sonido.reproducirMusicaMenu();
         VistaMenuPrincipal menu = new VistaMenuPrincipal(this::iniciarPartida);
         scene.setRoot(menu);
     }
 
     private void iniciarPartida() {
-        Juego juego = FabricaNivel.crearPartidaEstandar();
-        VistaJuego vistaJuego = new VistaJuego(juego, this::iniciarPartida);
+        this.sonido.reproducirMusicaJuego();
+        Juego juego = new FabricaPartida(new FabricaMapaCostero()).crear();
+        VistaJuego vistaJuego = new VistaJuego(juego, this::iniciarPartida, this.sonido);
         scene.setRoot(vistaJuego);
     }
 
     public static void main(String[] args) {
         launch();
+    }
+
+    @Override
+    public void stop() {
+        if (this.sonido != null) {
+            this.sonido.detenerMusica();
+        }
     }
 
 }

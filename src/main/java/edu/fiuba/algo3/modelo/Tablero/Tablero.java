@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.SinEmergencia;
 import edu.fiuba.algo3.modelo.Turno.Fases.Emergencia.AparicionVek;
 
 import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContadorMechs;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.ContadorVeks;
 import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
 import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.VisitanteDeTablero;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
@@ -29,10 +30,12 @@ public class Tablero {
     private final RedElectrica redElectrica;
     private final List<AtaqueAnunciado> ataquesAnunciados = new ArrayList<>();
     private AparicionVek emergenciaActual = new SinEmergencia();
+    private final ContadorVeks veksTotales = new ContadorVeks();
 
     public Tablero(List<Casilla> casillas){
         this.casillas = casillas;
         this.redElectrica = new RedElectrica();
+        this.registrarVeksActuales();
     }
 
     public void aplicarEfecto(Posicion posicion, VisitanteDeTablero visitante) {
@@ -60,6 +63,7 @@ public class Tablero {
 
     public void colocarUnidad(Posicion posicion, Unidad unidad) {
         casillaEn(posicion).colocarOcupante(unidad);
+        unidad.aceptar(this.veksTotales);
     }
 
     public void mover(Posicion origen, Direccion direccion, int distancia) {
@@ -119,6 +123,7 @@ public class Tablero {
     public void resolverEmergencia() {
         this.emergenciaActual.resolver(this);
         this.emergenciaActual = new SinEmergencia();
+        this.registrarVeksActuales();
     }
 
     public void anunciarEmergencia(Vek vek) {
@@ -159,12 +164,10 @@ public class Tablero {
         casilla.aceptar(visitante);
     }
 
-    //se usa pa los test, NO BORRAR
     public int getEnergia(){
         return this.redElectrica.getEnergia();
     }
 
-    //se usa SOLO PARA LOS TESTS, NO BORRAR
     public boolean vekAmenazaEnDireccion(Vek atacante, Direccion direccion, Posicion posicionObjetivo) {
         for (Casilla casilla : casillas) {
             if (casilla.tieneUnidad(atacante)) {
@@ -175,7 +178,6 @@ public class Tablero {
     }
 
 
-    //se usa SOLO PARA LOS TESTS, NO BORRAR
     public boolean tieneAtaqueAnunciadoEn(Posicion posicion) {
         for (AtaqueAnunciado ataque : ataquesAnunciados) {
             if (ataque.amenazaA(posicion, this)) {
@@ -185,7 +187,6 @@ public class Tablero {
         return false;
     }
 
-    //se usa SOLO PARA LOS TESTS, NO BORRAR
     public boolean tieneEmergenciaAnunciadaEn(Posicion posicion) {
         return this.emergenciaActual.estaEn(posicion);
     }
@@ -211,7 +212,26 @@ public class Tablero {
         return contador.cantidad();
     }
 
+
     public Casilla getCasilla(Posicion posicion) {
         return this.casillaEn(posicion);
+    }
+
+    private void registrarVeksActuales() {
+        for (Casilla casilla : casillas) {
+            casilla.aceptar(this.veksTotales);
+        }
+    }
+
+    private int cantidadDeVeksVivos() {
+        ContadorVeks veksVivos = new ContadorVeks();
+        for (Casilla casilla : casillas) {
+            casilla.aceptar(veksVivos);
+        }
+        return veksVivos.cantidad();
+    }
+
+    public int cantidadDeVeksEliminados() {
+        return this.veksTotales.cantidad() - this.cantidadDeVeksVivos();
     }
 }

@@ -6,6 +6,7 @@ import edu.fiuba.algo3.modelo.Juego.Victoria;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.vistas.VistaJuego;
+import edu.fiuba.algo3.vistas.ReproductorSonido;
 
 public class ControladorJuego {
 
@@ -15,10 +16,13 @@ public class ControladorJuego {
     private final VistaJuego vista;
     private Posicion posicionSeleccionada;
     private ModoAccion modoActual = ModoAccion.SELECCIONAR;
+    private final ReproductorSonido sonido;
 
-    public ControladorJuego(Juego juego, VistaJuego vista) {
+
+    public ControladorJuego(Juego juego, VistaJuego vista, ReproductorSonido sonido) {
         this.juego = juego;
         this.vista = vista;
+        this.sonido = sonido;
     }
 
     public Posicion getPosicionSeleccionada() {
@@ -33,7 +37,6 @@ public class ControladorJuego {
         try {
             if (modoActual == ModoAccion.SELECCIONAR) {
                 this.posicionSeleccionada = posicion;
-                ReproductorSonido.reproducir("seleccion.wav");
                 vista.mostrarMensaje("Casilla seleccionada.");
             } else if (modoActual == ModoAccion.MOVER) {
                 ejecutarMovimiento(posicion);
@@ -41,7 +44,6 @@ public class ControladorJuego {
                 ejecutarAtaque(posicion);
             }
         } catch (RuntimeException e) {
-            ReproductorSonido.reproducir("error.wav");
             vista.mostrarError(e.getMessage());
             this.modoActual = ModoAccion.SELECCIONAR;
         }
@@ -56,7 +58,6 @@ public class ControladorJuego {
         int distancia = posicionSeleccionada.distanciaA(destino);
         juego.mover(posicionSeleccionada, direccion, distancia);
 
-        ReproductorSonido.reproducir("mover.wav");
         this.posicionSeleccionada = destino;
         this.modoActual = ModoAccion.SELECCIONAR;
         vista.mostrarMensaje("Movimiento realizado.");
@@ -66,9 +67,14 @@ public class ControladorJuego {
         if (posicionSeleccionada == null) {
             throw new IllegalStateException("Primero selecciona un Mech.");
         }
+        int veksAntes = juego.getVeksEliminados();
         juego.atacar(posicionSeleccionada, objetivo);
 
-        ReproductorSonido.reproducir("ataque.wav");
+        sonido.reproducirDisparo();
+        if (juego.getVeksEliminados() > veksAntes) {
+            sonido.muerte();
+        }
+
         this.modoActual = ModoAccion.SELECCIONAR;
         vista.mostrarMensaje("Ataque ejecutado.");
     }
@@ -100,12 +106,10 @@ public class ControladorJuego {
         }
         try {
             juego.deshacerMovimiento(posicionSeleccionada);
-            ReproductorSonido.reproducir("seleccion.wav");
             this.posicionSeleccionada = null;
             this.modoActual = ModoAccion.SELECCIONAR;
             vista.mostrarMensaje("Movimiento deshecho.");
         } catch (RuntimeException e) {
-            ReproductorSonido.reproducir("error.wav");
             vista.mostrarError(e.getMessage());
         }
         vista.actualizar();
@@ -113,27 +117,44 @@ public class ControladorJuego {
 
     public void avanzarFase() {
         try {
+            int veksAntes = juego.getVeksEliminados();
+            int mechsAntes = juego.getTablero().cantidadDeMechsVivos();
+
             juego.avanzarFase();
-            ReproductorSonido.reproducir("fase.wav");
+
+            if (juego.getVeksEliminados() > veksAntes
+                    || juego.getTablero().cantidadDeMechsVivos() < mechsAntes) {
+                sonido.muerte();
+            }
+
             this.posicionSeleccionada = null;
             this.modoActual = ModoAccion.SELECCIONAR;
             vista.mostrarMensaje("Fase actual: " + juego.getNombreFase());
 
             if (juego.getEstado().equals(new Victoria())) {
                 vista.actualizar();
-                ReproductorSonido.reproducir("victoria.wav");
-                vista.mostrarFinDePartida("¡VICTORIA! Sobreviviste a la invasión Vek.");
+                sonido.detenerMusica();
+                sonido.reproducirVictoria();
+                vista.mostrarFinDePartida("¡VICTORIA! Sobreviviste a la invasión Vek.\n\n"
+                        + "Vek eliminados: " + juego.getVeksEliminados() + "\n"
+                        + "Red Eléctrica final: " + juego.getEnergia());
                 return;
             } else if (juego.getEstado().equals(new Derrota())) {
                 vista.actualizar();
-                ReproductorSonido.reproducir("derrota.wav");
-                vista.mostrarFinDePartida("DERROTA. La red eléctrica o tus Mechs cayeron.");
+                sonido.detenerMusica();
+                sonido.reproducirDerrota();
+                vista.mostrarFinDePartida("DERROTA. La red eléctrica o tus Mechs cayeron.\n\n"
+                        + "Vek eliminados: " + juego.getVeksEliminados() + "\n"
+                        + "Red Eléctrica final: " + juego.getEnergia());
                 return;
             }
         } catch (RuntimeException e) {
-            ReproductorSonido.reproducir("error.wav");
             vista.mostrarError(e.getMessage());
         }
         vista.actualizar();
+    }
+
+    public void salir() {
+        vista.confirmarSalida();
     }
 }
