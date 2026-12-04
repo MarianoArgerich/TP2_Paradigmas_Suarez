@@ -10,12 +10,18 @@ public class ReproductorSonido {
 
     private AudioClip sonidoDeDisparo;
     private AudioClip sonidoMuerte;
-    private MediaPlayer musicaDeFondo;
+    private AudioClip sonidoVictoria;
+    private AudioClip sonidoDerrota;
+    private MediaPlayer musicaJuego;
+    private MediaPlayer musicaMenu;
 
     public ReproductorSonido() {
-        this.sonidoDeDisparo = cargarEfecto("/sonidos/DISPARO.wav");
-        this.sonidoMuerte = cargarEfecto("/sonidos/MUERTE.wav");
-        this.musicaDeFondo = cargarMusica("/sonidos/DISPARO.wav");
+        this.sonidoDeDisparo = cargarEfecto("/sonidos/SOUNDSHOOT.wav");
+        this.sonidoMuerte = cargarEfecto("/sonidos/SOUNDFAHH.wav");
+        this.sonidoVictoria = cargarEfecto("/sonidos/SOUNDVICTORIA.wav");
+        this.sonidoDerrota = cargarEfecto("/sonidos/SOUNDDERROTA.wav");
+        this.musicaJuego = cargarMusica("/sonidos/SOUNDTRACKJUEGO.wav");
+        this.musicaMenu = cargarMusica("/sonidos/SOUNDTRACKINICIO.wav");
     }
 
     private AudioClip cargarEfecto(String ruta) {
@@ -48,20 +54,39 @@ public class ReproductorSonido {
         this.sonidoDeDisparo.play();
     }
 
-    public void reproducirMusica(){
-        if (this.musicaDeFondo != null) {
-            this.musicaDeFondo.play();
-        }
-    }
-
     public void detenerMusica(){
-        if (this.musicaDeFondo != null) {
-            this.musicaDeFondo.stop();
+        if (this.musicaMenu != null) {
+            this.musicaMenu.stop();
+        }
+        if (this.musicaJuego != null) {
+            this.musicaJuego.stop();
         }
     }
 
     public void muerte(){
         this.sonidoMuerte.play();
+    }
+
+    public void reproducirMusicaMenu() {
+        detenerMusica();
+        if (this.musicaMenu != null) {
+            this.musicaMenu.play();
+        }
+    }
+
+    public void reproducirMusicaJuego() {
+        detenerMusica();
+        if (this.musicaJuego != null) {
+            this.musicaJuego.play();
+        }
+    }
+
+    public void reproducirVictoria() {
+        this.sonidoVictoria.play();
+    }
+
+    public void reproducirDerrota() {
+        this.sonidoDerrota.play();
     }
 
 }

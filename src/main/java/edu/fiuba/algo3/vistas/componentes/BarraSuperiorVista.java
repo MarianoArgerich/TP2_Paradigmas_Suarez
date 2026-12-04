@@ -25,7 +25,7 @@ public class BarraSuperiorVista extends HBox {
     }
 
     public void actualizar(Juego juego) {
-        lblEnergia.setText("Red Eléctrica: " + juego.getTablero().getEnergia());
+        lblEnergia.setText("Red Eléctrica: " + juego.getEnergia());
         lblTurno.setText("Turno: " + juego.getTurnoActual() + " / " + juego.getTurnosTotales());
         lblFase.setText("Fase: " + juego.getNombreFase());
     }

@@ -9,8 +9,8 @@ import edu.fiuba.algo3.vistas.componentes.BarraSuperiorVista;
 import edu.fiuba.algo3.vistas.componentes.PanelDetalle;
 import javafx.scene.control.Alert;
 import javafx.scene.layout.BorderPane;
-import javafx.application.Platform;
 import javafx.stage.Stage;
+import javafx.scene.control.ButtonType;
 
 public class VistaJuego extends BorderPane {
 
@@ -22,9 +22,9 @@ public class VistaJuego extends BorderPane {
     private final BarraAccionesVista barraAcciones;
 
 
-    public VistaJuego(Juego juego, Runnable alReiniciar) {
+    public VistaJuego(Juego juego, Runnable alReiniciar, ReproductorSonido sonido) {
         this.juego = juego;
-        this.controlador = new ControladorJuego(juego, this);
+        this.controlador = new ControladorJuego(juego, this, sonido);
 
         this.barraSuperior = new BarraSuperiorVista();
         this.vistaTablero = new VistaTablero(controlador);
@@ -69,5 +69,18 @@ public class VistaJuego extends BorderPane {
 
         Stage ventana = (Stage) this.getScene().getWindow();
         ventana.close();
+    }
+
+    public void confirmarSalida() {
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Salir");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Seguro que querés abandonar la partida?");
+        confirmacion.showAndWait().ifPresent(respuesta -> {
+            if (respuesta == ButtonType.OK) {
+                Stage ventana = (Stage) this.getScene().getWindow();
+                ventana.close();
+            }
+        });
     }
 }

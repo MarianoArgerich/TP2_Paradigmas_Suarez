@@ -21,7 +21,6 @@ public class RedElectrica {
         return this.energia > 0;
     }
 
-    //se usa pa los test, NO BORRAR
     public int getEnergia(){
         return this.energia;
     }
