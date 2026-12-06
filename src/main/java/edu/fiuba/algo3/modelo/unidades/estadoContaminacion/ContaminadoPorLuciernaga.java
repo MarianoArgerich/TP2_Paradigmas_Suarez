@@ -12,9 +12,6 @@ public class ContaminadoPorLuciernaga implements EstadoContaminacion {
     public void contaminarPorAcido(Unidad unidad) {}
 
     @Override
-    public void salirDeAcido(Unidad unidad) {}
-
-    @Override
     public void recibirDanio(Unidad unidad, int danio, Casilla casillaActual) {
         unidad.aplicarDanio(danio * 2, casillaActual);
     }

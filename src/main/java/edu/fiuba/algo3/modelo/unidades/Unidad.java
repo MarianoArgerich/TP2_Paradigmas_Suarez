@@ -23,7 +23,7 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
     private final int vidaMax;
     protected final int rangoDeMovimiento;
     protected int vidaActual;
-    private EstadoContaminacion estadoContaminacion;
+    protected EstadoContaminacion estadoContaminacion;
 
     protected Unidad(int vidaMax, int rangoDeMovimiento) {
         this.vidaMax = vidaMax;
@@ -82,10 +82,6 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
 
     public void contaminarPorAcido() {
         this.estadoContaminacion.contaminarPorAcido(this);
-    }
-
-    public void salirDeAcido() {
-        this.estadoContaminacion.salirDeAcido(this);
     }
 
     public void recibirDanio(int danio, Casilla casillaActual) {

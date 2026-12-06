@@ -9,10 +9,7 @@ import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.direccion.*;
 import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
-import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arco;
 import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arma;
-import edu.fiuba.algo3.modelo.unidades.Mech.Arma.DisparoCanion;
-import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Punio;
 import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Estado;
 import edu.fiuba.algo3.modelo.unidades.Mech.Estado.InicioTurno;
 import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Movido;
@@ -40,7 +37,7 @@ public class Mech extends Unidad implements DeshaceMovimiento, Atacante {
 
     @Override
     public void registrarMovimientoDesde(Posicion posicion) {
-        this.estado = new Movido(posicion);
+        this.estado = new Movido(posicion, this.estadoContaminacion);
     }
 
     @Override

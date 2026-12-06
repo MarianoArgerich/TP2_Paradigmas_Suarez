@@ -17,6 +17,7 @@ import edu.fiuba.algo3.modelo.unidades.Mech.Estado.MovimientoDeshecho;
 import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
+import edu.fiuba.algo3.modelo.unidades.estadoContaminacion.NoContaminado;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -74,7 +75,7 @@ public class EstadoMechTest {
         Casilla casilla = new Casilla(new Posicion(0, 1));
         Mech mech = new FabricaCombate().crear();
         Tablero tablero = new Tablero(List.of(casilla));
-        Estado movido = new Movido(new Posicion(0, 0));
+        Estado movido = new Movido(new Posicion(0, 0), new NoContaminado());
 
         assertThrows(YaSeMovioException.class,
                 () -> movido.mover(mech, casilla, new Arriba(), 1, tablero));
@@ -88,7 +89,7 @@ public class EstadoMechTest {
         actualConAcido.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(anterior, actualConAcido));
 
-        new Movido(new Posicion(0, 0)).deshacerMovimiento(mech, actualConAcido, tablero);
+        new Movido(new Posicion(0, 0), new NoContaminado()).deshacerMovimiento(mech, actualConAcido, tablero);
 
         assertTrue(tablero.unidadEstaEn(mech, new Posicion(0, 0)));
     }
@@ -101,7 +102,7 @@ public class EstadoMechTest {
         actualConAcido.colocarOcupante(mech);
         Tablero tablero = new Tablero(List.of(anterior, actualConAcido));
 
-        new Movido(new Posicion(0, 0)).deshacerMovimiento(mech, actualConAcido, tablero);
+        new Movido(new Posicion(0, 0), new NoContaminado()).deshacerMovimiento(mech, actualConAcido, tablero);
         mech.recibirDanio(1, anterior);
 
         assertTrue(mech.suVidaEsIgualA(2));

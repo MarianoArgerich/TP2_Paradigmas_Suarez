@@ -13,11 +13,6 @@ public class ContaminadoPorAcido implements EstadoContaminacion {
     public void contaminarPorAcido(Unidad unidad) {}
 
     @Override
-    public void salirDeAcido(Unidad unidad) {
-        unidad.cambiarEstadoContaminacion(new NoContaminado());
-    }
-
-    @Override
     public void recibirDanio(Unidad unidad, int danio, Casilla casillaActual) {
         unidad.aplicarDanio(danio * 2, casillaActual);
     }

@@ -9,8 +9,6 @@ public interface EstadoContaminacion {
 
      void contaminarPorAcido(Unidad unidad);
 
-     void salirDeAcido(Unidad unidad);
-
      void recibirDanio(Unidad unidad, int danio, Casilla casillaActual);
 
 
