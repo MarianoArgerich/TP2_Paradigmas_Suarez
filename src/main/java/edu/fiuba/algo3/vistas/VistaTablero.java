@@ -3,25 +3,13 @@ package edu.fiuba.algo3.vistas;
 import edu.fiuba.algo3.controllers.CasillaClick;
 import edu.fiuba.algo3.controllers.ControladorJuego;
 import edu.fiuba.algo3.modelo.Juego.Juego;
-import edu.fiuba.algo3.modelo.Ocupante.SinOcupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
-import edu.fiuba.algo3.modelo.casillas.Terreno.Agua;
-import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.direccion.*;
-import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
-import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arco;
-import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arma;
-import edu.fiuba.algo3.modelo.unidades.Mech.Arma.DisparoCanion;
-import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Estado;
-import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Finalizado;
-import edu.fiuba.algo3.modelo.unidades.Mech.Estado.Movido;
-import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import javafx.geometry.Pos;
 import javafx.scene.layout.GridPane;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class VistaTablero extends GridPane {
