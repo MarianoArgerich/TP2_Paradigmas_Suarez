@@ -1,0 +1,90 @@
+
+@startuml
+skinparam sequenceMessageAlign center
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontSize 13
+autonumber
+
+actor "test" as Test
+participant "mechCanion:Mech" as Mech
+participant "luciernaga:Luciernaga" as Luciernaga
+participant "tablero:Tablero" as Tablero
+
+participant ":Posicion" as Posicion
+participant "origen:Casilla" as Casilla
+
+
+Test -> Tablero: atacar(atacante, objetivo)
+activate Tablero
+Tablero -> Casilla: ejecutarAtaque(objetivo, this)
+create participant "ataque:AtaqueDesdeCasilla" as Ataque
+Casilla -->> Ataque : <<create>> AtaqueDesdeCasilla(origen,objetivo,tablero,acido)
+
+Casilla -> Mech: aceptar(ataque)
+Mech -> Ataque: visitar(this)
+
+Ataque -> Mech: verificarAtaqueEn(acido)
+participant ":Terreno" as Terreno
+Mech -> Terreno: verificarAtaqueDe(this)
+Terreno --> Mech
+Mech --> Ataque
+
+Ataque -> Mech: atacar(origen,objetivo,tablero)
+
+participant "inicioTurno:Estado" as Estado
+Mech -> Estado: atacar(this,arma,origen,objetivo,tablero)
+
+participant "disparoCanion:DisparoCanion" as Arma
+
+
+Estado -> Arma: ejecutarAtaque(origen, objetivo, tablero)
+
+Arma -> Posicion: calcularDireccionHacia(objetivo)
+
+Posicion -> Posicion : validarPosicionObjetivo(objetivo)
+Posicion -> Posicion : validarAlineacionCon(objetivo)
+
+create participant "derecha:Direccion" as Derecha
+Posicion -->> Derecha : <<create>> Derecha()
+
+Derecha --> Posicion: this
+
+Posicion --> Arma : derecha
+
+
+create participant "golpe:Golpe" as Golpe
+Arma --> Golpe: <<create>> Golpe(danio,direccion)
+
+create participant "proyectil:Proyectil" as Proyectil
+
+Arma --> Proyectil: <<create>> Proyectil(direccion,golpe)
+
+Arma -> Posicion: siguienteEn(direccion)
+
+Posicion -> Derecha: calcularSiguientePosicion(this)
+
+Derecha -> Posicion: desplazar(1,0)
+
+Arma -> Tablero: aplicarEfecto(posicionInicial, proyectil)
+
+loop mientras la casilla este vacia
+Tablero -> Casilla: aceptar(proyectil, this)
+Casilla -> Proyectil: visitar(sinOcupante, terreno, casillaActual, tablero)
+Proyectil -> Casilla: siguienteEn(direccion)
+Casilla -> Posicion: siguienteEn(direccion)
+Proyectil -> Tablero: aplicarEfecto(posicionSiguiente, this)
+end
+
+Tablero -> Casilla: aceptar(proyectil, this)
+Casilla -> Proyectil: visitar(unidad|destruible|montania, terreno, casillaActual, tablero)
+Proyectil -> Casilla: aceptar(golpe, tablero)
+Casilla -> Golpe: visitar(unidad, terreno, casillaActual, tablero)
+Golpe -> Luciernaga: recibirDanio(1, casillaActual)
+Golpe -> Casilla: aceptar(empuje, tablero)
+
+
+
+
+
+@enduml
