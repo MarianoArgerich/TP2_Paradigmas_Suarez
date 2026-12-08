@@ -1,0 +1,37 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Casilla {
+}
+
+abstract class Terreno <<abstract>> {
+    + {abstract} reaccionarAlIngresoDe(unidad: Unidad, casilla: Casilla): void
+    + equals(obj: Object): boolean
+    + verificarAtaqueDe(unidad: Unidad): void
+    + validarEmergencia(): void
+    + agregarCandidataParaEmergenciaA(ocupante: Ocupante, posicion: Posicion, posiciones: List<Posicion>): void
+    + verificarPuedeIngresar(): void
+    + {abstract} evaluarMovimientoVek(vek: Vek, exploradorMovimientoVek: ExploradorMovimientoVek, casillaActual: Casilla, tablero: Tablero): void
+}
+
+class Suelo {
+    + validarEmergencia(): void
+    + agregarCandidataParaEmergenciaA(ocupante: Ocupante, posicion: Posicion, posiciones: List<Posicion>): void
+}
+
+class Agua {
+    + verificarAtaqueDe(unidad: Unidad): void
+}
+
+class Acido {
+}
+
+' Herencia
+Terreno <|-- Suelo
+Terreno <|-- Agua
+Terreno <|-- Acido
+
+' Relaciones con Casilla
+Casilla "1" *-- "1" Terreno : "terreno"
+
+@enduml

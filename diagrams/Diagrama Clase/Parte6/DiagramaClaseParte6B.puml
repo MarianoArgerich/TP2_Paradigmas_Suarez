@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class VisitanteDeTablero <<abstract>> {
+}
+
+class Golpe {
+}
+
+class Empuje {
+    - direccion: Direccion
+    + Empuje(direccion: Direccion)
+}
+
+class ImpactoDeEmpuje {
+    - origen: Casilla
+    + ImpactoDeEmpuje(origen: Casilla)
+}
+
+class DanioPorColision {
+}
+
+' Herencia
+VisitanteDeTablero <|-- Golpe
+VisitanteDeTablero <|-- Empuje
+VisitanteDeTablero <|-- ImpactoDeEmpuje
+VisitanteDeTablero <|-- DanioPorColision
+
+' Encadenamiento de visitantes
+Golpe ..> Empuje : "dispara"
+Empuje ..> ImpactoDeEmpuje : "dispara"
+ImpactoDeEmpuje ..> DanioPorColision : "dispara en colisión"
+
+@enduml

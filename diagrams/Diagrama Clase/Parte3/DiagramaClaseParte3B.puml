@@ -1,0 +1,66 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Unidad <<abstract>> {
+}
+
+abstract class Arma <<abstract>> {
+}
+
+interface Atacante <<interface>> {
+    + atacar(origen: Posicion, objetivo: Posicion, tablero: Tablero): void
+}
+
+interface DeshaceMovimiento <<interface>> {
+    + deshacerMovimientoDesde(casillaActual: Casilla, tablero: Tablero): void
+}
+
+class Mech {
+    - arma: Arma
+    - estado: Estado
+    + Mech(vidaMax: int, movimiento: int, arma: Arma)
+    + cambiarEstado(estado: Estado): void
+    + registrarMovimientoDesde(posicion: Posicion): void
+    + moverDesde(origen: Casilla, direccion: Direccion, distancia: int, tablero: Tablero): void
+    + ejecutarDesplazamiento(origen: Casilla, direccion: Direccion, distancia: int, tablero: Tablero): void
+    + verificarAtaqueEnAgua(): void
+    + aceptar(visitante: VisitanteDeAcciones): void
+    + reiniciarTurno(): void
+}
+
+interface Estado <<interface>> {
+    + mover(mech: Mech, origen: Casilla, direccion: Direccion, distancia: int, tablero: Tablero): void
+    + atacar(mech: Mech, arma: Arma, origen: Posicion, objetivo: Posicion, tablero: Tablero): void
+    + deshacerMovimiento(mech: Mech, casillaActual: Casilla, tablero: Tablero): void
+}
+
+class InicioTurno {
+}
+
+class Movido {
+    - posicionAnterior: Posicion
+    - contaminacionAnterior: EstadoContaminacion
+    + Movido()
+}
+
+class MovimientoDeshecho {
+}
+
+class Finalizado {
+}
+
+' Herencia y Realización
+Unidad <|-- Mech
+Atacante <|.. Mech
+DeshaceMovimiento <|.. Mech
+
+Estado <|.. InicioTurno
+Estado <|.. Movido
+Estado <|.. MovimientoDeshecho
+Estado <|.. Finalizado
+
+' Relaciones estructurales
+Mech "1" *-- "1" Estado : "estado"
+Mech "1" *-- "1" Arma : "arma"
+
+@enduml

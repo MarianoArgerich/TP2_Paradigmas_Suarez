@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class VisitanteDeTablero <<abstract>> {
+}
+
+
+class ExploradorMovimientoMech {
+    - direccion: Direccion
+    - posicionActual: Posicion
+    - pasosRestantes: int
+    - alcanzables: List<Posicion>
+    + ExploradorMovimientoMech(origen: Posicion, direccion: Direccion, rango: int, alcanzables: List<Posicion>)
+    + explorarEn(tablero: Tablero): void
+}
+
+class ExploradorMovimientoVek {
+    - vek: Vek
+    - origen: Posicion
+    - direccion: Direccion
+    - rangoMax: int
+    - movimientos: List<Desplazamiento>
+    - distanciaActual: int
+    + ExploradorMovimientoVek(vek: Vek, origen: Posicion, direccion: Direccion, rangoMax: int, movimientos: List<Desplazamiento>)
+    + explorarDesde(posicionActual: Posicion, tablero: Tablero): void
+    + aceptarPasoYContinuar(casillaActual: Casilla, tablero: Tablero): void
+}
+' Herencia
+
+VisitanteDeTablero <|-- ExploradorMovimientoMech
+VisitanteDeTablero <|-- ExploradorMovimientoVek
+
+
+@enduml

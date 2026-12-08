@@ -1,0 +1,102 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Terreno <<abstract>> {
+}
+
+abstract class Ocupante <<abstract>> {
+}
+
+class Posicion {
+}
+
+abstract class VisitanteDeTablero <<abstract>> {
+}
+
+abstract class VisitanteDeAcciones <<abstract>> {
+}
+
+class RedElectrica {
+    - energia: int
+    + RedElectrica()
+    + reducirEnergia(): void
+    - hayEnergia(): boolean
+}
+
+class Tablero {
+    - casillas: List<Casilla>
+    - redElectrica: RedElectrica
+    - ataquesAnunciados: List<AtaqueAnunciado>
+    - emergenciaActual: AparicionVek
+    - veksTotales: ContadorVeks
+    + Tablero(casillas: List<Casilla>)
+    + aplicarEfecto(posicion: Posicion, visitante: VisitanteDeTablero): void
+    - casillaEn(posicion: Posicion): Casilla
+    + transferirOcupanteA(origen: Casilla, destino: Posicion): void
+    + colocarUnidad(posicion: Posicion, unidad: Unidad): void
+    + mover(origen: Posicion, direccion: Direccion, distancia: int): void
+    + atacar(origen: Posicion, objetivo: Posicion): void
+    + unidadEstaEn(unidad: Unidad, posicion: Posicion): boolean
+    + anunciarAtaque(atacante: Vek, direccion: Direccion): void
+    + deshacerMovimiento(posicionActual: Posicion): void
+    + reducirRedElectrica(): void
+    + obtenerPosicionesDeEdificios(): List<Posicion>
+    + resolverAtaques(): void
+    + ejecutarAtaqueVek(atacante: Vek, direccion: Direccion): void
+    + resolverEmergencia(): void
+    + anunciarEmergencia(vek: Vek): void
+    + anunciarEmergencia(posicion: Posicion, vek: Vek): void
+    + obtenerPosicionesDisponiblesParaEmergencia(): List<Posicion>
+    + aplicarEnOcupante(posicion: Posicion, visitante: VisitanteDeAcciones): void
+    + getEnergia(): int
+    + vekAmenazaEnDireccion(atacante: Vek, direccion: Direccion, posicionObjetivo: Posicion): boolean
+    + tieneAtaqueAnunciadoEn(posicion: Posicion): boolean
+    + tieneEmergenciaAnunciadaEn(posicion: Posicion): boolean
+    + ejecutarTurnoVeks(): void
+    + reiniciarTurnoMechs(): void
+    + cantidadDeMechsVivos(): void
+    + contienePosicion(posicion: Posicion): boolean
+}
+
+class Casilla {
+    - posicion: Posicion
+    - terreno: Terreno
+    - ocupante: Ocupante
+    + Casilla(posicion: Posicion)
+    + Casilla(posicion: Posicion, terreno: Terreno)
+    + aceptar(visitante: VisitanteDeTablero, tablero: Tablero): void
+    + aceptar(visitante: VisitanteDeAcciones): void
+    + estaEn(otraPosicion: Posicion): boolean
+    + tieneUnidad(unidad: Unidad): boolean
+    + colocarOcupante(nuevoOcupante: Ocupante): void
+    + transferirOcupanteA(casillaDestino: Casilla): void
+    + vaciar(): void
+    + siguienteEn(direccion: Direccion): Posicion
+    + notificarMovimientoA(unidad: Unidad): void
+    + ejecutarAtaque(objetivo: Posicion, tablero: Tablero): void
+    + deshacerMovimientoOcupante(tablero: Tablero): void
+    + moverOcupante(direccion: Direccion, distancia: int, tablero: Tablero): void
+    + agregarPosicionDeEdificioA(posiciones: List<Posicion>): void
+    + amenazaPosicion(atacante: Vek, direccion: Direccion, posicionObjetivo: Posicion, tablero: Tablero): boolean
+    + ejecutarAtaqueVek(atacante: Vek, direccion: Direccion, tablero: Tablero): void
+    + agregarPosicionCandidataParaEmergenciaA(posiciones: List<Posicion>): void
+    + validarEmergencia(): void
+    + ejecutarTurnoVek(tablero: Tablero, yaActuaron: List<Vek>): void
+    + reiniciarTurnoMech(): void
+}
+
+' Relaciones estructurales
+Tablero "1" *-- "1..*" Casilla : "casillas"
+Tablero "1" *-- "1" RedElectrica : "redElectrica"
+
+Casilla "1" *-- "1" Posicion : "posicion"
+Casilla "1" *-- "1" Terreno : "terreno"
+Casilla "1" o-- "1" Ocupante : "ocupante"
+
+' Dependencias con visitantes
+Tablero ..> VisitanteDeTablero : "aplica"
+Tablero ..> VisitanteDeAcciones : "aplica"
+Casilla ..> VisitanteDeTablero : "acepta"
+Casilla ..> VisitanteDeAcciones : "acepta"
+
+@enduml

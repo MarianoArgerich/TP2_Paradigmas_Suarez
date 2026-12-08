@@ -1,0 +1,65 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Posicion {
+    - x: int
+    - y: int
+    + Posicion(x: int, y: int)
+    + desplazar(deltaX: int, deltaY: int): Posicion
+    + siguienteEn(direccion: Direccion): Posicion
+    - estaEnLineaRectaCon(otra: Posicion): boolean
+    - estaEnArea(otra: Posicion): boolean
+    + validarAdyacenciaCon(otra: Posicion): void
+    + validarAlineacionCon(otra: Posicion): void
+    + validarFueraDeAreaDe(otra: Posicion): void
+    - validarPosicionObjetivo(objetivo: Posicion): void
+    + calcularDireccionHacia(objetivo: Posicion): Direccion
+    + equals(o: Object): boolean
+    + hashCode(): int
+    + esMenorQue(otra: Posicion): boolean
+    + distanciaA(otra: Posicion): int
+}
+
+class Desplazamiento {
+    - origen: Posicion
+    - direccion: Direccion
+    - distancia: int
+    + Desplazamiento(origen: Posicion, direccion: Direccion, distancia: int)
+    + sinMover(origen: Posicion): Desplazamiento
+    + destino(): Posicion
+    + aplicarEn(tablero: Tablero): void
+    + esMenorQue(otro: Desplazamiento): boolean
+}
+
+interface Direccion <<interface>> {
+    + calcularSiguientePosicion(posicion: Posicion): Posicion
+}
+
+class Arriba {
+}
+
+class Abajo {
+}
+
+class Derecha {
+}
+
+class Izquierda {
+}
+
+class SinDireccion {
+}
+
+' Realización
+Direccion <|.. Arriba
+Direccion <|.. Abajo
+Direccion <|.. Derecha
+Direccion <|.. Izquierda
+Direccion <|.. SinDireccion
+
+' Relaciones estructurales y dependencias
+Desplazamiento "1" o-- "1" Posicion : "origen"
+Desplazamiento "1" o-- "1" Direccion : "direccion"
+Posicion ..> Direccion : "calcula / usa"
+
+@enduml

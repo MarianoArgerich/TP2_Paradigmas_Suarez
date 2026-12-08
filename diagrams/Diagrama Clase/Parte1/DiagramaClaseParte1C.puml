@@ -1,0 +1,51 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Tablero {
+}
+
+class FaseVek {
+}
+
+interface GeneradorEmergencias <<interface>> {
+    + generarEn(tablero: Tablero): void
+}
+
+class GeneradorEmergenciasAleatorio {
+    - random: Random
+    - crearVekAleatorio(): Vek
+}
+
+class GeneradorEmergenciasFijo {
+    - posicion: Posicion
+    - vek: Vek
+    + GeneradorEmergenciasFijo(posicion: Posicion, vek: Vek)
+}
+
+interface AparicionVek <<interface>> {
+    + estaEn(posicion: Posicion): boolean
+    + resolver(tablero: Tablero): void
+}
+
+class EmergenciaAnunciada {
+    - posicion: Posicion
+    - vek: Vek
+    + EmergenciaAnunciada(posicion: Posicion, vek: Vek)
+}
+
+class SinEmergencia {
+}
+
+' Realización
+GeneradorEmergencias <|.. GeneradorEmergenciasAleatorio
+GeneradorEmergencias <|.. GeneradorEmergenciasFijo
+
+AparicionVek <|.. EmergenciaAnunciada
+AparicionVek <|.. SinEmergencia
+
+' Relaciones estructurales y dependencia
+FaseVek "1" o-- "1" GeneradorEmergencias : "generadorEmergencias"
+Tablero "1" *-- "1" AparicionVek : "emergenciaActual"
+GeneradorEmergencias ..> Tablero : "anuncia en"
+
+@enduml

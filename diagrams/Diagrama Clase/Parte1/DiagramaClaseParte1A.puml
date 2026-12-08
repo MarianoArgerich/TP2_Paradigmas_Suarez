@@ -1,0 +1,61 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Tablero {
+}
+
+class Turno {
+}
+
+class Juego {
+    - TURNOS_POR_DEFECTO: int
+    - tablero: Tablero
+    - turno: Turno
+    - turnosTotales: int
+    - turnoActual: int
+    - estado: EstadoJuego
+    + Juego(tablero: Tablero)
+    + Juego(tablero: Tablero, turno: Turno)
+    + Juego(tablero: Tablero, turno: Turno, turnosTotales: int)
+    + evaluarFinDePartida(): void
+    + mover(origen: Posicion, direccion: Direccion, distancia: int): void
+    + atacar(origen: Posicion, objetivo: Posicion): void
+    + deshacerMovimiento(posicionActual: Posicion): void
+    + avanzarFase(): void
+    + avanzarNumeroDeTurno(): void
+}
+
+abstract class EstadoJuego <<abstract>> {
+    + mover(turno: Turno, origen: Posicion, direccion: Direccion, distancia: int): void
+    + atacar(turno: Turno, origen: Posicion, objetivo: Posicion): void
+    + deshacerMovimiento(turno: Turno, posicionActual: Posicion): void
+    + avanzarFase(turno: Turno, juego: Juego): void
+    + evaluarFin(tablero: Tablero, turnoActual: int, turnosTotales: int): EstadoJuego
+    + equals(obj: Object): boolean
+}
+
+class EnCurso {
+    + mover(turno: Turno, origen: Posicion, direccion: Direccion, distancia: int): void
+    + atacar(turno: Turno, origen: Posicion, objetivo: Posicion): void
+    + deshacerMovimiento(turno: Turno, posicionActual: Posicion): void
+    + avanzarFase(turno: Turno, juego: Juego): void
+    + evaluarFin(tablero: Tablero, turnoActual: int, turnosTotales: int): EstadoJuego
+}
+
+class Victoria {
+}
+
+class Derrota {
+}
+
+' Herencia
+EstadoJuego <|-- EnCurso
+EstadoJuego <|-- Victoria
+EstadoJuego <|-- Derrota
+
+' Relaciones estructurales
+Juego "1" *-- "1" EstadoJuego : "estado"
+Juego "1" *-- "1" Turno : "turno"
+Juego "1" o-- "1" Tablero : "tablero"
+
+@enduml
