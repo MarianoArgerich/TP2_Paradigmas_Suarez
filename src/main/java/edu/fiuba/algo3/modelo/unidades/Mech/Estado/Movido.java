@@ -35,9 +35,9 @@ public class Movido implements Estado {
 
     @Override
     public void deshacerMovimiento(Mech mech, Casilla casillaActual, Tablero tablero) {
-        mech.cambiarEstadoContaminacion(this.contaminacionAnterior);
         try {
             tablero.transferirOcupanteA(casillaActual, this.posicionAnterior);
+            mech.cambiarEstadoContaminacion(this.contaminacionAnterior);
         } catch (CasillaInvalidaException e) {
             throw new NoSePuedeDeshacerMovimiento("No se puede colocar la unidad en una casilla ocupada");
         }
