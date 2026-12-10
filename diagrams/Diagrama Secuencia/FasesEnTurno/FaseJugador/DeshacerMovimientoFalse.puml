@@ -1,0 +1,54 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Zoom Tablero - deshacerMovimiento (Caso inválido: Mech en estado Finalizado)
+
+participant "faseJugador: FaseJugador" as fase
+participant "tablero: Tablero" as tablero
+participant "casillaActual: Casilla" as actual
+participant "mech: Mech" as mech
+participant "estado: Finalizado" as estado
+
+fase -> tablero : deshacerMovimiento(posActual)
+activate tablero
+
+tablero -> actual : deshacerMovimientoOcupante(this)
+activate actual
+
+create "visitante: DeshacerMovimientoDesdeCasilla" as vis
+actual --> vis : <<create>>(this, tablero)
+
+actual -> mech : aceptar(visitante)
+activate mech
+
+mech -> vis : visitar(this)
+activate vis
+
+vis -> mech : deshacerMovimientoDesde(casillaActual, tablero)
+activate mech
+
+mech -> estado : deshacerMovimiento(this, casillaActual, tablero)
+activate estado
+
+create "exc: NoSePuedeDeshacerMovimiento" as exc
+estado --> exc : <<create>>
+
+estado --> mech : <<throws>> exc
+deactivate estado
+
+mech --> vis : <<throws>> exc
+deactivate mech
+
+vis --> mech : <<throws>> exc
+deactivate vis
+
+mech --> actual : <<throws>> exc
+deactivate mech
+
+actual --> tablero : <<throws>> exc
+deactivate actual
+
+tablero --> fase : <<throws>> exc
+deactivate tablero
+@enduml

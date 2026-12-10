@@ -1,0 +1,87 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Zoom Tablero - deshacerMovimiento (Caso 2: Mech en ContaminadoPorLuciernaga conserva su estado)
+
+participant "faseJugador: FaseJugador" as fase
+participant "tablero: Tablero" as tablero
+participant "casillaActual: Casilla" as actual
+participant "mech: Mech" as mech
+participant "estado: Movido" as estado
+participant "contaminacion: ContaminadoPorLuciernaga" as cont
+
+fase -> tablero : deshacerMovimiento(posActual)
+activate tablero
+
+tablero -> actual : deshacerMovimientoOcupante(this)
+activate actual
+
+create "visitante: DeshacerMovimientoDesdeCasilla" as vis
+actual --> vis : <<create>>(this, tablero)
+
+actual -> mech : aceptar(visitante)
+activate mech
+
+mech -> vis : visitar(this)
+activate vis
+
+vis -> mech : deshacerMovimientoDesde(casillaActual, tablero)
+activate mech
+
+mech -> estado : deshacerMovimiento(this, casillaActual, tablero)
+activate estado
+
+estado -> tablero : transferirOcupanteA(casillaActual, posicionAnterior)
+activate tablero
+tablero -> actual : transferirOcupanteA(casillaAnterior)
+activate actual
+actual --> tablero
+deactivate actual
+tablero --> estado
+deactivate tablero
+
+estado -> mech : salirDeAcido()
+activate mech
+
+mech -> cont : salirDeAcido(this)
+activate cont
+note right of cont
+  No modifica el estado: la contaminación
+  proviene de una Luciérnaga, no del ácido
+end note
+cont --> mech
+deactivate cont
+
+mech --> estado
+deactivate mech
+
+create "deshecho: MovimientoDeshecho" as deshecho
+estado --> deshecho : <<create>>
+
+estado -> mech : cambiarEstado(deshecho)
+activate mech
+note right of mech
+  this.estado = deshecho
+end note
+mech --> estado
+deactivate mech
+
+estado --> mech
+deactivate estado
+
+mech --> vis
+deactivate mech
+
+vis --> mech
+deactivate vis
+
+mech --> actual
+deactivate mech
+
+actual --> tablero
+deactivate actual
+
+tablero --> fase
+deactivate tablero
+@enduml

@@ -1,0 +1,69 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Turno completo - Parte 1: FaseVek
+
+actor "Test" as actor
+participant "juego: Juego" as juego
+participant "estado: EnCurso" as estado
+participant "turno: Turno" as turno
+participant "faseVek: FaseVek" as faseVek
+participant "tablero: Tablero" as tablero
+participant "generador: GeneradorEmergencias" as generador
+
+actor -> juego : avanzarFase()
+activate juego
+
+juego -> estado : avanzarFase(turno, juego)
+activate estado
+
+estado -> turno : avanzarFase(juego)
+activate turno
+
+turno -> faseVek : avanzar(tablero)
+activate faseVek
+
+faseVek -> tablero : ejecutarTurnoVeks()
+activate tablero
+tablero --> faseVek
+deactivate tablero
+
+faseVek -> generador : generarEn(tablero)
+activate generador
+generador -> tablero : anunciarEmergencia(posicion, vek)
+activate tablero
+tablero --> generador
+deactivate tablero
+generador --> faseVek
+deactivate generador
+
+faseVek -> tablero : reiniciarTurnoMechs()
+activate tablero
+tablero --> faseVek
+deactivate tablero
+
+create "faseJugador: FaseJugador" as faseJugador
+faseVek --> faseJugador : <<create>>
+
+faseVek --> turno : faseJugador
+deactivate faseVek
+
+note right of turno
+  this.faseActual = faseJugador
+end note
+
+turno -> faseVek : alFinalizar(juego)
+activate faseVek
+faseVek --> turno
+deactivate faseVek
+
+turno --> estado
+deactivate turno
+
+estado --> juego
+deactivate estado
+
+juego --> actor
+deactivate juego
+@enduml
