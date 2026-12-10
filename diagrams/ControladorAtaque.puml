@@ -1,0 +1,27 @@
+@startuml
+
+actor ControladorJuego as ControladorJuego
+participant Posicion as Posicion
+participant Juego as Juego
+participant "EnCurso:EstadoJuego" as EnCurso
+participant Turno as Turno
+participant "faseJugador: Fase" as FaseJugador
+participant "Tablero" as Tablero
+participant ":VistaJuego" as VistaJuego
+
+activate ControladorJuego
+ControladorJuego->> Juego: atacar(posicionSeleccionada, objetivo)
+activate Juego
+Juego->>EnCurso: atacar(turno, origen, objetivo)
+deactivate Juego
+activate EnCurso
+EnCurso->>Turno: atacar(origen, objetivo)
+deactivate EnCurso
+activate Turno
+Turno->>FaseJugador: atacar(tablero, origen, objetivo)
+deactivate Turno
+FaseJugador->>Tablero: atacar(origen, objetivo)
+deactivate FaseJugador
+ControladorJuego->>VistaJuego: mostrarMensaje("Movimiento realizado.")
+deactivate ControladorJuego
+@enduml

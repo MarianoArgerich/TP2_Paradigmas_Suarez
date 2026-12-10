@@ -1,0 +1,34 @@
+@startuml
+
+actor "Tablero" as Tablero
+participant "origen:Casilla" as CasillaOrigen
+participant "mech:Mech" as Mech
+participant ":Arma" as Arma
+participant "ataque:AtaqueDesdeCasilla" as AtaqueDesdeCasilla
+participant "estadoMech:InicioTurno" as InicioTurno
+
+activate Tablero
+Tablero->>Tablero: casillaEn(origen)
+activate Tablero
+deactivate Tablero
+Tablero->>CasillaOrigen: ejecutarAtaque(objetivo, this)
+deactivate Tablero
+activate CasillaOrigen
+create AtaqueDesdeCasilla
+CasillaOrigen ->> AtaqueDesdeCasilla: <<create>> AtaqueDesdeCasilla(posicion, objetivo, tablero, terreno)
+CasillaOrigen->>Mech: aceptar(ataque)
+deactivate CasillaOrigen
+activate Mech
+Mech->>AtaqueDesdeCasilla: visitar(this)
+deactivate Mech
+activate AtaqueDesdeCasilla
+AtaqueDesdeCasilla->>Mech: atacar(origen, objetivo, tablero)
+deactivate AtaqueDesdeCasilla
+activate Mech
+Mech->>InicioTurno: atacar(this, arma, origen, objetivo, tablero)
+deactivate Mech
+activate InicioTurno
+InicioTurno->>Arma: ejecutarAtaque(origen, objetivo, tablero)
+InicioTurno->> Mech: cambiarEstado(new Finalizado())
+deactivate InicioTurno
+@enduml
