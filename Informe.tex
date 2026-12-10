@@ -17,11 +17,12 @@
 \renewcommand{\headrulewidth}{0.4pt}
 \fancyfoot[C]{\thepage}
 \renewcommand{\footrulewidth}{0.4pt}
+\graphicspath{{./diagrams/}}
 
 \begin{document}
 
 \begin{titlepage} % Carátula
-	\hfill\includegraphics[width=6cm]{logofiuba.jpg}
+	\hfill\includegraphics[width=6cm]{logofiuba}
     \centering
     \vfill
     \Huge \textbf{Trabajo Práctico 2 — Into The Breach}
@@ -86,21 +87,21 @@ Para que se vea mejor, lo dividimos en 3 figuras:
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte1A.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte1/DiagramaClaseParte1A}
     \caption{Diagrama de clases enfocado en \texttt{Juego} y \texttt{EstadoJuego}.}
     \label{fig:flujo-juego}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte1B.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte1/DiagramaClaseParte1B}
     \caption{Diagrama de clases enfocado en las fases del \texttt{Turno}.}
     \label{fig:flujo-fases}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte1C.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte1/DiagramaClaseParte1C}
     \caption{Diagrama de clases enfocado en cómo se generan y representan las emergencias.}
     \label{fig:flujo-emergencias}
 \end{figure}
@@ -129,28 +130,28 @@ Se modela la estructura espacial del mapa, los elementos que lo componen y las r
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte2A.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2A}
     \caption{Diagrama de clases de \texttt{Tablero}, \texttt{Casilla} y \texttt{RedElectrica}.}
     \label{fig:tablero-casilla}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte2B.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2B}
     \caption{Diagrama de clases de la jerarquía de \texttt{Terreno}.}
     \label{fig:terrenos}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte2D.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2D}
     \caption{Diagrama de clases de las jerarquías de \texttt{Ocupante} y \texttt{Obstaculo}.}
     \label{fig:ocupantes}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{DiagramaClaseParte2C.png}
+    \includegraphics[width=0.68\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2C}
     \caption{Diagrama de clases de \texttt{Posicion}, \texttt{Desplazamiento} y \texttt{Direccion}.}
     \label{fig:geometria}
 \end{figure}
@@ -174,21 +175,21 @@ Se modela el comportamiento común de todas las unidades del tablero (\texttt{Un
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{DiagramaClaseParte3A.png}
+    \includegraphics[width=0.8\textwidth]{Diagrama Clase/Parte3/DiagramaClaseParte3A}
     \caption{Diagrama de clases de \texttt{Unidad}, sus capacidades base y \texttt{EstadoContaminacion}.}
     \label{fig:unidad-contaminacion}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte3B.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte3/DiagramaClaseParte3B}
     \caption{Diagrama de clases de \texttt{Mech} y \texttt{Estado} para el control de su turno.}
     \label{fig:mech-estado}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte3C.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte3/DiagramaClaseParte3C}
     \caption{Diagrama de clases de \texttt{Arma} y las fábricas de Mechs (\texttt{FabricaMech}).}
     \label{fig:armas-fabricas}
 \end{figure}
@@ -216,28 +217,28 @@ Se modela a las unidades enemigas controladas por el sistema (\texttt{Vek}), sus
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte4A.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4A}
     \caption{Diagrama de clases de \texttt{Vek}, \texttt{Atacante} y \texttt{AtaqueAnunciado}.}
     \label{fig:veks-ataques}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte4D.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4D}
     \caption{Diagrama de clases de la jerarquía de \texttt{Vek}: \texttt{Saltador}, \texttt{Luciernaga} y \texttt{Avispon}.}
     \label{fig:veks-jerarquia}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte4B.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4B}
     \caption{Diagrama de clases de la IA de los Veks (\texttt{ReglaIA}).}
     \label{fig:ia-reglas}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{DiagramaClaseParte4C.png}
+    \includegraphics[width=0.8\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4C}
     \caption{Diagrama de clases de la IA de los Veks (\texttt{AccionIA}).}
     \label{fig:ia-acciones}
 \end{figure}
@@ -264,21 +265,21 @@ Se modela el encapsulamiento de todas las operaciones que dependen del tipo conc
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.45\textwidth]{DiagramaClaseParte5C.png}
+    \includegraphics[width=0.45\textwidth]{Diagrama Clase/Parte5/DiagramaClaseParte5C}
     \caption{Diagrama de clases de \texttt{VisitanteDeAcciones}, \texttt{Ocupante} y \texttt{Casilla}.}
     \label{fig:visitante-acciones-nucleo}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte5A.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte5/DiagramaClaseParte5A}
     \caption{Diagrama de clases de \texttt{VisitanteDeAcciones} y los visitantes de acciones directas sobre ocupantes.}
     \label{fig:visitante-acciones-directas}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte5B.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte5/DiagramaClaseParte5B}
     \caption{Diagrama de clases de los visitantes de gestión de turno, conteo y enlace con la IA (\texttt{ReglaAtacar}).}
     \label{fig:visitante-acciones-b}
 \end{figure}
@@ -302,28 +303,28 @@ Se modelan todos los efectos físicos del juego (disparos, golpes, empujes, coli
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte6A.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte6/DiagramaClaseParte6A}
     \caption{Diagrama de clases de \texttt{VisitanteDeTablero} y los visitantes de combate y proyectiles.}
     \label{fig:visitante-tablero-combate}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth, height=0.65\textheight, keepaspectratio]{DiagramaClaseParte6B.png}
+    \includegraphics[width=0.5\textwidth, height=0.65\textheight, keepaspectratio]{Diagrama Clase/Parte6/DiagramaClaseParte6B}
     \caption{Diagrama de clases del encadenamiento de visitantes para empuje y colisiones.}
     \label{fig:visitante-tablero-empuje}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte6C.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte6/DiagramaClaseParte6C}
     \caption{Diagrama de clases de los visitantes de desplazamiento y emergencias.}
     \label{fig:visitante-tablero-desplazamiento}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiagramaClaseParte6D.png}
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte6/DiagramaClaseParte6D}
     \caption{Diagrama de clases de los visitantes de exploración.}
     \label{fig:visitante-tablero-exploracion}
 \end{figure}
@@ -478,7 +479,7 @@ La Figura~\ref{fig:paquetes} muestra la organización en paquetes del sistema y 
 
 \begin{figure}[H]
     \centering
-    \makebox[\textwidth][c]{\includegraphics[width=1.12\textwidth]{DiagramaPaquete.png}}
+    \makebox[\textwidth][c]{\includegraphics[width=1.12\textwidth]{Diagrama Paquete/DiagramaPaquete}}
     \caption{Diagrama de paquetes y dependencias principales del sistema.}
     \label{fig:paquetes}
 \end{figure}
@@ -494,30 +495,47 @@ Del diagrama se puede ver:
 \section{Diagramas de secuencia}\label{sec:diagramasdesecuencia}
 % Mostrar las secuencias interesantes que hayan implementado. Pueden agregar texto para explicar si algo no queda claro.
 
-Sed scelerisque est at augue finibus, at faucibus erat venenatis. Phasellus euismod magna mi, nec malesuada quam pretium id. Donec vel diam eleifend, lobortis leo nec, semper sapien. Nunc ultricies mauris augue, id iaculis erat vehicula in. Nam molestie metus vel mi tincidunt lacinia. Nunc a cursus nisl, id sollicitudin mauris. Donec sit amet condimentum dolor, eget rutrum augue.
-
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.8\textwidth]{diagrama_secuencia01.png}
-\caption{\label{fig:seq01}Aliquam rutrum justo sed.}
+\includegraphics[width=0.8\textwidth]{AccionAtaque}
+\caption{\label{fig:seq01}Accion del jugador: Ataque}
 \end{figure}
-
-Cras est velit, aliquet quis sagittis ornare, volutpat ac risus. Sed ullamcorper tellus orci, non viverra nulla rhoncus nec. Vivamus pretium dui pellentesque dolor molestie facilisis. Pellentesque tristique egestas magna quis tincidunt. Suspendisse non urna dolor. Fusce arcu erat, posuere in nibh at, gravida vulputate ligula. Ut erat erat, facilisis ac tristique eget, mattis sit amet nulla.
-
-Sed ultrices pretium libero eget iaculis. Nulla facilisi. Suspendisse ornare, ligula vitae feugiat faucibus, nisi dolor ullamcorper urna, eu commodo lectus felis fermentum purus. Nunc vitae nunc nec dolor suscipit auctor. Curabitur euismod, leo non consequat congue, nibh ex aliquam urna, eget condimentum lectus urna venenatis magna. Praesent egestas sodales nibh, ut posuere ante vulputate sed. Vivamus gravida, orci sit amet auctor interdum, felis ipsum dapibus massa, sed commodo nisi risus ac nibh. Nunc ac viverra massa. Phasellus tempor arcu sapien, sit amet blandit velit bibendum non.
-
-Duis est eros, laoreet viverra molestie ac, fringilla eget sapien. Sed molestie consequat sem non ultrices. Nulla sed velit nisl. Nunc luctus at neque et vehicula. Nulla feugiat velit in vestibulum rhoncus. Integer lobortis accumsan massa condimentum eleifend. Donec condimentum mauris sit amet purus bibendum, id bibendum odio pretium. Ut sollicitudin tellus vel nibh viverra, et aliquam ipsum iaculis. Duis tellus eros, sodales in aliquam vestibulum, porttitor tempus ipsum. Maecenas ac tincidunt nisl, et placerat leo. Fusce sit amet lectus nisl.
 
 \begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{diagrama_secuencia02.png}
-\caption{\label{fig:seq02}Nam a nulla non mauris ullamcorper.}
+    \centering
+    \includegraphics[width=0.8\textwidth]{AccionMovimiento}
+    \caption{\label{fig:seq02}Accion del jugador: Moverse}
 \end{figure}
 
-Donec efficitur, sapien quis consectetur bibendum, metus magna finibus metus, id venenatis dolor est eu tortor. Phasellus pellentesque, leo quis placerat ornare, sem purus porttitor enim, ac consectetur neque magna id ante. Donec tempor urna nisl, eget convallis elit aliquet sit amet. Phasellus turpis ex, malesuada vel tellus in, blandit suscipit diam. Vestibulum pulvinar leo a ornare laoreet. Vivamus volutpat velit dui, ac accumsan enim iaculis ac. Duis commodo a nulla et consectetur.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{AccionFallida}
+    \caption{\label{fig:seq03}Accion del jugador: Excepción}
+\end{figure}
 
-Sed sed diam in elit vulputate ultricies. Sed at felis mauris. Proin turpis est, sollicitudin ac arcu ac, blandit hendrerit est. Duis eu sagittis purus. Sed blandit dolor molestie justo sagittis pulvinar. Donec consequat urna at nunc finibus ullamcorper. Nam nulla nibh, vehicula id feugiat id, hendrerit a dolor. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Fusce nec orci ut nibh convallis suscipit id sed est. Aenean placerat, est eget vehicula posuere, est eros pretium mi, sed porttitor nibh augue eget odio. Nulla mi lacus, placerat tincidunt magna non, suscipit lobortis urna.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ControladorAtaque}
+    \caption{\label{fig:seq04}Controlador ante un ataque del jugador}
+\end{figure}
 
-Duis consequat varius sem, eu vehicula ex interdum quis. Integer consequat massa et fermentum tincidunt. Nam rutrum vestibulum nunc, eget tempus ex condimentum eget. Nunc id sollicitudin lectus. Vivamus porta sodales nisl nec tempor. Ut rhoncus accumsan sem eu consequat. Suspendisse eu metus a tellus convallis pharetra. Donec hendrerit, sapien a egestas iaculis, justo ante sodales elit, sed finibus ex purus a massa. Vivamus quis libero velit. Sed in ornare odio, ac facilisis magna. Donec rutrum orci ligula, nec interdum ipsum tristique ut. Vestibulum non orci finibus, hendrerit sem convallis, sagittis nunc. Aliquam vel laoreet dolor. Vivamus dignissim commodo magna, quis vestibulum libero aliquet nec. Praesent malesuada porta neque varius dictum.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ControladorMovimiento}
+    \caption{\label{fig:seq05}Controlador ante un movimiento del jugador}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TableroMovimiento}
+    \caption{\label{fig:seq06}Tablero ante un movimiento del jugador}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TableroAtaque}
+    \caption{\label{fig:seq07}Tablero ante un ataque del jugador}
+\end{figure}
+
 
 \end{document}
