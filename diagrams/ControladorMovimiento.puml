@@ -1,0 +1,35 @@
+@startuml
+
+actor ControladorJuego as ControladorJuego
+participant Posicion as Posicion
+participant Juego as Juego
+participant "EnCurso:EstadoJuego" as EnCurso
+participant Turno as Turno
+participant "faseJugador: Fase" as FaseJugador
+participant "Tablero" as Tablero
+participant ":VistaJuego" as VistaJuego
+
+activate ControladorJuego
+ControladorJuego ->> Posicion: calcularDireccionHacia(destino)
+activate Posicion
+Posicion-->>ControladorJuego: direccion
+deactivate Posicion
+ControladorJuego->>Posicion: distanciaA(destino)
+activate Posicion
+Posicion-->>ControladorJuego: distancia
+deactivate Posicion
+ControladorJuego->> Juego: mover(posicionSeleccionada, direccion, distancia)
+activate Juego
+Juego->>EnCurso: mover(turno, origen, direccion, distancia)
+deactivate Juego
+activate EnCurso
+EnCurso->>Turno: mover(origen, direccion, distancia)
+deactivate EnCurso
+activate Turno
+Turno->>FaseJugador: mover(tablero, origen, direccion, distancia)
+deactivate Turno
+FaseJugador->>Tablero: mover(origen, direccion, distancia)
+deactivate FaseJugador
+ControladorJuego->>VistaJuego: mostrarMensaje("Movimiento realizado.")
+deactivate ControladorJuego
+@enduml

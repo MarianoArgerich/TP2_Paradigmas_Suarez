@@ -1,0 +1,16 @@
+@startuml
+
+actor Jugador as CasillaClick
+participant ControladorJuego as ControladorJuego
+participant ":VistaJuego" as VistaJuego
+
+CasillaClick ->> ControladorJuego: alHacerClicEnCasilla(posicion)
+activate ControladorJuego
+ControladorJuego ->> ControladorJuego: ejecutarAtaque(posicion)
+activate ControladorJuego
+deactivate ControladorJuego
+ControladorJuego->>VistaJuego: actualizar()
+activate VistaJuego
+deactivate VistaJuego
+deactivate ControladorJuego
+@enduml
