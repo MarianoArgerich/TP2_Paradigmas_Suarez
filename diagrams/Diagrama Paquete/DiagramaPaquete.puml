@@ -1,0 +1,207 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle folder
+skinparam linetype polyline
+skinparam defaultTextAlignment center
+skinparam nodesep 35
+skinparam ranksep 40
+
+skinparam folder {
+    BackgroundColor white
+    BorderColor #222222
+    FontSize 10
+}
+
+skinparam package {
+    BackgroundColor white
+    BorderColor #222222
+    FontStyle bold
+    FontSize 11
+}
+
+skinparam arrow {
+    Color #333333
+    FontSize 9
+}
+
+' --- Capa de Presentación (MVC) ---
+package "edu.fiuba.algo3.vistas" as pkg_vistas {
+    folder vistas [
+        **vistas**
+        App, ReproductorSonido,
+        VistaCasilla, VistaJuego,
+        VistaTablero
+    ]
+
+    folder componentes [
+        **vistas.componentes**
+        BarraAccionesVista, BarraSuperiorVista,
+        PanelDetalle, VistaMenuPrincipal,
+        VistaSeleccionMapa
+    ]
+
+    vistas -[hidden]down- componentes
+}
+
+package "edu.fiuba.algo3.controllers" as pkg_controllers {
+    folder controllers [
+        **controllers**
+        ControladorJuego, FabricaPartida,
+        CasillaClick, BotonAtacar,
+        BotonAvanzarFase, BotonDeshacer,
+        BotonMover, BotonSalir
+    ]
+
+    folder mapas [
+        **controllers.mapas**
+        FabricaMapa, FabricaMapaCordillera,
+        FabricaMapaCostero, Mapa,
+        MapaCordillera, MapaCostero
+    ]
+
+    controllers -[hidden]down- mapas
+}
+
+' --- Tests ---
+folder tests [
+    **tests (JUnit 5)**
+    Tests unitarios e integrales,
+    TableroFactory
+]
+
+' --- Modelo ---
+package "edu.fiuba.algo3.modelo" as modelo {
+
+    folder juego [
+        **modelo.Juego**
+        Juego, EstadoJuego,
+        EnCurso, Victoria, Derrota
+    ]
+
+    folder turno [
+        **modelo.Turno**
+        Turno, Fase, FaseVek, FaseJugador,
+        FaseResolucion, FaseEmergencia,
+        AparicionVek, EmergenciaAnunciada,
+        SinEmergencia, GeneradorEmergencias,
+        GeneradorEmergenciasAleatorio,
+        GeneradorEmergenciasFijo
+    ]
+
+    folder tablero [
+        **modelo.Tablero**
+        Tablero, RedElectrica
+    ]
+
+    folder casillas [
+        **modelo.casillas**
+        Casilla
+        <i>Terreno:</i> Terreno, Suelo, Agua, Acido
+        <i>obstaculo:</i> Obstaculo, Montania,
+        Destruible, Edificio
+    ]
+
+    folder ocupante [
+        **modelo.Ocupante**
+        Ocupante, SinOcupante
+    ]
+
+    folder geometria [
+        **modelo.posicion / direccion**
+        Posicion, Desplazamiento
+        Direccion, Arriba, Abajo,
+        Izquierda, Derecha, SinDireccion
+    ]
+
+    folder visitantes [
+        **modelo.visitantes**
+        VisitanteDeTablero, Proyectil, Disparo,
+        DisparoAcido, Golpe, Empuje, ImpactoDeEmpuje,
+        DanioPorColision, DesplazamientoUnidad,
+        ExploradorMovimientoMech,
+        ExploradorMovimientoVek,
+        LineaDeTiro, EmergenciaVek
+        ---
+        VisitanteDeAcciones, AtaqueDesdeCasilla,
+        MoverDesdeCasilla, DeshacerMovimientoDesdeCasilla,
+        ContaminarOcupante, EjecutarTurnoVek,
+        ReiniciarTurnoMech, ContadorMechs
+    ]
+
+    folder unidades [
+        **modelo.unidades**
+        Unidad, EstadoContaminacion
+        <i>capacidades:</i> Movible, Contaminable,
+        Atacante, DeshaceMovimiento
+        <i>Mech:</i> Mech, Arma, Punio, DisparoCanion,
+        Arco, Estado, FabricaMech
+        <i>Vek:</i> Vek, Saltador, Luciernaga,
+        Avispon, AtaqueAnunciado, ReglaIA, AccionIA
+    ]
+
+    folder excepciones [
+        **modelo.excepciones**
+        AccionInvalidaEnFaseException,
+        AtaqueInvalidoException, CasillaInvalidaException,
+        DistanciaInvalidaException, NoHayMasEnergia,
+        NoSePuedeDeshacerMovimiento,
+        ObjetivoDesalineadoException,
+        UnidadInvalidaException, YaAtacoException,
+        YaSeMovioException
+    ]
+
+    ' Orden interno de la grilla (3 columnas balanceadas)
+    juego -[hidden]right- turno
+    tablero -[hidden]right- casillas
+    casillas -[hidden]right- ocupante
+    geometria -[hidden]right- visitantes
+    visitantes -[hidden]right- unidades
+
+    juego -[hidden]down- tablero
+    turno -[hidden]down- casillas
+    tablero -[hidden]down- geometria
+    casillas -[hidden]down- visitantes
+    ocupante -[hidden]down- unidades
+    visitantes -[hidden]down- excepciones
+}
+
+' --- Dependencias MVC y Tests ---
+vistas .down.> componentes : "compone paneles\ny pantallas"
+vistas .right.> controllers : "inicia partida y\ndelega eventos"
+controllers .left.> vistas : "actualiza UI y\nreproduce audio"
+componentes .right.> controllers : "asocia botones"
+componentes .right.> mapas : "elige mapa"
+controllers .down.> mapas : "crea tablero\ncon fábrica"
+
+pkg_vistas .down.> modelo : "consulta estado\npara renderizar"
+controllers .down.> juego : "envía órdenes\ndel jugador"
+mapas .down.> tablero : "construye nivel\ninicial"
+tests .right.> modelo : "verifica"
+
+' --- Dependencias internas principales del modelo ---
+juego .right.> turno : "delega fases"
+juego .down.> tablero : "evalúa fin\nde partida"
+
+turno .down.> tablero : "ejecuta fases\ny emergencias"
+turno ..> unidades : "genera Veks"
+
+tablero .right.> casillas : "compuesto por"
+tablero .down.> geometria : "ubica por"
+tablero ..> visitantes : "aplica efectos\ny acciones"
+
+casillas .right.> ocupante : "aloja"
+casillas .down.> visitantes : "acepta"
+
+ocupante ..> visitantes : "despacha\n(double dispatch)"
+
+unidades .up.> ocupante : "hereda de"
+unidades .left.> visitantes : "dispara efectos\ny explora"
+
+visitantes .up.> casillas : "visita y\nmodifica"
+visitantes .right.> unidades : "opera sobre"
+
+geometria .down.> excepciones : "valida alineación\ny distancia"
+unidades .down.> excepciones : "valida movimiento\ny ataque"
+
+@enduml

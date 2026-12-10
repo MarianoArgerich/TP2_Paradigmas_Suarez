@@ -15,11 +15,13 @@ public class NoContaminado implements EstadoContaminacion{
     }
 
     @Override
-    public void salirDeAcido(Unidad unidad) {}
-
-    @Override
     public void recibirDanio(Unidad unidad, int danio, Casilla casillaActual) {
         unidad.aplicarDanio(danio, casillaActual);
+    }
+
+    @Override
+    public boolean estaContaminado() {
+        return false;
     }
 
 

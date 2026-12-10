@@ -5,7 +5,7 @@ import edu.fiuba.algo3.modelo.Tablero.Tablero;
 import edu.fiuba.algo3.modelo.Turno.Fases.FaseEmergencia;
 import edu.fiuba.algo3.modelo.Turno.Fases.FaseResolucion;
 import edu.fiuba.algo3.modelo.Turno.Fases.FaseVek;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Empuje;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Empuje;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Acido;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Agua;
 import edu.fiuba.algo3.modelo.casillas.obstaculo.Edificio;
@@ -13,6 +13,8 @@ import edu.fiuba.algo3.modelo.casillas.obstaculo.Montania;
 import edu.fiuba.algo3.modelo.direccion.Arriba;
 import edu.fiuba.algo3.modelo.direccion.Derecha;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCanion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Avispon;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
@@ -21,10 +23,6 @@ import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.canion;
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -48,8 +46,8 @@ public class VekTest {
         faseResolucion = new FaseResolucion();
         luciernaga1 = new Luciernaga();
         luciernaga2 = new Luciernaga();
-        mech1 = combate();
-        mech2 = canion();
+        mech1 = new FabricaCombate().crear();
+        mech2 = new FabricaCanion().crear();
         saltador = new Saltador();
         avispon = new Avispon();
     }
@@ -278,7 +276,7 @@ public class VekTest {
     public void test14LaIADeLosVekAplicaLasReglasDePrioridadEnOrden() {
         tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(4, 5), new Edificio());
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 3), mech);
@@ -293,7 +291,7 @@ public class VekTest {
     public void test14bSiNoPuedeAtacarEdificioAtacaMechYDesempataPorMenorFilaYColumna() {
         tablero = TableroTestFactory.crearConOcupanteEn(new Posicion(7, 7), new Edificio());
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(1, 1), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 4), mech);
@@ -331,7 +329,7 @@ public class VekTest {
     @Test
     public void test15AlEmpujarAUnVekSuAtaqueSeDesplazaConEl() {
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -351,7 +349,7 @@ public class VekTest {
     @Test
     public void testEmpujarAUnaLuciernagaPrevioAAtacar() {
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -365,7 +363,7 @@ public class VekTest {
     @Test
     public void testAlEmpujarAUnaLuciernagaSuAtaqueSeDesplazaConEl() {
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -379,7 +377,7 @@ public class VekTest {
     @Test
     public void testAlEmpujarAUnSaltadorSuAtaqueSeDesplazaConEl() {
         Vek saltadorLocal = new Saltador();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 3), saltadorLocal);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -393,7 +391,7 @@ public class VekTest {
     @Test
     public void testAlEmpujarAUnSaltadorPrevioAAtacar() {
         Vek saltadorLocal = new Saltador();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 3), saltadorLocal);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -407,7 +405,7 @@ public class VekTest {
     @Test
     public void testAlEmpujarAUnAvisponPrevioAAtacar() {
         Vek avisponLocal = new Avispon();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 3), avisponLocal);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -421,7 +419,7 @@ public class VekTest {
     @Test
     public void testAlEmpujarAUnAvisponSuAtaqueSeDesplazaConEl() {
         Vek avisponLocal = new Avispon();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 3), avisponLocal);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -441,8 +439,8 @@ public class VekTest {
     @Test
     public void test16AlEmpujarAUnVekSuAtaqueSeDesplazaConElApuntandoAOtroMechDaniandolo() {
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
-        Mech otroMech = combate();
+        Mech mech = new FabricaCombate().crear();
+        Mech otroMech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -467,7 +465,7 @@ public class VekTest {
     public void test16AlEmpujarAUnVekSuAtaqueSeDesplazaConElApuntandoAOtroVekDaniandolo() {
         Vek luciernaga = new Luciernaga();
         Vek otraLuciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -491,7 +489,7 @@ public class VekTest {
     @Test
     public void testSaltadorAnunciaSuAtaqueEnFaseVek() {
         Vek saltadorLocal = new Saltador();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), saltadorLocal);
         tablero.colocarUnidad(new Posicion(2, 3), mech);
@@ -504,7 +502,7 @@ public class VekTest {
     @Test
     public void testSaltadorAnunciaSuAtaqueEnFaseVekSinAplicarDanioTodavia() {
         Vek saltadorLocal = new Saltador();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), saltadorLocal);
         tablero.colocarUnidad(new Posicion(2, 3), mech);
@@ -517,7 +515,7 @@ public class VekTest {
     @Test
     public void test18AvisponAnunciaSuAtaqueEnFaseVek() {
         Vek avisponLocal = new Avispon();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), avisponLocal);
         tablero.colocarUnidad(new Posicion(2, 4), mech);
@@ -530,7 +528,7 @@ public class VekTest {
     @Test
     public void test18AvisponAnunciaSuAtaqueEnFaseVekSinAplicarDanioTodavia() {
         Vek avisponLocal = new Avispon();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), avisponLocal);
         tablero.colocarUnidad(new Posicion(2, 4), mech);
@@ -543,7 +541,7 @@ public class VekTest {
     @Test
     public void testLuciernagaAnunciaSuAtaqueEnFaseVek() {
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -556,7 +554,7 @@ public class VekTest {
     @Test
     public void testLuciernagaAnunciaSuAtaqueEnFaseVekSinAplicarDanioTodavia() {
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -569,7 +567,7 @@ public class VekTest {
     @Test
     public void testAtaquesAnunciadosDelaLuciernagaSeEjecutanEnFaseDeResolucion() {
         Vek luciernaga = new Luciernaga();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), luciernaga);
         tablero.colocarUnidad(new Posicion(2, 5), mech);
@@ -582,7 +580,7 @@ public class VekTest {
     @Test
     public void testAtaqueAnunciadosDelAvisponSeEjecutaEnFaseDeResolucion() {
         Vek avisponLocal = new Avispon();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), avisponLocal);
         tablero.colocarUnidad(new Posicion(2, 4), mech);
@@ -595,7 +593,7 @@ public class VekTest {
     @Test
     public void testAtaquesAnunciadosDelSaltadorSeEjecutanEnFaseDeResolucion() {
         Vek saltadorLocal = new Saltador();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(2, 2), saltadorLocal);
         tablero.colocarUnidad(new Posicion(2, 4), mech);
@@ -609,7 +607,7 @@ public class VekTest {
     public void test23AtaqueDeVekASeEjecutaAntesQueElDeVekBSiguiendoElOrdenAnunciado() {
         Vek luciernagaA = new Luciernaga();
         Vek avisponB = new Avispon();
-        Mech mech = combate();
+        Mech mech = new FabricaCombate().crear();
 
         tablero.colocarUnidad(new Posicion(0, 2), luciernagaA);
         tablero.colocarUnidad(new Posicion(4, 2), avisponB);

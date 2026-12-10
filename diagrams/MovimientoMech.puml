@@ -1,0 +1,114 @@
+@startuml
+
+actor Jugador as CasillaClick
+participant ControladorJuego as ControladorJuego
+participant Posicion as Posicion
+participant Juego as Juego
+participant "EnCurso:EstadoJuego" as EnCurso
+participant Turno as Turno
+participant "faseJugador: Fase" as FaseJugador
+participant "Tablero" as Tablero
+participant "origen:Casilla" as CasillaOrigen
+participant "mech:Mech" as Mech
+participant ":MoverDesdeCasilla" as MoverDesdeCasilla
+participant "estadoMech:InicioTurno" as InicioTurno
+participant ":DesplazamientoUnidad" as DesplazamientoUnidad
+participant "destino:Casilla" as CasillaDestino
+participant ":SinOcupante" as SinOcupante
+participant ":VistaJuego" as VistaJuego
+
+CasillaClick ->> ControladorJuego: alHacerClicEnCasilla(posicion)
+activate ControladorJuego
+ControladorJuego ->> ControladorJuego: ejecutarMovimiento(posicion)
+activate ControladorJuego
+ControladorJuego ->> Posicion: calcularDireccionHacia(destino)
+activate Posicion
+Posicion-->>ControladorJuego: direccion
+deactivate Posicion
+ControladorJuego->>Posicion: distanciaA(destino)
+activate Posicion
+Posicion-->>ControladorJuego: distancia
+deactivate Posicion
+ControladorJuego->> Juego: mover(posicionSeleccionada, direccion, distancia)
+deactivate ControladorJuego
+activate Juego
+Juego->>EnCurso: mover(turno, origen, direccion, distancia)
+deactivate Juego
+activate EnCurso
+EnCurso->>Turno: mover(origen, direccion, distancia)
+deactivate EnCurso
+activate Turno
+Turno->>FaseJugador: mover(tablero, origen, direccion, distancia)
+deactivate Turno
+FaseJugador->>Tablero: mover(origen, direccion, distancia)
+deactivate FaseJugador
+activate Tablero
+Tablero->>Tablero: casillaEn(origen)
+activate Tablero
+deactivate Tablero
+Tablero->>CasillaOrigen: moverOcupante(direccion, distancia, this)
+deactivate Tablero
+activate CasillaOrigen
+CasillaOrigen->>Mech: aceptar(movimiento)
+deactivate CasillaOrigen
+activate Mech
+Mech->>MoverDesdeCasilla: visitar(this)
+deactivate Mech
+activate MoverDesdeCasilla
+MoverDesdeCasilla->>Mech: moverDesde(origen, direccion, distancia, tablero)
+deactivate MoverDesdeCasilla
+activate Mech
+Mech->>InicioTurno: mover(this, origen, direccion, distancia, tablero)
+deactivate Mech
+activate InicioTurno
+InicioTurno->>Mech: ejecutarDesplazamiento(origen, direccion, distancia, tablero)
+deactivate InicioTurno
+activate Mech
+Mech->>Mech: verificarRangoDeMovimiento(distancia)
+activate Mech
+deactivate Mech
+Mech->>CasillaOrigen: siguienteEn(direccion)
+activate CasillaOrigen
+CasillaOrigen-->>Mech: siguientePosicion
+deactivate CasillaOrigen
+Mech->>Tablero: aplicarEfecto(siguientePosicion, desplazamientoUnidad)
+deactivate Mech
+activate Tablero
+Tablero->>CasillaDestino: aceptar(visitante, this)
+deactivate Tablero
+activate CasillaDestino
+CasillaDestino->>SinOcupante: aceptar(visitante, terreno, this, tablero)
+deactivate CasillaDestino
+activate SinOcupante
+SinOcupante->>DesplazamientoUnidad: visitar(this, terreno, casillaActual, tablero)
+deactivate SinOcupante
+activate DesplazamientoUnidad
+Note over DesplazamientoUnidad,Tablero: Si pasosRestantes > 1, repite aplicarEfecto en siguienteEn(direccion)
+DesplazamientoUnidad->>CasillaOrigen: transferirOcupanteA(casillaActual)
+activate CasillaOrigen
+CasillaOrigen->>CasillaDestino: colocarOcupante(this.ocupante)
+activate CasillaDestino
+CasillaDestino->>SinOcupante: verificarPuedeRecibirOcupante()
+activate SinOcupante
+deactivate SinOcupante
+CasillaDestino->>Mech: reaccionarAlTerreno(this.terreno, this)
+activate Mech
+deactivate Mech
+deactivate CasillaDestino
+CasillaOrigen->>CasillaOrigen: vaciar()
+activate CasillaOrigen
+deactivate CasillaOrigen
+deactivate CasillaOrigen
+DesplazamientoUnidad->>CasillaOrigen: notificarMovimientoA(this.unidad)
+deactivate DesplazamientoUnidad
+activate CasillaOrigen
+CasillaOrigen->>Mech: registrarMovimientoDesde(this.posicion)
+deactivate CasillaOrigen
+activate Mech
+ControladorJuego->>VistaJuego: mostrarMensaje("Movimiento realizado.")
+deactivate Mech
+activate VistaJuego
+ControladorJuego->>VistaJuego: actualizar()
+deactivate VistaJuego
+deactivate ControladorJuego
+@enduml

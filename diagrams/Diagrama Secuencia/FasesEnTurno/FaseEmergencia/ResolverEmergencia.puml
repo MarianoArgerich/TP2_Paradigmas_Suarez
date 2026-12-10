@@ -1,0 +1,63 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Zoom Tablero - resolverEmergencia (Caso 1: EmergenciaAnunciada en casilla libre)
+
+participant "faseEmergencia: FaseEmergencia" as fase
+participant "tablero: Tablero" as tablero
+participant "emergencia: EmergenciaAnunciada" as emergencia
+participant "casilla: Casilla" as casilla
+participant "ocupante: SinOcupante" as sinOcupante
+
+fase -> tablero : resolverEmergencia()
+activate tablero
+
+tablero -> emergencia : resolver(this)
+activate emergencia
+
+create "visitante: EmergenciaVek" as vis
+emergencia --> vis : <<create>>(vek)
+
+emergencia -> tablero : aplicarEfecto(posicion, visitante)
+activate tablero
+
+tablero -> casilla : aceptar(visitante, this)
+activate casilla
+
+casilla -> sinOcupante : aceptar(visitante, terreno, this, tablero)
+activate sinOcupante
+
+sinOcupante -> vis : visitar(this, terreno, casilla, tablero)
+activate vis
+
+vis -> casilla : colocarOcupante(vek)
+activate casilla
+casilla --> vis
+deactivate casilla
+
+vis --> sinOcupante
+deactivate vis
+
+sinOcupante --> casilla
+deactivate sinOcupante
+
+casilla --> tablero
+deactivate casilla
+
+tablero --> emergencia
+deactivate tablero
+
+emergencia --> tablero
+deactivate emergencia
+
+create "sinEmergencia: SinEmergencia" as sinEm
+tablero --> sinEm : <<create>>
+
+note right of tablero
+  this.emergenciaActual = sinEmergencia
+end note
+
+tablero --> fase
+deactivate tablero
+@enduml

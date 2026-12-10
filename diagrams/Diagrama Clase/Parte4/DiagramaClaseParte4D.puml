@@ -1,0 +1,35 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Vek <<abstract>> {
+}
+
+class Saltador {
+    + Saltador()
+}
+
+class Luciernaga {
+    + Luciernaga()
+    + atacar(origen: Posicion, objetivo: Posicion, tablero: Tablero): void
+    + resolverAtaque(posicionActual: Posicion, direccion: Direccion, tablero: Tablero): void
+    # calcularObjetivoEn(origen: Posicion, direccion: Direccion, tablero: Tablero): Posicion
+    + amenazaDesde(origen: Posicion, direccion: Direccion, objetivo: Posicion, tablero: Tablero): boolean
+}
+
+class Avispon {
+    + Avispon()
+    + contaminarPorAcido(): void
+    + caerAlAguaEn(casilla: Casilla): void
+    + alExplorarAgua(explorador: ExploradorMovimientoVek, casillaActual: Casilla, tablero: Tablero): void
+    + alExplorarAcido(explorador: ExploradorMovimientoVek, casillaActual: Casilla, tablero: Tablero): void
+}
+
+
+' Herencia y Realización
+
+Vek <|-- Saltador
+Vek <|-- Luciernaga
+Vek <|-- Avispon
+
+
+@enduml

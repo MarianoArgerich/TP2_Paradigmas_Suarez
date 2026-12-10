@@ -1,0 +1,55 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Casilla {
+}
+
+abstract class Ocupante <<abstract>> {
+    + {abstract} aceptar(visitante: VisitanteDeTablero, terreno: Terreno, casillaActual: Casilla, tablero: Tablero): void
+    + {abstract} aceptar(visitante: VisitanteDeAcciones): void
+    + verificarPuedeRecibirOcupante(): void
+    + validarEmergencia(): void
+    + agregarCandidataParaEmergenciaA(posicion: Posicion, posiciones: List<Posicion>): void
+    + equals(obj: Object): boolean
+    + reaccionarAlTerreno(terreno: Terreno, casilla: Casilla): void
+    + verificarAtaqueEn(terreno: Terreno): void
+    + agregarPosicionDeEdificioA(posicion: Posicion, posiciones: List<Posicion>): void
+}
+
+class SinOcupante {
+    + validarEmergencia(): void
+    + agregarCandidataParaEmergenciaA(posicion: Posicion, posiciones: List<Posicion>): void
+    + verificarPuedeRecibirOcupante(): void
+}
+
+abstract class Obstaculo <<abstract>> {
+}
+
+class Montania {
+}
+
+abstract class Destruible <<abstract>> {
+    - vida: int
+    + Destruible(vida: int)
+    + recibirDanio(danio: int, casillaActual: Casilla, tablero: Tablero): void
+}
+
+class Edificio {
+    + Edificio()
+    + aceptar(visitante:VisitanteDeAcciones ):void
+    + recibirDanio(danio: int, casillaActual: Casilla, tablero: Tablero): void
+    + agregarPosicionDeEdificioA(posicion: Posicion, posiciones: List<Posicion>): void
+}
+
+' Herencia
+
+Ocupante <|-- SinOcupante
+Ocupante <|-- Obstaculo
+Obstaculo <|-- Montania
+Obstaculo <|-- Destruible
+Destruible <|-- Edificio
+
+' Relaciones con Casilla
+Casilla "1" o-- "1" Ocupante : "ocupante"
+
+@enduml

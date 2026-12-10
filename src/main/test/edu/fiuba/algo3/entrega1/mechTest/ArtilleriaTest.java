@@ -1,40 +1,32 @@
 package edu.fiuba.algo3.entrega1.mechTest;
 
+import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.casillas.Casilla;
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
+import edu.fiuba.algo3.modelo.direccion.Abajo;
+import edu.fiuba.algo3.modelo.direccion.Arriba;
+import edu.fiuba.algo3.modelo.direccion.Derecha;
+import edu.fiuba.algo3.modelo.direccion.Izquierda;
 import edu.fiuba.algo3.modelo.excepciones.DistanciaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaArtilleria;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import edu.fiuba.algo3.modelo.unidades.Vek.Luciernaga;
 import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.artilleria;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ArtilleriaTest {
 
     private Tablero tablero;
-    private List<Casilla> mapa = new ArrayList<>();
     private Mech artillero;
 
     @BeforeEach
     public void setUp() {
-        for (int i = 0; i < 8; i++) {
-            for (int j = 0; j < 8; j++) {
-                mapa.add( new Casilla(new Posicion(i, j)));
-            }
-        }
-
-        tablero = new Tablero(mapa);
-        artillero = artilleria();
+        tablero = TableroTestFactory.crearVacio();
+        artillero = new FabricaArtilleria().crear();
     }
-
 
     @Test
     public void testArtilleriaAtacaACasillaObjetivoPorEncimaDeUnVekSinQueElVekRecibaDanio() {
@@ -55,25 +47,20 @@ public class ArtilleriaTest {
 
     @Test
     public void testArtilleriaIntentaAtacarUnaCasillaAdyacenteYNoPuede() {
-
         Posicion posArtilleria = new Posicion(4, 4);
         Posicion posObjetivoAdyacente = new Posicion(4, 5);
 
         tablero.colocarUnidad(posArtilleria, artillero);
 
         assertThrows(DistanciaInvalidaException.class, () ->
-            tablero.atacar(posArtilleria, posObjetivoAdyacente)
-        , "El Mech de Artillería no debe poder atacar casillas adyacentes");
-
+                        tablero.atacar(posArtilleria, posObjetivoAdyacente)
+                , "El Mech de Artillería no debe poder atacar casillas adyacentes");
     }
 
-    /* TODO: Refactorizar sin usar tablero.unidadEstaEn(posicion)
     @Test
     public void testArtilleriaAtacaALaCasillaObjetivoYLaEmpujaHaciaAfueraALasUnidadesDeLas4CasillasAdyacentes() {
-
         Posicion posArtilleria = new Posicion(0, 4);
         Posicion posObjetivo = new Posicion(4, 4);
-
 
         Posicion posNorte = new Posicion(3, 4);
         Posicion posSur   = new Posicion(5, 4);
@@ -91,14 +78,12 @@ public class ArtilleriaTest {
         tablero.colocarUnidad(posOeste, vekOeste);
         tablero.colocarUnidad(posEste, vekEste);
 
-
-        tablero.atacar(posArtilleria,posObjetivo);
-
+        tablero.atacar(posArtilleria, posObjetivo);
 
         assertTrue(tablero.unidadEstaEn(vekNorte, new Posicion(2, 4)), "La unidad al Norte debe ser empujada a (2, 4)");
-        assertTrue(tablero.unidadEstaEn(vekSur,new Posicion(6, 4)),   "La unidad al Sur debe ser empujada a (6, 4)");
-        assertTrue(tablero.unidadEstaEn(vekOeste,new Posicion(4, 2)), "La unidad al Oeste debe ser empujada a (4, 2)");
-        assertTrue(tablero.unidadEstaEn(vekEste,new Posicion(4, 6)),  "La unidad al Este debe ser empujada a (4, 6)");
+        assertTrue(tablero.unidadEstaEn(vekSur, new Posicion(6, 4)),   "La unidad al Sur debe ser empujada a (6, 4)");
+        assertTrue(tablero.unidadEstaEn(vekOeste, new Posicion(4, 2)), "La unidad al Oeste debe ser empujada a (4, 2)");
+        assertTrue(tablero.unidadEstaEn(vekEste, new Posicion(4, 6)),  "La unidad al Este debe ser empujada a (4, 6)");
     }
 
     @Test
@@ -114,12 +99,10 @@ public class ArtilleriaTest {
         tablero.colocarUnidad(posicionInicialDerecha, vekDerecha);
         tablero.colocarUnidad(new Posicion(2, 5), artillero);
 
-
-        tablero.atacar(new Posicion(2, 5) ,posicionObjetivo);
-
+        tablero.atacar(new Posicion(2, 5), posicionObjetivo);
 
         Posicion posicionFinalEsperada = derecha.calcularSiguientePosicion(posicionInicialDerecha);
-        assertTrue(tablero.unidadEstaEn(vekDerecha,posicionFinalEsperada));
+        assertTrue(tablero.unidadEstaEn(vekDerecha, posicionFinalEsperada));
     }
 
     @Test
@@ -135,12 +118,10 @@ public class ArtilleriaTest {
         tablero.colocarUnidad(posicionInicialIzquierda, vekIzquierda);
         tablero.colocarUnidad(new Posicion(2, 5), artillero);
 
-
         tablero.atacar(new Posicion(2, 5), posicionObjetivo);
 
-
         Posicion posicionFinalEsperada = izquierda.calcularSiguientePosicion(posicionInicialIzquierda);
-        assertTrue(tablero.unidadEstaEn(vekIzquierda,posicionFinalEsperada));
+        assertTrue(tablero.unidadEstaEn(vekIzquierda, posicionFinalEsperada));
     }
 
     @Test
@@ -156,9 +137,7 @@ public class ArtilleriaTest {
         tablero.colocarUnidad(posicionInicialAbajo, vekAbajo);
         tablero.colocarUnidad(new Posicion(2, 5), artillero);
 
-
         tablero.atacar(new Posicion(2, 5), posicionObjetivo);
-
 
         Posicion posicionFinalEsperada = abajo.calcularSiguientePosicion(posicionInicialAbajo);
         assertTrue(tablero.unidadEstaEn(vekAbajo, posicionFinalEsperada));
@@ -177,13 +156,9 @@ public class ArtilleriaTest {
         tablero.colocarUnidad(posicionInicialArriba, vekArriba);
         tablero.colocarUnidad(new Posicion(2, 5), artillero);
 
-
         tablero.atacar(new Posicion(2, 5), posicionObjetivo);
-
 
         Posicion posicionFinalEsperada = arriba.calcularSiguientePosicion(posicionInicialArriba);
         assertTrue(tablero.unidadEstaEn(vekArriba, posicionFinalEsperada));
-
     }
-    */
 }

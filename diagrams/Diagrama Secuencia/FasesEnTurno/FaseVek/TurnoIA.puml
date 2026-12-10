@@ -1,0 +1,86 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Zoom IA Vek - ejecutarTurnoIA (Escenario: ataca un Mech en la 2da regla)
+
+participant "visitante: EjecutarTurnoVek" as visitante
+participant "vek: Vek" as vek
+participant "regla1: ReglaAtacarEdificio" as regla1
+participant "regla2: ReglaAtacarMech" as regla2
+participant "regla3: ReglaAcercarseAEdificio" as regla3
+participant "tablero: Tablero" as tablero
+
+visitante -> vek : ejecutarTurnoIA(posicionActual, tablero)
+activate vek
+
+create "accionNula: AccionNula" as nula
+vek --> nula : <<create>>
+
+note right of vek
+  accion = accionNula
+  Recorre reglasPrioridad: [regla1, regla2, regla3]
+end note
+
+== 1ra regla: no encuentra edificio atacable ==
+
+vek -> nula : resolverCon(regla1, this, posicionActual, tablero)
+activate nula
+
+nula -> regla1 : evaluar(vek, posicionActual, tablero)
+activate regla1
+regla1 --> nula : accionNula
+deactivate regla1
+
+nula --> vek : accionNula
+deactivate nula
+
+== 2da regla: encuentra un Mech atacable ==
+
+vek -> nula : resolverCon(regla2, this, posicionActual, tablero)
+activate nula
+
+nula -> regla2 : evaluar(vek, posicionActual, tablero)
+activate regla2
+
+create "accionAtacar: AccionAtacar" as atacar
+regla2 --> atacar : <<create>>(desplazamiento, objetivoAtaque)
+
+regla2 --> nula : accionAtacar
+deactivate regla2
+
+nula --> vek : accionAtacar
+deactivate nula
+
+note right of vek
+  accion = accionAtacar
+end note
+
+== 3ra regla: ya hay acción concreta, se ignora ==
+
+vek -> atacar : resolverCon(regla3, this, posicionActual, tablero)
+activate atacar
+atacar --> vek : this (accionAtacar)
+deactivate atacar
+
+== Ejecución de la acción elegida ==
+
+vek -> atacar : ejecutar(this, tablero)
+activate atacar
+
+atacar -> tablero : mover(...)
+activate tablero
+tablero --> atacar
+deactivate tablero
+
+atacar -> tablero : anunciarAtaque(vek, direccion)
+activate tablero
+tablero --> atacar
+deactivate tablero
+
+atacar --> vek
+deactivate atacar
+
+vek --> visitante
+deactivate vek
+@enduml

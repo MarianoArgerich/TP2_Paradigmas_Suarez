@@ -1,0 +1,26 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Casilla {
+}
+
+abstract class Ocupante <<abstract>> {
+}
+
+abstract class VisitanteDeAcciones <<abstract>> {
+    + visitar(mech: Mech): void
+    + visitar(vek: Vek): void
+    + visitar(sinOcupante: SinOcupante): void
+    + visitar(destruible: Destruible): void
+    + visitar(montania: Montania): void
+}
+
+
+' Herencia
+
+' Relaciones estructurales y dependencias
+Casilla "1" o-- "1" Ocupante : "ocupante"
+Casilla ..> VisitanteDeAcciones : "acepta"
+Ocupante ..> VisitanteDeAcciones : "despacha a"
+
+@enduml

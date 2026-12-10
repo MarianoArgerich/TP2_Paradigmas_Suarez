@@ -1,0 +1,56 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Mech {
+}
+
+abstract class VisitanteDeTablero <<abstract>> {
+}
+
+abstract class Arma <<abstract>> {
+    # danio: int
+    + {abstract} ejecutarAtaque(origen: Posicion, objetivo: Posicion, tablero: Tablero): void
+    + getDanio(): int
+    # direccionesOrtogonales(): List<Direccion>
+}
+
+class Punio {
+    + Punio()
+}
+
+class DisparoCanion {
+    + DisparoCanion()
+}
+
+class Arco {
+    + Arco()
+}
+
+interface FabricaMech <<interface>> {
+    + crear(): Mech
+}
+
+class FabricaCombate {
+}
+
+class FabricaCanion {
+}
+
+class FabricaArtilleria {
+}
+
+' Herencia y Realización
+Arma <|-- Punio
+Arma <|-- DisparoCanion
+Arma <|-- Arco
+
+FabricaMech <|.. FabricaCombate
+FabricaMech <|.. FabricaCanion
+FabricaMech <|.. FabricaArtilleria
+
+' Relaciones estructurales y dependencias
+Mech "1" *-- "1" Arma : "arma"
+Arma ..> VisitanteDeTablero : "aplica"
+FabricaMech ..> Mech : "crea"
+
+@enduml

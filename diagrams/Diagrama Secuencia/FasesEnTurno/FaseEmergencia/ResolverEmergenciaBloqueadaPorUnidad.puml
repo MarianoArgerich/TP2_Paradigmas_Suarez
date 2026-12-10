@@ -1,0 +1,63 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Zoom Tablero - resolverEmergencia (Caso 2: Emergencia bloqueada por una Unidad)
+
+participant "faseEmergencia: FaseEmergencia" as fase
+participant "tablero: Tablero" as tablero
+participant "emergencia: EmergenciaAnunciada" as emergencia
+participant "casilla: Casilla" as casilla
+participant "ocupante: Mech" as mech
+
+fase -> tablero : resolverEmergencia()
+activate tablero
+
+tablero -> emergencia : resolver(this)
+activate emergencia
+
+create "visitante: EmergenciaVek" as vis
+emergencia --> vis : <<create>>(vek)
+
+emergencia -> tablero : aplicarEfecto(posicion, visitante)
+activate tablero
+
+tablero -> casilla : aceptar(visitante, this)
+activate casilla
+
+casilla -> mech : aceptar(visitante, terreno, this, tablero)
+activate mech
+
+mech -> vis : visitar(this, terreno, casilla, tablero)
+activate vis
+
+vis -> mech : recibirDanio(1, casilla, tablero)
+activate mech
+mech --> vis
+deactivate mech
+
+vis --> mech
+deactivate vis
+
+mech --> casilla
+deactivate mech
+
+casilla --> tablero
+deactivate casilla
+
+tablero --> emergencia
+deactivate tablero
+
+emergencia --> tablero
+deactivate emergencia
+
+create "sinEmergencia: SinEmergencia" as sinEm
+tablero --> sinEm : <<create>>
+
+note right of tablero
+  this.emergenciaActual = sinEmergencia
+end note
+
+tablero --> fase
+deactivate tablero
+@enduml

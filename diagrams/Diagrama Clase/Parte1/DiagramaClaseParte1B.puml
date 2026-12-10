@@ -1,0 +1,62 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Tablero {
+}
+
+interface GeneradorEmergencias <<interface>> {
+}
+
+class Turno {
+    - tablero: Tablero
+    - faseActual: Fase
+    + Turno(tablero: Tablero)
+    + Turno(tablero: Tablero, faseVek: FaseVek)
+    + avanzarFase(): void
+    + avanzarFase(juego: Juego): void
+    + mover(origen: Posicion, direccion: Direccion, distancia: int): void
+    + atacar(origen: Posicion, objetivo: Posicion): void
+    + deshacerMovimiento(posicionActual: Posicion): void
+}
+
+abstract class Fase <<abstract>> {
+    + mover(tablero: Tablero, origen: Posicion, direccion: Direccion, distancia: int): void
+    + atacar(tablero: Tablero, origen: Posicion, objetivo: Posicion): void
+    + deshacerMovimiento(tablero: Tablero, posicionActual: Posicion): void
+    + {abstract} avanzar(tablero: Tablero): Fase
+    + alFinalizar(juego: Juego): void
+}
+
+class FaseVek {
+    - generadorEmergencias: GeneradorEmergencias
+    + FaseVek()
+    + FaseVek(posicion: Posicion, vek: Vek)
+    + FaseVek(generadorEmergencias: GeneradorEmergencias)
+}
+
+class FaseJugador {
+    + mover(tablero: Tablero, origen: Posicion, direccion: Direccion, distancia: int): void
+    + atacar(tablero: Tablero, origen: Posicion, objetivo: Posicion): void
+    + deshacerMovimiento(tablero: Tablero, posicionActual: Posicion): void
+}
+
+class FaseResolucion {
+    + alFinalizar(juego: Juego): void
+}
+
+class FaseEmergencia {
+    + alFinalizar(juego: Juego): void
+}
+
+' Herencia
+Fase <|-- FaseVek
+Fase <|-- FaseJugador
+Fase <|-- FaseResolucion
+Fase <|-- FaseEmergencia
+
+' Relaciones estructurales
+Turno "1" *-- "1" Fase : "faseActual"
+Turno "1" o-- "1" Tablero : "tablero"
+FaseVek "1" o-- "1" GeneradorEmergencias : "generadorEmergencias"
+
+@enduml

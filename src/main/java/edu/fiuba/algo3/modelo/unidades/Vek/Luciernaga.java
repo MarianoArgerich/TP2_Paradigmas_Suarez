@@ -1,8 +1,8 @@
 package edu.fiuba.algo3.modelo.unidades.Vek;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.LineaDeTiro;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Proyectil;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.LineaDeTiro;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Proyectil;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
@@ -40,12 +40,5 @@ public class Luciernaga extends Vek {
         LineaDeTiro lineaDeTiro = new LineaDeTiro(origen, direccion);
         lineaDeTiro.explorarEn(tablero);
         return lineaDeTiro.alcanzaA(objetivo);
-    }
-
-
-    @Override
-    public void caerAlAguaEn(Casilla casilla) {
-        this.vidaActual = 0;
-        super.caerAlAguaEn(casilla);
     }
 }

@@ -1,7 +1,7 @@
 package edu.fiuba.algo3.modelo.Turno.Fases.Emergencia;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.EmergenciaVek;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.EmergenciaVek;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Vek.Vek;
 

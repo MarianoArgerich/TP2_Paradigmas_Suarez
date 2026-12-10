@@ -9,12 +9,17 @@ import edu.fiuba.algo3.modelo.excepciones.YaSeMovioException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
 import edu.fiuba.algo3.modelo.unidades.Mech.Arma.Arma;
 import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
+import edu.fiuba.algo3.modelo.unidades.estadoContaminacion.EstadoContaminacion;
+
+import java.util.List;
 
 public class Movido implements Estado {
     private final Posicion posicionAnterior;
+    private final EstadoContaminacion contaminacionAnterior;
 
-    public Movido(Posicion posicion) {
+    public Movido(Posicion posicion, EstadoContaminacion contaminacionAnterior) {
         this.posicionAnterior = posicion;
+        this.contaminacionAnterior = contaminacionAnterior;
     }
 
     @Override
@@ -32,10 +37,20 @@ public class Movido implements Estado {
     public void deshacerMovimiento(Mech mech, Casilla casillaActual, Tablero tablero) {
         try {
             tablero.transferirOcupanteA(casillaActual, this.posicionAnterior);
-            mech.salirDeAcido();
-            mech.cambiarEstado(new MovimientoDeshecho());
+            mech.cambiarEstadoContaminacion(this.contaminacionAnterior);
         } catch (CasillaInvalidaException e) {
             throw new NoSePuedeDeshacerMovimiento("No se puede colocar la unidad en una casilla ocupada");
         }
+        mech.cambiarEstado(new MovimientoDeshecho());
+    }
+
+    @Override
+    public List<Posicion> obtenerCasillasAlcanzables(Mech mech, Posicion origen, Tablero tablero) {
+        return List.of();
+    }
+
+    @Override
+    public List<Posicion> obtenerObjetivosValidos(Arma arma, Posicion origen, Tablero tablero) {
+        return arma.obtenerObjetivosValidos(origen, tablero);
     }
 }

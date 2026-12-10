@@ -1,0 +1,46 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+
+class Tablero {
+}
+
+interface ReglaIA <<interface>> {
+}
+
+interface AccionIA <<interface>> {
+    + ejecutar(vek: Vek, tablero: Tablero): void
+    + aceptarCandidata(candidata: AccionIA): AccionIA
+    + resolverCon(regla: ReglaIA, vek: Vek, origen: Posicion, tablero: Tablero): AccionIA
+}
+
+class AccionNula {
+}
+
+class AccionMover {
+    # desplazamiento: Desplazamiento
+    + AccionMover(desplazamiento: Desplazamiento)
+}
+
+class AccionAtacar {
+    - objetivoAtaque: Posicion
+    + AccionAtacar(desplazamiento: Desplazamiento, objetivoAtaque: Posicion)
+    + ejecutar(vek: Vek, tablero: Tablero): void
+}
+
+' Herencia y Realización
+
+
+AccionIA <|.. AccionNula
+AccionIA <|.. AccionMover
+AccionMover <|-- AccionAtacar
+
+' Relaciones estructurales
+ReglaAtacar "1" o-- "1" AccionIA : "accionEncontrada"
+
+' Dependencias
+ReglaIA ..> AccionIA : "retorna"
+Vek ..> AccionIA : "ejecuta"
+AccionIA ..> Tablero : "actúa sobre"
+
+@enduml

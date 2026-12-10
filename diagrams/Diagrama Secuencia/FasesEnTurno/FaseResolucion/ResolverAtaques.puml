@@ -1,0 +1,64 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Zoom Tablero - resolverAtaques (Escenario: ejecución en orden de ataques anunciados)
+
+participant "faseResolucion: FaseResolucion" as fase
+participant "tablero: Tablero" as tablero
+participant "ataque: AtaqueAnunciado" as ataque
+participant "casilla: Casilla" as casilla
+participant "atacante: Luciernaga" as vek
+
+fase -> tablero : resolverAtaques()
+activate tablero
+
+loop por cada ataque en ataquesAnunciados
+    tablero -> ataque : resolver(this)
+    activate ataque
+
+    ataque -> tablero : ejecutarAtaqueVek(atacante, direccion)
+    activate tablero
+
+    note right of tablero
+      Localiza la casilla actual del Vek
+      mediante casillaDe(atacante)
+    end note
+
+    tablero -> casilla : ejecutarAtaqueVek(atacante, direccion, this)
+    activate casilla
+
+    casilla -> vek : resolverAtaque(posicion, direccion, this)
+    activate vek
+
+    create "disparoAcido: DisparoAcido" as acido
+    vek --> acido : <<create>>(danio)
+
+    create "proyectil: Proyectil" as proyectil
+    vek --> proyectil : <<create>>(direccion, disparoAcido)
+
+    vek -> tablero : aplicarEfecto(posicionSiguiente, proyectil)
+    activate tablero
+    tablero --> vek
+    deactivate tablero
+
+    vek --> casilla
+    deactivate vek
+
+    casilla --> tablero
+    deactivate casilla
+
+    tablero --> ataque
+    deactivate tablero
+
+    ataque --> tablero
+    deactivate ataque
+end
+
+note right of tablero
+  ataquesAnunciados.clear()
+end note
+
+tablero --> fase
+deactivate tablero
+@enduml

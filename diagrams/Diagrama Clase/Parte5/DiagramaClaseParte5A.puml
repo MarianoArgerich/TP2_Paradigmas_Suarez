@@ -1,0 +1,45 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+
+abstract class VisitanteDeAcciones <<abstract>> {
+
+}
+
+class AtaqueDesdeCasilla {
+    - origen: Posicion
+    - objetivo: Posicion
+    - tablero: Tablero
+    - terreno: Terreno
+    + AtaqueDesdeCasilla()
+}
+
+class MoverDesdeCasilla {
+    - origen: Casilla
+    - direccion: Direccion
+    - distancia: int
+    - tablero: Tablero
+    + MoverDesdeCasilla(origen: Casilla, direccion: Direccion, distancia: int, tablero: Tablero)
+    + mover(movible: Movible): void
+}
+
+class DeshacerMovimientoDesdeCasilla {
+    - casillaActual: Casilla
+    - tablero: Tablero
+    + DeshacerMovimientoDesdeCasilla(casillaActual: Casilla, tablero: Tablero)
+}
+
+class ContaminarOcupante {
+    - contaminar(contaminable: Contaminable): void
+}
+
+' Herencia
+VisitanteDeAcciones <|-- AtaqueDesdeCasilla
+VisitanteDeAcciones <|-- MoverDesdeCasilla
+VisitanteDeAcciones <|-- DeshacerMovimientoDesdeCasilla
+VisitanteDeAcciones <|-- ContaminarOcupante
+
+' Relaciones estructurales y dependencias
+
+
+@enduml

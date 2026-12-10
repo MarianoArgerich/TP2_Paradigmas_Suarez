@@ -1,0 +1,54 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Zoom FaseVek - ejecutarTurnoVeks (Caso true: Vek aún no actuó)
+
+participant "faseVek: FaseVek" as faseVek
+participant "tablero: Tablero" as tablero
+participant "casilla: Casilla" as casilla
+participant "ocupante: Vek" as vek
+
+faseVek -> tablero : ejecutarTurnoVeks()
+activate tablero
+
+note right of tablero
+  Crea lista vacía veksEfectuados
+end note
+
+loop por cada casilla en casillas
+    tablero -> casilla : ejecutarTurnoVek(tablero, veksEfectuados)
+    activate casilla
+
+    create "visitante: EjecutarTurnoVek" as visitante
+    casilla --> visitante : <<create>>(posicion, tablero, veksEfectuados)
+
+    casilla -> vek : aceptar(visitante)
+    activate vek
+
+    vek -> visitante : visitar(this)
+    activate visitante
+
+    note right of visitante
+      !veksEfectuados.contains(vek) == true
+      veksEfectuados.add(vek)
+    end note
+
+    visitante -> vek : ejecutarTurnoIA(posicionActual, tablero)
+    activate vek
+    vek --> visitante
+    deactivate vek
+
+    visitante --> vek
+    deactivate visitante
+
+    vek --> casilla
+    deactivate vek
+
+    casilla --> tablero
+    deactivate casilla
+end
+
+tablero --> faseVek
+deactivate tablero
+@enduml

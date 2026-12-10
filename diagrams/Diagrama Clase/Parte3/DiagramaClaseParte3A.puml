@@ -1,0 +1,66 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Ocupante <<abstract>> {
+}
+
+interface Movible <<interface>> {
+    + moverDesde(origen: Casilla, direccion: Direccion, distancia: int, tablero: Tablero): void
+}
+
+interface Contaminable <<interface>> {
+    + contaminar(): void
+}
+
+abstract class Unidad <<abstract>> {
+    - vidaMax: int
+    # rangoDeMovimiento: int
+    # vidaActual: int
+    # estadoContaminacion: EstadoContaminacion
+    # Unidad(vidaMax: int, rangoDeMovimiento: int)
+    + equals(o: Object): boolean
+    + hashCode(): int
+    + aceptar(visitante: VisitanteDeTablero, terreno: Terreno, casillaActual: Casilla, tablero: Tablero): void
+    + aplicarDanio(danio: int, casillaActual: Casilla): void
+    + verificarRangoDeMovimiento(distancia: int): void
+    + suVidaEsIgualA(comparacion: int): boolean
+    + registrarMovimientoDesde(posicion: Posicion): void
+    + contaminarPorAcido(): void
+    + recibirDanio(danio: int, casillaActual: Casilla): void
+    + validarEmergencia(): void
+    + agregarCandidataParaEmergenciaA(posicion: Posicion, posiciones: List<Posicion>): void
+    + reaccionarAlTerreno(terreno: Terreno, casilla: Casilla): void
+    + caerAlAguaEn(casilla: Casilla): void
+    + verificarAtaqueEn(terreno: Terreno): void
+    + verificarAtaqueEnAgua(): void
+}
+
+interface EstadoContaminacion <<interface>> {
+    + contaminar(unidad: Unidad): void
+    + contaminarPorAcido(unidad: Unidad): void
+    + recibirDanio(unidad: Unidad, danio: int, casillaActual: Casilla): void
+    + estaContaminado(): boolean
+}
+
+class NoContaminado {
+}
+
+class ContaminadoPorAcido {
+}
+
+class ContaminadoPorLuciernaga {
+}
+
+' Herencia y Realización
+Ocupante <|-- Unidad
+Movible <|.. Unidad
+Contaminable <|.. Unidad
+
+EstadoContaminacion <|.. NoContaminado
+EstadoContaminacion <|.. ContaminadoPorAcido
+EstadoContaminacion <|.. ContaminadoPorLuciernaga
+
+' Relaciones estructurales
+Unidad "1" *-- "1" EstadoContaminacion : "estadoContaminacion"
+
+@enduml

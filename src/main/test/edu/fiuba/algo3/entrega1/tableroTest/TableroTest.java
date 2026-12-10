@@ -1,47 +1,48 @@
 package edu.fiuba.algo3.entrega1.tableroTest;
 
+import edu.fiuba.algo3.TableroTestFactory;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Suelo;
+import edu.fiuba.algo3.modelo.excepciones.CasillaInvalidaException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
+import edu.fiuba.algo3.modelo.unidades.Mech.FabricaCombate;
+import edu.fiuba.algo3.modelo.unidades.Mech.Mech;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import static edu.fiuba.algo3.modelo.unidades.Mech.Mech.combate;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TableroTest {
+
     @Test
     public void tableroSeCargaConDimensiones8x8() {
+        Tablero tablero = TableroTestFactory.crearVacio();
 
-        List<Casilla> casillas = new ArrayList<>();
-
-        for (int i=0; i<8; i++){
-            for (int j=0; j<8; j++){
-                casillas.add(new Casilla(new Posicion(i, j), new Suelo()));
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                Posicion posicion = new Posicion(i, j);
+                Mech mech = new FabricaCombate().crear();
+                tablero.colocarUnidad(posicion, mech);
+                assertTrue(tablero.unidadEstaEn(mech, posicion));
             }
         }
 
-        Tablero tablero = new Tablero(casillas);
-
-        for (int i=0; i<8; i++){
-            for (int j=0; j<8; j++){
-                int I = i;
-                int J = j;
-                assertDoesNotThrow(() -> tablero.colocarUnidad(new Posicion(I, J), combate()));
-            }
-        }
+        Mech mechFuera = new FabricaCombate().crear();
+        Posicion posicionFuera = new Posicion(8, 0);
+        assertThrows(CasillaInvalidaException.class,
+                () -> tablero.colocarUnidad(posicionFuera, mechFuera));
+        assertFalse(tablero.unidadEstaEn(mechFuera, posicionFuera));
     }
 
     @Test
     public void tableroSeCargaConSuelo() {
-        Casilla suelo = new Casilla(new Posicion(0, 0), new Suelo());
+        Posicion posicion = new Posicion(0, 0);
+        Tablero tablero = TableroTestFactory.crearConTerrenoEn(posicion, new Suelo());
+        Mech mech = new FabricaCombate().crear();
 
-        List<Casilla> casillas = List.of(suelo);
-        Tablero tablero = new Tablero(casillas);
+        tablero.colocarUnidad(posicion, mech);
 
-        assertDoesNotThrow(() -> tablero.colocarUnidad(new Posicion(0 , 0), combate()));
+        assertTrue(tablero.unidadEstaEn(mech, posicion));
     }
 }

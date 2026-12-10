@@ -41,4 +41,8 @@ public class Turno {
     public void deshacerMovimiento(Posicion posicionActual) {
         this.faseActual.deshacerMovimiento(this.tablero, posicionActual);
     }
+
+    public String getNombreFase() {
+        return this.faseActual.getClass().getSimpleName();
+    }
 }

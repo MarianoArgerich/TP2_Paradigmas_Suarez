@@ -1,13 +1,12 @@
 package edu.fiuba.algo3.modelo.unidades.Mech.Arma;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Disparo;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Empuje;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Disparo;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Empuje;
 import edu.fiuba.algo3.modelo.direccion.*;
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
 import edu.fiuba.algo3.modelo.posicion.Posicion;
-import edu.fiuba.algo3.modelo.unidades.Vek.Ataque.DisparoAcido;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Arco extends Arma{
@@ -27,6 +26,19 @@ public class Arco extends Arma{
         for (Direccion direccion : direcciones) {
             tablero.aplicarEfecto(direccion.calcularSiguientePosicion(objetivo), new Empuje(direccion));
         }
+    }
+
+    @Override
+    public List<Posicion> obtenerObjetivosValidos(Posicion origen, Tablero tablero) {
+        List<Posicion> objetivos = new ArrayList<>();
+        for (Direccion dir : direccionesOrtogonales()) {
+            Posicion actual = origen.siguienteEn(dir).siguienteEn(dir);
+            while (tablero.contienePosicion(actual)) {
+                objetivos.add(actual);
+                actual = actual.siguienteEn(dir);
+            }
+        }
+        return objetivos;
     }
 
 }

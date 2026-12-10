@@ -1,0 +1,68 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Turno completo - Parte 4: FaseEmergencia
+
+actor "Test" as actor
+participant "juego: Juego" as juego
+participant "estado: EnCurso" as estado
+participant "turno: Turno" as turno
+participant "faseEmergencia: FaseEmergencia" as faseEmergencia
+participant "tablero: Tablero" as tablero
+participant "emergenciaActual: AparicionVek" as emergencia
+
+actor -> juego : avanzarFase()
+activate juego
+
+juego -> estado : avanzarFase(turno, juego)
+activate estado
+
+estado -> turno : avanzarFase(juego)
+activate turno
+
+turno -> faseEmergencia : avanzar(tablero)
+activate faseEmergencia
+
+faseEmergencia -> tablero : resolverEmergencia()
+activate tablero
+
+tablero -> emergencia : resolver(tablero)
+activate emergencia
+emergencia --> tablero
+deactivate emergencia
+
+tablero --> faseEmergencia
+deactivate tablero
+
+create "faseVek: FaseVek" as faseVek
+faseEmergencia --> faseVek : <<create>>
+
+faseEmergencia --> turno : faseVek
+deactivate faseEmergencia
+
+note right of turno
+  this.faseActual = faseVek
+  (listo para el próximo turno)
+end note
+
+turno -> faseEmergencia : alFinalizar(juego)
+activate faseEmergencia
+
+faseEmergencia -> juego : avanzarNumeroDeTurno()
+activate juego
+juego --> faseEmergencia
+deactivate juego
+
+faseEmergencia --> turno
+deactivate faseEmergencia
+
+turno --> estado
+deactivate turno
+
+estado --> juego
+deactivate estado
+
+juego --> actor
+deactivate juego
+@enduml

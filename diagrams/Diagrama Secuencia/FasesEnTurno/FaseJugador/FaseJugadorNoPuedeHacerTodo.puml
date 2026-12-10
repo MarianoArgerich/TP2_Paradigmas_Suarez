@@ -1,0 +1,99 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Turno completo - Parte 2B: FaseJugador (Escenario con 1 Mech: error al deshacer tras atacar)
+
+actor "Test" as actor
+participant "juego: Juego" as juego
+participant "estado: EnCurso" as estado
+participant "turno: Turno" as turno
+participant "faseJugador: FaseJugador" as faseJugador
+participant "tablero: Tablero" as tablero
+
+== 1. Mover Mech ==
+
+actor -> juego : mover(origen, direccion, distancia)
+activate juego
+juego -> estado : mover(turno, origen, direccion, distancia)
+activate estado
+estado -> turno : mover(origen, direccion, distancia)
+activate turno
+turno -> faseJugador : mover(tablero, origen, direccion, distancia)
+activate faseJugador
+faseJugador -> tablero : mover(origen, direccion, distancia)
+activate tablero
+note right of tablero
+  El Mech se desplaza y
+  pasa a estado Movido
+end note
+tablero --> faseJugador
+deactivate tablero
+faseJugador --> turno
+deactivate faseJugador
+turno --> estado
+deactivate turno
+estado --> juego
+deactivate estado
+juego --> actor
+deactivate juego
+
+== 2. Atacar ==
+
+actor -> juego : atacar(origen, objetivo)
+activate juego
+juego -> estado : atacar(turno, origen, objetivo)
+activate estado
+estado -> turno : atacar(origen, objetivo)
+activate turno
+turno -> faseJugador : atacar(tablero, origen, objetivo)
+activate faseJugador
+faseJugador -> tablero : atacar(origen, objetivo)
+activate tablero
+note right of tablero
+  El Mech ataca y pasa
+  a estado Finalizado
+end note
+tablero --> faseJugador
+deactivate tablero
+faseJugador --> turno
+deactivate faseJugador
+turno --> estado
+deactivate turno
+estado --> juego
+deactivate estado
+juego --> actor
+deactivate juego
+
+== 3. Intento inválido de deshacer movimiento ==
+
+actor -> juego : deshacerMovimiento(posicionActual)
+activate juego
+juego -> estado : deshacerMovimiento(turno, posicionActual)
+activate estado
+estado -> turno : deshacerMovimiento(posicionActual)
+activate turno
+turno -> faseJugador : deshacerMovimiento(tablero, posicionActual)
+activate faseJugador
+faseJugador -> tablero : deshacerMovimiento(posicionActual)
+activate tablero
+
+note right of tablero
+  El Mech está en estado Finalizado:
+  no permite deshacer el movimiento
+end note
+
+create "excepcion: NoSePuedeDeshacerMovimiento" as exc
+tablero --> exc : <<create>>
+
+tablero --> faseJugador : <<throws>> excepcion
+deactivate tablero
+faseJugador --> turno : <<throws>> excepcion
+deactivate faseJugador
+turno --> estado : <<throws>> excepcion
+deactivate turno
+estado --> juego : <<throws>> excepcion
+deactivate estado
+juego --> actor : <<throws>> excepcion
+deactivate juego
+@enduml

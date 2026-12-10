@@ -1,0 +1,72 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Unidad <<abstract>> {
+}
+
+interface Atacante <<interface>> {
+}
+
+class Tablero {
+}
+
+interface ReglaIA <<interface>> {
+}
+
+abstract class VisitanteDeTablero <<abstract>> {
+}
+
+abstract class Vek <<abstract>> {
+    # danio: int
+    - reglasPrioridad: List<ReglaIA>
+    # Vek(vidaMax: int, rangoDeMovimiento: int, danio: int)
+    # direccionesOrtogonales(): List<Direccion>
+    + ejecutarTurnoIA(posicionActual: Posicion, tablero: Tablero): void
+    + obtenerDesplazamientosValidos(origen: Posicion, tablero: Tablero): List<Desplazamiento>
+    + alExplorarAgua(explorador: ExploradorMovimientoVek, casillaActual: Casilla, tablero: Tablero): void
+    + alExplorarAcido(explorador: ExploradorMovimientoVek, casillaActual: Casilla, tablero: Tablero): void
+    + obtenerCasillasAtacablesDesde(origen: Posicion, tablero: Tablero): List<Posicion>
+    # calcularObjetivoEn(origen: Posicion, direccion: Direccion, tablero: Tablero): Posicion
+    + amenazaDesde(origen: Posicion, direccion: Direccion, objetivo: Posicion, tablero: Tablero): boolean
+    + resolverAtaque(posicionActual: Posicion, direccion: Direccion, tablero: Tablero): void
+    + caerAlAguaEn(casilla: Casilla): void
+    + aceptar(visitante: VisitanteDeAcciones): void
+}
+
+class Saltador {
+}
+
+class Luciernaga {
+
+}
+
+class Avispon {
+
+}
+
+class AtaqueAnunciado {
+    - atacante: Vek
+    - direccion: Direccion
+    + AtaqueAnunciado(atacante: Vek, direccion: Direccion)
+    + amenazaA(posicionObjetivo: Posicion, tablero: Tablero): boolean
+    + resolver(tablero: Tablero): void
+}
+
+' Herencia y Realización
+Unidad <|-- Vek
+Atacante <|.. Vek
+
+Vek <|-- Saltador
+Vek <|-- Luciernaga
+Vek <|-- Avispon
+
+
+' Relaciones estructurales
+Vek "1" *-- "1..*" ReglaIA : "reglasPrioridad"
+Tablero "1" *-- "0..*" AtaqueAnunciado : "ataquesAnunciados"
+AtaqueAnunciado "1" o-- "1" Vek : "atacante"
+
+' Dependencias
+Vek ..> VisitanteDeTablero : "aplica / explora"
+
+@enduml

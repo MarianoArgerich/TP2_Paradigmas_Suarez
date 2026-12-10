@@ -1,0 +1,31 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class VisitanteDeAcciones <<abstract>> {
+}
+
+abstract class ReglaAtacar <<abstract>> {
+}
+
+class EjecutarTurnoVek {
+    - posicionActual: Posicion
+    - tablero: Tablero
+    - veksEfectuados: List<Vek>
+    + EjecutarTurnoVek(posicionActual: Posicion, tablero: Tablero, veksEfectuados: List<Vek>)
+}
+
+class ReiniciarTurnoMech {
+}
+
+class ContadorMechs {
+    - cantidad: int
+    + cantidad(): int
+}
+
+' Herencia
+VisitanteDeAcciones <|-- EjecutarTurnoVek
+VisitanteDeAcciones <|-- ReiniciarTurnoMech
+VisitanteDeAcciones <|-- ContadorMechs
+VisitanteDeAcciones <|-- ReglaAtacar
+
+@enduml

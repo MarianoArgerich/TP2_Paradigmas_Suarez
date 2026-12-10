@@ -1,0 +1,57 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Tablero {
+}
+
+class Casilla {
+}
+
+abstract class Ocupante <<abstract>> {
+}
+
+abstract class VisitanteDeTablero <<abstract>> {
+    + visitar(unidad: Unidad, terreno: Terreno, casillaActual: Casilla, tablero: Tablero): void
+    + visitar(sinOcupante: SinOcupante, terreno: Terreno, casillaActual: Casilla, tablero: Tablero): void
+    + visitar(destruible: Destruible, terreno: Terreno, casillaActual: Casilla, tablero: Tablero): void
+    + visitar(montania: Montania, terreno: Terreno, casillaActual: Casilla, tablero: Tablero): void
+}
+
+class Proyectil {
+    - direccion: Direccion
+    - impacto: VisitanteDeTablero
+    + Proyectil(direccion: Direccion, impacto: VisitanteDeTablero)
+}
+
+class Disparo {
+    - danio: int
+    + Disparo(danio: int)
+}
+
+class DisparoAcido {
+    - danio: int
+    + DisparoAcido(danio: int)
+}
+
+class Golpe {
+    - danio: int
+    - direccion: Direccion
+    + Golpe(danio: int, direccion: Direccion)
+}
+
+' Herencia
+VisitanteDeTablero <|-- Proyectil
+VisitanteDeTablero <|-- Disparo
+VisitanteDeTablero <|-- DisparoAcido
+VisitanteDeTablero <|-- Golpe
+
+' Relaciones estructurales y dependencias
+Tablero "1" *-- "1..*" Casilla : "casillas"
+Casilla "1" o-- "1" Ocupante : "ocupante"
+Proyectil "1" o-- "1" VisitanteDeTablero : "impacto"
+
+Tablero ..> VisitanteDeTablero : "aplica"
+Casilla ..> VisitanteDeTablero : "acepta"
+Ocupante ..> VisitanteDeTablero : "despacha a"
+
+@enduml

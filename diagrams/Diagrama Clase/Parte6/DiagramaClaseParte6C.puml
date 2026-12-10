@@ -1,0 +1,36 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class VisitanteDeTablero <<abstract>> {
+}
+
+class DesplazamientoUnidad {
+    - origen: Casilla
+    - unidad: Unidad
+    - direccion: Direccion
+    - pasosRestantes: int
+    + DesplazamientoUnidad(origen: Casilla, unidad: Unidad, direccion: Direccion, distancia: int)
+}
+
+
+class LineaDeTiro {
+    - direccion: Direccion
+    - posicionActual: Posicion
+    - casillasValidas: List<Posicion>
+    + LineaDeTiro(origen: Posicion, direccion: Direccion)
+    + explorarEn(tablero: Tablero): void
+    + destinoFinal(): Posicion
+    + alcanzaA(objetivo: Posicion): boolean
+}
+
+class EmergenciaVek {
+    - vekAEmerger: Vek
+    + EmergenciaVek(vek: Vek)
+}
+
+' Herencia
+VisitanteDeTablero <|-- DesplazamientoUnidad
+VisitanteDeTablero <|-- LineaDeTiro
+VisitanteDeTablero <|-- EmergenciaVek
+
+@enduml

@@ -1,0 +1,541 @@
+\documentclass[titlepage,a4paper]{article}
+
+\usepackage{a4wide}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,bookmarksopen=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{fancyhdr}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+
+\pagestyle{fancy} % Encabezado y pie de página
+\fancyhf{}
+\fancyhead[L]{TP2 - Into The Breach}
+\fancyhead[R]{[TB025] Paradigmas y programación - FIUBA}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\graphicspath{{./diagrams/}}
+
+\begin{document}
+
+\begin{titlepage} % Carátula
+	\hfill\includegraphics[width=6cm]{logofiuba}
+    \centering
+    \vfill
+    \Huge \textbf{Trabajo Práctico 2 — Into The Breach}
+    \vskip2cm
+    \Large [TB025] Paradigmas y programación\\
+    Curso 1 \\ % Curso 1 para el de la tarde y 2 para el de la noche
+    Segundo cuatrimestre de 2026
+    \vfill
+
+    \begin{tabular}{ | l | c | l | } % Datos del alumno
+      \hline
+      Nombre & Padrón & Mail \\ \hline
+      LEZCANO, Franco Alejandro & 111252 & flezcano@fi.uba.ar \\ \hline
+      WILVERHT ROHR, Camila Anahi & 110053 & cwilverht@gmail.com \\ \hline
+      ARGERICH ALMIRON, Mariano Cosme & 112688 & margerich@fi.uba.ar \\ \hline
+      GÓMEZ, Nahuel Leandro & 112893 & ngomez@fi.uba.ar \\ \hline
+  	\end{tabular}
+    \vfill
+    \vfill
+
+\end{titlepage}
+
+\tableofcontents % Índice general
+\newpage
+
+\section{Introducción}\label{sec:intro}
+El presente informe reúne la documentación de la solución del segundo trabajo práctico de la materia [TB025] Paradigmas y programación, que consiste en desarrollar una aplicación de un juego por turnos, junto a su interfaz gráfica en Java, utilizando los conceptos del paradigma de la orientación a objetos vistos hasta ahora en el curso.
+
+\section{Supuestos}\label{sec:supuestos}
+% Deberá contener explicaciones de cada uno de los supuestos que el alumno haya tenido que adoptar a partir de situaciones que no estén contempladas en la especificación.
+
+\begin{enumerate}
+    \item El mapa ya está predefinido. Se podrá elegir entre 2 opciones de mapa al iniciar la partida.
+    \item Los Edificios y Montañas siempre se ubican sobre una casilla con terreno de tipo Suelo.
+    \item Si el Mech se quiere mover a una Montaña o Edificio, encima de otra Unidad, fuera del Tablero, de forma no ortogonal o más allá de su propio rango: no se va a mover y puede volver a intentar moverse a otra casilla.
+    \item \textbf{Movimientos:} Las unidades se mueven en línea recta en una sola dirección ortogonal (arriba, abajo, izquierda o derecha).
+    \item \textbf{Fuego amigo:} Las unidades se pueden atacar entre sí, ya sea intencionalmente (un Mech puede elegir atacar a otro Mech o a un Edificio) o no (un Vek que tiene su ataque anunciado a un Edificio, luego de ser Empujado su ataque se Empuja con él y puede terminar atacando a otro Vek que quedó en su camino).
+    \item \textbf{Deshacer los movimientos:} Mientras que el Mech no ataque y se mueva 1 vez, puede deshacer su movimiento.
+    \item El Vek que emerge, lo hará en una casilla random que sea de tipo Suelo pero que no tenga un Edificio o Montaña. Además el Vek que emerge, también va a ser random entre las opciones de Vek que hay. Si una Unidad bloquea la emergencia de un Vek (recibiendo 1 de daño), ese Vek se descarta (no vuelve a intentar emerger en turnos posteriores) y no se contabiliza como Vek eliminado en el resumen final de partida.
+    \item \textbf{Criterio de desempate de la IA de los Vek:} Se resume en estos:
+    \begin{itemize}
+        \item Primero, quedarse quieto: si el Vek ya puede cumplir la regla desde su posición actual (sin moverse), siempre prefiere no desplazarse.
+        \item Desempate de movimiento: si debe moverse y hay varias casillas válidas que cumplen la regla (o que empatan en distancia Manhattan mínima en la regla de acercarse a un edificio), elige la casilla destino con menor $y$ y luego menor $x$.
+        \item Desempate de objetivo: si desde la posición elegida puede atacar a más de un objetivo válido para esa regla, elige la casilla objetivo con menor $y$ y luego menor $x$.
+    \end{itemize}
+    \item \textbf{Orden de activación de los Vek en la Fase Vek:} Los Veks actúan según el orden de recorrido de las casillas del tablero. Además, sus ataques anunciados se resuelven en ese mismo orden durante la Fase de Resolución.
+    \item \textbf{Atacar finaliza el turno del Mech:} Si un Mech decide atacar primero sin haberse movido, su turno queda finalizado y ya no puede moverse ni deshacer movimiento.
+    \item \textbf{Empuje contra el borde del tablero:} Cuando una Unidad es empujada hacia afuera de los límites del tablero, no se desplaza y no recibe daño por colisión.
+    \item Al dañar y empujar a una unidad, si con el daño se muere, no ocurre nada más.
+\end{enumerate}
+
+\section{Diagramas de clase}\label{sec:diagramasdeclase}
+% Uno o varios diagramas de clases mostrando las relaciones estáticas entre las clases. Puede agregarse todo el texto necesario para aclarar y explicar su diseño. Recuerden que la idea de todo el documento es que quede documentado y entendible cómo está implementada la solución.
+
+A continuación se detallará el modelo separándolo en 6 partes clave para una mejor lectura del mismo:
+
+\subsection{Flujo de la partida, turnos y fases}
+
+Se modela el ciclo de vida de la partida, el avance secuencial de los turnos y la gestión de las emergencias Vek. La clase \texttt{Juego} coordina la interacción entre el \texttt{Tablero}, el \texttt{Turno} y el estado global de la misión, delegando las reglas de transición de forma polimórfica.
+
+Para que se vea mejor, lo dividimos en 3 figuras:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte1/DiagramaClaseParte1A}
+    \caption{Diagrama de clases enfocado en \texttt{Juego} y \texttt{EstadoJuego}.}
+    \label{fig:flujo-juego}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte1/DiagramaClaseParte1B}
+    \caption{Diagrama de clases enfocado en las fases del \texttt{Turno}.}
+    \label{fig:flujo-fases}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte1/DiagramaClaseParte1C}
+    \caption{Diagrama de clases enfocado en cómo se generan y representan las emergencias.}
+    \label{fig:flujo-emergencias}
+\end{figure}
+
+Decisiones de diseño y patrones aplicados en esta parte:
+
+\begin{itemize}
+    \item \textbf{Patrón \textit{State} en el estado de la partida (\texttt{Juego} y \texttt{EstadoJuego}):}
+    Para saber cuándo la misión terminó y cuándo no sin utilizar condicionales ni booleanos en \texttt{Juego}, se modeló la clase abstracta \texttt{EstadoJuego} con tres estados concretos: \texttt{EnCurso}, \texttt{Victoria} y \texttt{Derrota}. \texttt{Juego} delega todas las operaciones (\texttt{mover}, \texttt{atacar}, \texttt{deshacerMovimiento}, \texttt{avanzarFase} y \texttt{evaluarFinDePartida}) en su estado actual.
+    La clase base \texttt{EstadoJuego} define comportamientos neutros por defecto, de modo que \texttt{Victoria} y \texttt{Derrota} ignoran cualquier acción posterior una vez concluida la partida. Por otro lado, \texttt{EnCurso} sobreescribe estos métodos para delegar en \texttt{Turno} y evaluar las condiciones de finalización en \texttt{evaluarFin(...)}, resolviendo la transición hacia \texttt{Derrota} (si la energía de la red eléctrica llega a cero o no quedan Mechs vivos) o hacia \texttt{Victoria} (si se completan los turnos totales).
+
+    \item \textbf{Patrón \textit{State} en la secuencia de turnos (\texttt{Turno} y \texttt{Fase}):}
+    Cada turno atraviesa cuatro fases: \texttt{FaseVek} $\rightarrow$ \texttt{FaseJugador} $\rightarrow$ \texttt{FaseResolucion} $\rightarrow$ \texttt{FaseEmergencia}, retornando luego a \texttt{FaseVek} para el turno siguiente. \texttt{Turno} mantiene una referencia a su \texttt{faseActual} y delega en ella tanto las acciones del jugador como el cambio de fase (\texttt{avanzar(Tablero)}), permitiendo que cada estado ejecute su responsabilidad y devuelva la instancia de la fase siguiente.
+    Para evitar código repetido, la clase abstracta \texttt{Fase} maneja las acciones de movimiento, ataque y \texttt{deshacerMovimiento} lanzando \texttt{AccionInvalidaEnFaseException}, y únicamente \texttt{FaseJugador} las sobreescribe para habilitarlas sobre el \texttt{Tablero}. Además, se aplicó polimorfismo en \texttt{alFinalizar(Juego)}: \texttt{FaseResolucion} llama a la evaluación de fin de partida y \texttt{FaseEmergencia} incrementa el contador de turno sin que \texttt{Turno} ni \texttt{Juego} deban consultar en qué fase se encuentran.
+
+    \item \textbf{Patrón \textit{Null Object} para las emergencias (\texttt{AparicionVek} y \texttt{SinEmergencia}):}
+    El \texttt{Tablero} modela la emergencia pendiente a través de la interfaz \texttt{AparicionVek}. Cuando hay un Vek por emerger, se instancia \texttt{EmergenciaAnunciada} con su posición y unidad; cuando no hay ninguna emergencia activa (al inicio de la partida o inmediatamente después de resolver una), se asigna una instancia de \texttt{SinEmergencia}. Al implementar un comportamiento seguro por defecto (\texttt{estaEn(...)} devuelve \texttt{false} y \texttt{resolver(...)} no produce efectos), se elimina el uso del \texttt{null}.
+
+    \item \textbf{Generación de emergencias (\texttt{GeneradorEmergencias}):}
+    \texttt{FaseVek} delega la creación y el anuncio de nuevas emergencias a través de la interfaz \texttt{GeneradorEmergencias}. Durante una partida normal, se utiliza \texttt{GeneradorEmergenciasAleatorio} para sortear tanto la casilla válida como el tipo de Vek a emerger, mientras que \texttt{GeneradorEmergenciasFijo} permite elegir una posición y un Vek específicos para las pruebas automatizadas (sin depender del azar).
+\end{itemize}
+
+\subsection{Tablero, casillas, terrenos, obstáculos y geometría}
+
+Se modela la estructura espacial del mapa, los elementos que lo componen y las reglas geométricas de ubicación y movimiento.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2A}
+    \caption{Diagrama de clases de \texttt{Tablero}, \texttt{Casilla} y \texttt{RedElectrica}.}
+    \label{fig:tablero-casilla}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2B}
+    \caption{Diagrama de clases de la jerarquía de \texttt{Terreno}.}
+    \label{fig:terrenos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2D}
+    \caption{Diagrama de clases de las jerarquías de \texttt{Ocupante} y \texttt{Obstaculo}.}
+    \label{fig:ocupantes}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.68\textwidth]{Diagrama Clase/Parte2/DiagramaClaseParte2C}
+    \caption{Diagrama de clases de \texttt{Posicion}, \texttt{Desplazamiento} y \texttt{Direccion}.}
+    \label{fig:geometria}
+\end{figure}
+
+Decisiones de diseño para esta parte:
+
+\begin{itemize}
+    \item \textbf{Composición entre \texttt{Tablero} y \texttt{Casilla}:}
+    El \texttt{Tablero} está compuesto por una colección de objetos \texttt{Casilla} y por la \texttt{RedElectrica} de la misión. Las casillas no tienen sentido fuera del tablero y delegan en el tablero las operaciones que requieren conocer el mapa completo (como transferencias entre casillas, resolución de ataques o aplicación de efectos mediante visitantes).
+
+    \item \textbf{Separación entre \texttt{Terreno} y \texttt{Ocupante}:}
+    Cada \texttt{Casilla} separa su \texttt{Terreno} base (\texttt{Suelo}, \texttt{Agua}, \texttt{Acido}) de su \texttt{Ocupante} (\texttt{Unidad}, \texttt{Montania}, \texttt{Edificio} o \texttt{SinOcupante}). Esta composición permite combinar cualquier terreno con cualquier ocupante: por ejemplo, al destruirse un \texttt{Edificio}, \texttt{Destruible} invoca \texttt{casillaActual.vaciar()} y el terreno subyacente (\texttt{Suelo}) queda expuesto y transitable de forma automática, mientras que \texttt{Edificio} únicamente agrega la reducción de la \texttt{RedElectrica}.
+
+    \item \textbf{Patrón \textit{Null Object} en \texttt{SinOcupante} y \texttt{SinDireccion}:}
+    Para evitar utilizar el \texttt{null}, una casilla desocupada mantiene siempre una instancia de \texttt{SinOcupante}. De este modo, \texttt{Casilla} puede delegar de forma polimórfica validaciones de ingreso, emergencias y visitantes sin preguntar si hay algo encima. Esto mismo ocurre con \texttt{SinDireccion}, que implementa \texttt{Direccion} para representar la ausencia de desplazamiento en \texttt{Desplazamiento} (por ejemplo, cuando una unidad permanece en su posición actual), permitiendo operar con desplazamientos nulos.
+\end{itemize}
+
+\subsection{Unidades, Mechs, armas y fábricas}
+
+Se modela el comportamiento común de todas las unidades del tablero (\texttt{Unidad}), el ciclo de acciones del jugador a través de \texttt{Mech}, su equipamiento (\texttt{Arma}) y su creación mediante fábricas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Diagrama Clase/Parte3/DiagramaClaseParte3A}
+    \caption{Diagrama de clases de \texttt{Unidad}, sus capacidades base y \texttt{EstadoContaminacion}.}
+    \label{fig:unidad-contaminacion}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte3/DiagramaClaseParte3B}
+    \caption{Diagrama de clases de \texttt{Mech} y \texttt{Estado} para el control de su turno.}
+    \label{fig:mech-estado}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte3/DiagramaClaseParte3C}
+    \caption{Diagrama de clases de \texttt{Arma} y las fábricas de Mechs (\texttt{FabricaMech}).}
+    \label{fig:armas-fabricas}
+\end{figure}
+
+Decisiones de diseño y patrones:
+
+\begin{itemize}
+    \item \textbf{Segregación de interfaces (ISP) para capacidades específicas:}
+    En lugar de tener todos los mensajes en una única interfaz pesada para \texttt{Ocupante} o \texttt{Unidad}, se definieron cuatro interfaces: \texttt{Movible}, \texttt{Contaminable}, \texttt{Atacante} y \texttt{DeshaceMovimiento}. De esta manera, \texttt{Unidad} implementa únicamente las capacidades comunes a todas las unidades (\texttt{Movible} y \texttt{Contaminable}), tanto \texttt{Mech} como \texttt{Vek} incorporan \texttt{Atacante}, y únicamente \texttt{Mech} implementa \texttt{DeshaceMovimiento} (capacidad exclusiva del jugador). Esto evita forzar a clases como los Veks o los obstáculos a implementar métodos que no les corresponden.
+
+    \item \textbf{Patrón \textit{State} para el turno del Mech (\texttt{Mech} y \texttt{Estado}):}
+    Para controlar qué acciones puede realizar un \texttt{Mech} durante la \texttt{FaseJugador} sin recurrir a booleanos ni condicionales, se delega el comportamiento en la interfaz \texttt{Estado} con cuatro implementaciones: \texttt{InicioTurno}, \texttt{Movido}, \texttt{MovimientoDeshecho} y \texttt{Finalizado}.
+    Al desplazarse, el Mech transiciona a \texttt{Movido}, que guarda tanto la \texttt{posicionAnterior} como la \texttt{contaminacionAnterior}; así, si el jugador decide deshacer el movimiento antes de atacar, el estado revierte la posición en el tablero y restaura el estado de contaminación previo (por ejemplo, si había pisado \texttt{Acido}), pasando luego a \texttt{MovimientoDeshecho}. Al ejecutar un ataque desde cualquiera de los estados habilitados, el Mech transiciona a \texttt{Finalizado}, bloqueando nuevas acciones hasta que \texttt{reiniciarTurno()} lo devuelva a \texttt{InicioTurno}.
+
+    \item \textbf{Patrón \textit{State} para la contaminación (\texttt{Unidad} y \texttt{EstadoContaminacion}):}
+    El efecto de la contaminación se modela mediante la interfaz \texttt{EstadoContaminacion} (\texttt{NoContaminado}, \texttt{ContaminadoPorAcido} y \texttt{ContaminadoPorLuciernaga}). \texttt{Unidad} delega el cálculo del daño recibido y nuevas contaminaciones en su estado actual: los estados contaminados duplican el daño recibido y evitan que la contaminación se acumule, mientras que distinguir el origen de la contaminación permite revertir correctamente el efecto del ácido al deshacer un movimiento sin perder una contaminación previa causada por una Luciérnaga.
+
+    \item \textbf{Patrón \textit{Factory Method} en \texttt{FabricaMech} y composición con \texttt{Arma}:}
+    Dado que los tres tipos de Mech comparten exactamente las mismas reglas de movimiento y turno, y solo varían en sus atributos iniciales y en su arma, se evitó crear subclases vacías de \texttt{Mech}. El ataque de cada uno se resolvió con la composición de \texttt{Arma} (\texttt{Punio}, \texttt{DisparoCanion} y \texttt{Arco}). Además, la creación de cada configuración se realiza a través de la interfaz \texttt{FabricaMech} con las fábricas concretas: \texttt{FabricaCombate}, \texttt{FabricaCanion} y \texttt{FabricaArtilleria}.
+\end{itemize}
+
+\subsection{Enemigos (Veks) e Inteligencia Artificial}
+
+Se modela a las unidades enemigas controladas por el sistema (\texttt{Vek}), sus ataques y el motor determinista de toma de decisiones que ejecutan durante la \texttt{FaseVek}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4A}
+    \caption{Diagrama de clases de \texttt{Vek}, \texttt{Atacante} y \texttt{AtaqueAnunciado}.}
+    \label{fig:veks-ataques}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4D}
+    \caption{Diagrama de clases de la jerarquía de \texttt{Vek}: \texttt{Saltador}, \texttt{Luciernaga} y \texttt{Avispon}.}
+    \label{fig:veks-jerarquia}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4B}
+    \caption{Diagrama de clases de la IA de los Veks (\texttt{ReglaIA}).}
+    \label{fig:ia-reglas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Diagrama Clase/Parte4/DiagramaClaseParte4C}
+    \caption{Diagrama de clases de la IA de los Veks (\texttt{AccionIA}).}
+    \label{fig:ia-acciones}
+\end{figure}
+
+Decisiones de diseño y patrones:
+
+\begin{itemize}
+    \item \textbf{Polimorfismo en \texttt{Vek} y ataques anunciados:}
+    La clase abstracta \texttt{Vek} se encarga del comportamiento por defecto (movimiento terrestre que evita agua y ácido, ataque adyacente y muerte al caer al agua). Cada subclase sobreescribe sus diferencias: \texttt{Saltador} define sus estadísticas de ataque cuerpo a cuerpo, \texttt{Luciernaga} sobreescribe el cálculo de objetivos y la resolución de ataque para disparar un proyectil ácido en línea recta (\texttt{LineaDeTiro} y \texttt{Proyectil} con \texttt{DisparoAcido}), y \texttt{Avispon} sobreescribe los métodos de exploración e ingreso en agua y ácido para reflejar su condición de unidad voladora inmune a dichos terrenos.
+    Luego, \texttt{AtaqueAnunciado} guarda al \texttt{Vek} atacante y la \texttt{Direccion} relativa del ataque (en lugar de una posición fija), de modo que si el Vek es empujado durante la \texttt{FaseJugador}, el ataque se desplaza automáticamente con él y, si muere antes de la \texttt{FaseResolucion}, no llega a ejecutarse.
+
+    \item \textbf{Patrón \textit{Chain of Responsibility} para la prioridad en las reglas de la IA (\texttt{ReglaIA}):}
+    La IA de los Veks evalúa reglas en un orden estricto de prioridad: (1) atacar un edificio (\texttt{ReglaAtacarEdificio}), (2) atacar un Mech (\texttt{ReglaAtacarMech}) y (3) acercarse al edificio más cercano sin anunciar ataque (\texttt{ReglaAcercarseAEdificio}).
+    Para modelar esta secuencia sin condicionales anidados en \texttt{Vek}, se encapsuló cada criterio en la interfaz \texttt{ReglaIA}. Las reglas comparten el recorrido ordenado de desplazamientos y casillas atacables en la clase abstracta \texttt{ReglaAtacar}, que además hereda de \texttt{VisitanteDeAcciones} para identificar si el ocupante candidato es un \texttt{Destruible} o un \texttt{Mech} mediante \textit{Double Dispatch}, evitando el uso de \texttt{instanceof}.
+
+    \item \textbf{Acciones polimórficas (\texttt{AccionIA}) y patrón \textit{Null Object} (\texttt{AccionNula}):}
+    Cada regla devuelve un objeto que implementa \texttt{AccionIA}: \texttt{AccionAtacar} (desplaza al Vek y anuncia el ataque), \texttt{AccionMover} (solo desplaza al Vek) o \texttt{AccionNula} (no realiza ninguna acción).
+    Para encadenar las reglas de prioridad sin usar condicionales, \texttt{Vek.ejecutarTurnoIA(...)} comienza con una instancia de \texttt{AccionNula} e invoca \texttt{resolverCon(regla, ...)} a lo largo de la lista de reglas: mientras la acción acumulada sea \texttt{AccionNula}, delega la evaluación en la regla siguiente; en cuanto una regla produce una acción concreta (\texttt{AccionMover} o \texttt{AccionAtacar}), su método \texttt{resolverCon(...)} se devuelve a sí misma (\texttt{return this}), ignorando las reglas de menor prioridad. El mismo mecanismo se utiliza internamente en \texttt{ReglaAtacar} a través de \texttt{aceptarCandidata(...)}, garantizando que se conserve la primera jugada válida según el criterio de desempate.
+\end{itemize}
+
+\subsection{Patrón Visitor: acciones sobre ocupantes (\texttt{VisitanteDeAcciones})}
+
+Se modela el encapsulamiento de todas las operaciones que dependen del tipo concreto de \texttt{Ocupante} presente en una \texttt{Casilla}, permitiendo ejecutar acciones o consultas específicas sin romper el encapsulamiento ni recurrir a chequeos de tipo (\texttt{instanceof}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{Diagrama Clase/Parte5/DiagramaClaseParte5C}
+    \caption{Diagrama de clases de \texttt{VisitanteDeAcciones}, \texttt{Ocupante} y \texttt{Casilla}.}
+    \label{fig:visitante-acciones-nucleo}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte5/DiagramaClaseParte5A}
+    \caption{Diagrama de clases de \texttt{VisitanteDeAcciones} y los visitantes de acciones directas sobre ocupantes.}
+    \label{fig:visitante-acciones-directas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte5/DiagramaClaseParte5B}
+    \caption{Diagrama de clases de los visitantes de gestión de turno, conteo y enlace con la IA (\texttt{ReglaAtacar}).}
+    \label{fig:visitante-acciones-b}
+\end{figure}
+
+Decisiones de diseño:
+
+\begin{itemize}
+    \item \textbf{Resolución mediante \textit{Double Dispatch} (Patrón \textit{Visitor}):}
+    Cuando el \texttt{Tablero} o una \texttt{Casilla} necesitan ejecutar una operación sobre el ocupante de una coordenada (como moverlo, atacarlo, deshacer su movimiento, contaminarlo o reiniciar su turno), no conocen si en esa casilla hay un \texttt{Mech}, un \texttt{Vek}, un \texttt{Destruible}, una \texttt{Montania} o \texttt{SinOcupante}. En lugar de preguntar por la clase concreta mediante \texttt{instanceof}, la casilla delega en \texttt{ocupante.aceptar(visitante)} (primer despacho) y cada subclase concreta de \texttt{Ocupante} invoca \texttt{visitante.visitar(this)} (segundo despacho). De este modo, el lenguaje selecciona automáticamente la sobrecarga correspondiente a la combinación exacta de visitante y ocupante.
+
+    \item \textbf{Clase abstracta con implementaciones neutras por defecto:}
+    \texttt{VisitanteDeAcciones} se modeló como una clase abstracta que provee implementaciones vacías para los cinco tipos de ocupantes. Esto permite que cada visitante concreto sobreescriba únicamente los métodos relevantes para su responsabilidad: por ejemplo, \texttt{ContadorMechs} y \texttt{ReiniciarTurnoMech} solo sobreescriben \texttt{visitar(Mech)}, \texttt{EjecutarTurnoVek} solo sobreescribe \texttt{visitar(Vek)} (manteniendo la lista \texttt{veksEfectuados} para evitar que un mismo Vek actúe dos veces al desplazarse durante el recorrido del tablero), y \texttt{ReglaAtacar} (detallada en el subsistema de IA) reutiliza esta misma estructura para identificar objetivos válidos.
+
+    \item \textbf{Extensibilidad (Principio Abierto/Cerrado):}
+    Al separar las operaciones de la jerarquía de \texttt{Ocupante}, agregar una nueva acción o consulta sobre las casillas del tablero solo requiere crear una nueva subclase de \texttt{VisitanteDeAcciones}, sin modificar ni sobrecargar con responsabilidades adicionales a \texttt{Casilla}, \texttt{Mech}, \texttt{Vek} ni a los obstáculos.
+\end{itemize}
+
+\subsection{Patrón Visitor: efectos y exploración en el tablero (\texttt{VisitanteDeTablero})}
+
+Se modelan todos los efectos físicos del juego (disparos, golpes, empujes, colisiones y emergencias) y los algoritmos de recorrido espacial (desplazamiento, líneas de tiro y exploración de movimientos válidos) como visitantes que operan sobre las casillas del tablero.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte6/DiagramaClaseParte6A}
+    \caption{Diagrama de clases de \texttt{VisitanteDeTablero} y los visitantes de combate y proyectiles.}
+    \label{fig:visitante-tablero-combate}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth, height=0.65\textheight, keepaspectratio]{Diagrama Clase/Parte6/DiagramaClaseParte6B}
+    \caption{Diagrama de clases del encadenamiento de visitantes para empuje y colisiones.}
+    \label{fig:visitante-tablero-empuje}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte6/DiagramaClaseParte6C}
+    \caption{Diagrama de clases de los visitantes de desplazamiento y emergencias.}
+    \label{fig:visitante-tablero-desplazamiento}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Diagrama Clase/Parte6/DiagramaClaseParte6D}
+    \caption{Diagrama de clases de los visitantes de exploración.}
+    \label{fig:visitante-tablero-exploracion}
+\end{figure}
+
+Decisiones de diseño y principios:
+
+\begin{itemize}
+    \item \textbf{Desacoplamiento y Principio Abierto/Cerrado (OCP):}
+    \texttt{Tablero} sólo llama a \texttt{aplicarEfecto(Posicion, VisitanteDeTablero)}, que busca la \texttt{Casilla} correspondiente y delega en \texttt{casilla.aceptar(visitante, this)}. A diferencia de \texttt{VisitanteDeAcciones}, los métodos \texttt{visitar(...)} de \texttt{VisitanteDeTablero} reciben también el \texttt{Terreno}, la \texttt{Casilla} actual y el \texttt{Tablero}, brindando el contexto completo para resolver efectos espaciales. De esta manera, \texttt{Tablero} y \texttt{Casilla} se mantienen cerrados a modificaciones, mientras que el modelo queda abierto a incorporar nuevos efectos o recorridos simplemente agregando nuevas subclases de \texttt{VisitanteDeTablero}.
+
+    \item \textbf{Encadenamiento de efectos y composición de proyectiles:}
+    Los visitantes pueden delegar o disparar otros visitantes para modelar mecánicas compuestas sin lógica condicional:
+    \begin{itemize}
+        \item \texttt{Proyectil} avanza casilla a casilla mientras visita \texttt{SinOcupante} y, al impactar contra el primer obstáculo o unidad, le aplica el visitante \texttt{impacto} inyectado por composición (\texttt{Golpe} en el caso de \texttt{DisparoCanion}, o \texttt{DisparoAcido} en el caso de \texttt{Luciernaga}).
+        \item La mecánica de empuje y colisiones se resuelve como una cadena: \texttt{Golpe} daña a una \texttt{Unidad} y, si sobrevive, aplica \texttt{Empuje} sobre su casilla; \texttt{Empuje} envía \texttt{ImpactoDeEmpuje} a la casilla adyacente en la dirección del golpe. Finalmente, \texttt{ImpactoDeEmpuje} transfiere la unidad si el destino tiene \texttt{SinOcupante}, o dispara \texttt{DanioPorColision} sobre la casilla origen y destino si choca contra otra \texttt{Unidad}, un \texttt{Destruible} o una \texttt{Montania}.
+    \end{itemize}
+
+    \item \textbf{Recorrido paso a paso en desplazamiento, exploración y emergencias:}
+    \texttt{DesplazamientoUnidad}, \texttt{ExploradorMovimientoMech}, \texttt{ExploradorMovimientoVek} y \texttt{LineaDeTiro} utilizan el mismo mecanismo de propagación recursiva sobre el tablero (\texttt{tablero.aplicarEfecto(siguiente, this)}), deteniéndose automáticamente cuando encuentran un ocupante que bloquea el paso o el borde del mapa. En particular, \texttt{ExploradorMovimientoVek} delega en \texttt{terreno.evaluarMovimientoVek(...)} para que cada terreno y especie de Vek resuelvan polimórficamente si el paso es válido (permitiendo que el \texttt{Avispon} atraviese agua y ácido mientras los Veks terrestres se detienen). Por último, \texttt{EmergenciaVek} encapsula la aparición de un nuevo enemigo: si la casilla tiene \texttt{SinOcupante} coloca al Vek, y si está ocupada por una \texttt{Unidad}, bloquea la emergencia aplicándole 1 punto de daño.
+\end{itemize}
+
+\section{Detalles de implementación}\label{sec:implementacion}
+% Explicaciones sobre la implementación interna de algunas clases que consideren que puedan llegar a resultar interesantes.
+
+A continuación se detallan las decisiones de diseño para resolver las problemáticas centrales del dominio, junto con la justificación del uso de herencia, delegación, principios y patrones de diseño aplicados en la solución.
+
+\subsection{Estrategias para los puntos más conflictivos}
+
+\begin{itemize}
+    \item \textbf{Resolución de impactos, empujes y colisiones en cadena:}
+    Una misma acción (como el disparo de un arma o el empuje hacia una casilla adyacente) produce efectos distintos según qué elemento ocupe la casilla afectada y puede desencadenar reacciones en cadena (por ejemplo, empujar un Vek contra un edificio, dañar a ambos y descontar puntos de la \texttt{RedElectrica}, o empujarlo al agua y eliminarlo). Para evitar condicionales y consultar el tipo de ocupante, se modelaron los efectos como visitantes que recorren el tablero (\texttt{VisitanteDeTablero}) y delegan la reacción en cada casilla y ocupante mediante \textit{double dispatch}.
+
+    \item \textbf{Deshacer movimiento y efectos de terreno:}
+    Para poder deshacer el movimiento de un \texttt{Mech} únicamente antes de atacar, y deshacer la contaminación adquirida al pisar \texttt{Acido}, se resolvió encapsulando el ciclo de turno del Mech en varios estados (\texttt{Estado}). Al desplazarse, el estado \texttt{Movido} almacena tanto la \texttt{posicionAnterior} como el \texttt{estadoContaminacion} previo, logrando que al deshacer el movimiento se vuelva también al estado anterior sin afectar a otras unidades.
+
+    \item \textbf{Prioridades de decisión de la IA:}
+    Los Veks evalúan condiciones en un orden específico de prioridad (atacar un edificio adyacente, luego un Mech adyacente, o por último acercarse al edificio más próximo). Para evitar el uso de condicionales en \texttt{Vek}, se pensó cada criterio como una regla independiente, encadenada a la siguiente. Estas reglas (\texttt{ReglaIA}) producen una \texttt{AccionIA} polimórfica lista para ejecutarse en la \texttt{FaseVek} (desplazando al Vek y anunciando el ataque que luego se resolverá en la \texttt{FaseResolucion}).
+
+    \item \textbf{Resolución del azar en las emergencias para los test y el juego:}
+    La aparición aleatoria de Veks impide que se pueda testear de forma determinista (al ser aleatorio, siempre cambia y un test que a veces funciona y a veces no, de nada sirve). Se separó la selección de emergencias detrás de la interfaz \texttt{GeneradorEmergencias}, para poder utilizar \texttt{GeneradorEmergenciasAleatorio} durante el juego y \texttt{GeneradorEmergenciasFijo} en los test, sin alterar la lógica de \texttt{FaseVek}.
+
+    \item \textbf{Desacoplamiento entre el modelo y la interfaz gráfica:}
+    Todo el paquete \texttt{modelo} se implementó sin dependencias hacia JavaFX ni hacia los paquetes \texttt{vistas} y \texttt{controllers}. La interfaz gráfica interactúa a través de los métodos públicos de \texttt{Juego} y consulta el estado del tablero para representar los cambios.
+\end{itemize}
+
+\subsection{Justificación de herencia frente a delegación}
+
+Se priorizó la \textbf{delegación} por sobre la herencia siempre que el comportamiento de un objeto debía variar dinámicamente en tiempo de ejecución o cuando la herencia hubiera provocado una explosión de clases:
+
+\begin{itemize}
+    \item \textbf{De herencia a composición y delegación en \texttt{Casilla}:}
+    En una primera versión del diseño, todos los elementos del mapa (\texttt{Suelo}, \texttt{Agua}, \texttt{Acido}, \texttt{Montania} y \texttt{Edificio}) heredaban directamente de \texttt{Casilla}, dividiéndose entre transitables y no transitables. Esta jerarquía generó dos problemas: por un lado, clases no transitables como \texttt{Montania} heredaban operaciones propias de casillas capaces de alojar o desplazar unidades, quedando obligadas a ignorarlas o lanzar excepciones (comprometiendo el Principio de Sustitución de Liskov); por otro, una casilla no podía cambiar de naturaleza en tiempo de ejecución (por ejemplo, que un \texttt{Edificio} destruido pasara a comportarse como \texttt{Suelo} sin reemplazar la instancia completa en el tablero).
+    Para resolverlo, se reemplazó esa herencia única por composición y delegación: cada \texttt{Casilla} pasó a delegar en dos colaboradores independientes, su \texttt{Terreno} (\texttt{Suelo}, \texttt{Agua}, \texttt{Acido}) y su \texttt{Ocupante} (\texttt{Unidad}, \texttt{Montania}, \texttt{Edificio} o \texttt{SinOcupante}). De este modo, las responsabilidades quedaron separadas en jerarquías con más sentido y, al destruirse un edificio, basta con vaciar su ocupante (\texttt{SinOcupante}) para que quede expuesto automáticamente el \texttt{Suelo} subyacente.
+
+    \item \textbf{Delegación de estados dinámicos:}
+    Tanto \texttt{Juego} (delegando en \texttt{EstadoJuego}), \texttt{Turno} (en \texttt{Fase}), \texttt{Mech} (en \texttt{Estado}) como \texttt{Unidad} (en \texttt{EstadoContaminacion}) delegan sus acciones en objetos de estado intercambiables, ya que una misma instancia debe variar su comportamiento permitido a lo largo de la partida sin modificar su clase.
+\end{itemize}
+
+Por otro lado, se empleó \textbf{herencia} en donde se cumple la relación semántica ``es un'' y existe estado o comportamiento base compartido que conviene reutilizar (además de evitar código repetido):
+
+\begin{itemize}
+    \item En la jerarquía de \texttt{Ocupante} (\texttt{Unidad}, \texttt{Obstaculo}, \texttt{Montania}, \texttt{Destruible}, \texttt{Edificio}) y en la especialización de unidades (\texttt{Mech} y \texttt{Vek} extendiendo \texttt{Unidad}, y los enemigos concretos extendiendo \texttt{Vek}), donde se comparte la gestión de puntos de vida, contaminación y visitantes.
+    \item En \texttt{Arma} (\texttt{Punio}, \texttt{DisparoCanion}, \texttt{Arco}) y en las clases abstractas \texttt{VisitanteDeAcciones} y \texttt{VisitanteDeTablero}, donde las clases base concentran atributos comunes o implementaciones neutras por defecto para evitar código duplicado en las subclases concretas.
+\end{itemize}
+
+\subsection{Principios de diseño aplicados}
+
+\begin{itemize}
+    \item \textbf{\textit{Tell, Don't Ask}:}
+    Las decisiones y mutaciones residen junto a los datos que las utilizan. Por ejemplo, \texttt{Casilla} no expone su ocupante para que terceros decidan si puede recibirse un impacto, sino que recibe la orden de aceptar un visitante y la delega internamente. Del mismo modo, al recibir daño, \texttt{Edificio} ordena directamente \texttt{tablero.reducirRedElectrica()} sin que \texttt{Tablero} deba consultar si el ocupante dañado era un edificio.
+
+    \item \textbf{Principio Abierto/Cerrado (OCP):}
+    El diseño de las jerarquías de \texttt{VisitanteDeTablero}, \texttt{VisitanteDeAcciones}, \texttt{Arma} y \texttt{ReglaIA} permite incorporar nuevas armas, efectos ambientales, reglas de comportamiento enemigo o consultas sobre el tablero agregando nuevas clases concretas, sin necesidad de modificar \texttt{Tablero}, \texttt{Casilla} ni las unidades existentes.
+
+    \item \textbf{Principio de Segregación de Interfaces (ISP):}
+    Las capacidades de las unidades se dividieron en interfaces pequeñas y cohesivas (\texttt{Movible}, \texttt{Contaminable}, \texttt{Atacante}, \texttt{DeshaceMovimiento}). De este modo, \texttt{Unidad} implementa solo las capacidades generales de desplazamiento y contaminación, \texttt{Mech} y \texttt{Vek} incorporan \texttt{Atacante}, y únicamente \texttt{Mech} implementa \texttt{DeshaceMovimiento}, evitando obligar a los enemigos o a los obstáculos a implementar operaciones que no les corresponden.
+
+    \item \textbf{Principio de Responsabilidad Única (SRP):}
+    Se separó la matemática de los cálculos (\texttt{Posicion}, \texttt{Direccion}, \texttt{Desplazamiento}), la lógica del mapa (\texttt{Tablero}, \texttt{Casilla}), el control del juego (\texttt{Juego}, \texttt{Turno}, \texttt{Fase}) y la resolución de efectos (\texttt{visitantes}), dejando a cada clase una única razón de cambio.
+\end{itemize}
+
+\subsection{Patrones de diseño utilizados}
+
+\begin{itemize}
+    \item \textbf{Visitor (y \textit{Double Dispatch}):}
+    Utilizado en \texttt{VisitanteDeTablero} y \texttt{VisitanteDeAcciones} junto con las clases de \texttt{Ocupante} y \texttt{Terreno}. Se eligió para ejecutar efectos (disparos, golpes, empujes, colisiones, emergencias) y operaciones de turno (mover, atacar, reiniciar turno, contar Mechs) según la combinación exacta de acción y elemento afectado, eliminando el uso de \texttt{instanceof}.
+
+    \item \textbf{State:}
+    Aplicado en \texttt{EstadoJuego} (\texttt{EnCurso}, \texttt{Victoria}, \texttt{Derrota}), \texttt{Fase} (\texttt{FaseVek}, \texttt{FaseJugador}, \texttt{FaseResolucion}, \texttt{FaseEmergencia}), \texttt{Estado} del Mech (\texttt{InicioTurno}, \texttt{Movido}, \texttt{MovimientoDeshecho}, \texttt{Finalizado}) y \texttt{EstadoContaminacion} (\texttt{NoContaminado}, \texttt{ContaminadoPorAcido}, \texttt{ContaminadoPorLuciernaga}). Se utilizó para restringir acciones inválidas según el momento de la partida y variar el daño recibido o la posibilidad de deshacer movimientos sin usar condicionales.
+
+    \item \textbf{Chain of Responsibility:}
+    Implementado en la jerarquía de \texttt{ReglaIA} (\texttt{ReglaAtacarEdificio}, \texttt{ReglaAtacarMech}, \texttt{ReglaAcercarseAEdificio}) para evaluar en cascada las prioridades de la IA de los Veks y detener la búsqueda en cuanto una regla encuentra una acción válida.
+
+    \item \textbf{Null Object:}
+    Utilizado en \texttt{SinOcupante}, \texttt{SinDireccion}, \texttt{SinEmergencia} y \texttt{AccionNula} para representar la ausencia de ocupante, desplazamiento, emergencia o acción de IA mediante polimorfismo, eliminando el uso del \texttt{null} y descartando validaciones repetidas en el modelo.
+
+    \item \textbf{Factory Method y fábricas de creación:}
+    El patrón \textit{Factory Method} se aplicó en la \texttt{FabricaMech} (\texttt{FabricaCombate}, \texttt{FabricaCanion}, \texttt{FabricaArtilleria}) para encapsular la instanciación de cada tipo de Mech con su vida, rango de movimiento y \texttt{Arma} correspondiente, evitando subclases vacías de \texttt{Mech}.
+    Además, en los test se implementó \texttt{TableroFactory} mediante métodos de fábrica estáticos y construcción encadenada (\texttt{crearVacio}, \texttt{crearConTerrenoEn}, \texttt{crearConOcupanteEn}), con inicialización de grillas de $8\times8$ y eliminando código repetitivo en la preparación de los escenarios de los tests.
+\end{itemize}
+
+\section{Excepciones}\label{sec:excepciones}
+% Explicación de cada una de las excepciones creadas y con qué fin fueron creadas.
+
+Para evitar que una operación inválida deje al tablero o a las unidades en un estado inconsistente, se definió un conjunto de excepciones personalizadas en el paquete \texttt{excepciones}, todas heredando de \texttt{RuntimeException}. El uso de excepciones permite que la ejecución se interrumpa de inmediato antes de modificar el estado del modelo o consumir las acciones disponibles del turno.
+
+\subsection{Excepciones creadas y finalidad}
+
+\begin{description}
+    \item[\texttt{AccionInvalidaEnFaseException}] Se lanza desde los métodos por defecto de la clase abstracta \texttt{Fase} (como \texttt{mover}, \texttt{atacar} y \texttt{deshacerMovimiento}) cuando se intenta ejecutar una acción del jugador fuera de \texttt{FaseJugador}. Su fin es garantizar que el flujo de turnos respete el orden de las fases.
+
+    \item[\texttt{AtaqueInvalidoException}] Se lanza desde \texttt{Mech} cuando intenta atacar encontrándose sumergido en \texttt{Agua}, y desde el visitante \texttt{AtaqueDesdeCasilla} al visitar ocupantes que no tienen capacidad de ataque (\texttt{SinOcupante}, \texttt{Destruible} y \texttt{Montania}).
+
+    \item[\texttt{CasillaInvalidaException}] Se lanza desde \texttt{Tablero}, \texttt{Ocupante}, \texttt{Terreno}, \texttt{ImpactoDeEmpuje} y \texttt{Movido} cuando se consulta una posición fuera de los límites del mapa, se intenta ubicar una unidad en una casilla ocupada o no transitable, o se pretende anunciar una emergencia sobre un terreno u ocupante inválido.
+
+    \item[\texttt{DistanciaInvalidaException}] Se lanza desde \texttt{Posicion} (al apuntar a la propia casilla, atacar fuera de adyacencia con \texttt{Punio} o disparar dentro del área prohibida de $3\times3$ con \texttt{Arco}) y desde \texttt{Unidad} cuando la distancia de desplazamiento supera su rango de movimiento.
+
+    \item[\texttt{NoHayMasEnergia}] Se lanza desde \texttt{RedElectrica.reducirEnergia()} si se intenta descontar energía cuando el contador ya llegó a cero. Sirve para que la red eléctrica nunca tome valores negativos.
+
+    \item[\texttt{NoSePuedeDeshacerMovimiento}] Se lanza desde \texttt{DeshacerMovimientoDesdeCasilla} (cuando el ocupante no puede deshacer movimientos) y desde los estados del Mech (\texttt{InicioTurno}, \texttt{Movido}, \texttt{MovimientoDeshecho} y \texttt{Finalizado}) cuando el Mech aún no se movió, ya atacó, ya agotó su reversión del turno o la casilla original se encuentra ocupada.
+
+    \item[\texttt{ObjetivoDesalineadoException}] Se lanza desde \texttt{Posicion} al intentar calcular una dirección o ejecutar un ataque lineal hacia una casilla que no comparte fila ni columna con el origen.
+
+    \item[\texttt{UnidadInvalidaException}] Se lanza desde el visitante \texttt{MoverDesdeCasilla} cuando se solicita desplazar una casilla cuyo ocupante no corresponde a una unidad movible válida (por ejemplo, una casilla vacía o un obstáculo).
+
+    \item[\texttt{YaAtacoException}] Se lanza desde el estado \texttt{Finalizado} del Mech si se intenta ejecutar un segundo ataque durante el mismo turno.
+
+    \item[\texttt{YaSeMovioException}] Se lanza desde los estados \texttt{Movido} y \texttt{Finalizado} del Mech para impedir que una misma unidad realice más de un desplazamiento en el mismo turno (a no ser que haya deshecho el movimiento).
+\end{description}
+
+\subsection{Captura y acciones tomadas}
+
+Las excepciones del modelo se manejan en tres niveles de captura y un grupo de guardas defensivas según su responsabilidad:
+
+\begin{itemize}
+    \item \textbf{Captura en \texttt{Tablero} (manejo de límites y validación silenciosa):}
+    Los métodos \texttt{aplicarEfecto}, \texttt{aplicarEnOcupante} y \texttt{anunciarEmergencia} atrapan \texttt{CasillaInvalidaException} mediante bloques \texttt{try-catch} y finalizan su ejecución con un \texttt{return}. De este modo, si un proyectil, un empuje o un efecto alcanza el borde del tablero (una coordenada inexistente), o si se intenta anunciar una emergencia sobre una casilla inválida, la operación se detiene de forma controlada sin interrumpir el turno ni propagar un error.
+
+    \item \textbf{Captura y traducción en el estado \texttt{Movido} del Mech:}
+    En \texttt{Movido.deshacerMovimiento}, al invocar \texttt{tablero.transferirOcupanteA} para regresar a la \texttt{posicionAnterior}, se captura \texttt{CasillaInvalidaException} y se relanza \texttt{NoSePuedeDeshacerMovimiento}. Esta traducción convierte un error espacial (casilla destino ocupada) en una excepción propia de la acción de deshacer, manteniendo el estado del Mech sin transicionar a \texttt{MovimientoDeshecho}.
+
+    \item \textbf{Captura en la capa de controladores (\texttt{ControladorJuego}):}
+    El resto de las excepciones de reglas de negocio (\texttt{AtaqueInvalidoException}, \texttt{DistanciaInvalidaException}, \texttt{ObjetivoDesalineadoException}, \texttt{UnidadInvalidaException}, \texttt{YaSeMovioException}, \texttt{YaAtacoException}, \texttt{NoSePuedeDeshacerMovimiento}, entre otras) no se atrapan dentro del modelo, sino que se propagan hacia el controlador de la interfaz gráfica. En \texttt{ControladorJuego} se capturan mediante bloques \texttt{try-catch} al invocar las operaciones de \texttt{Juego}, tomando como acción mostrar el mensaje descriptivo de la excepción en pantalla a través de \texttt{VistaJuego.mostrarError(...)} sin cerrar la aplicación ni alterar el estado de la partida, permitiendo al jugador reintentar una acción válida.
+
+    \item \textbf{Excepciones no capturadas en el flujo normal de juego:}
+    Excepciones como \texttt{AccionInvalidaEnFaseException} y \texttt{NoHayMasEnergia} actúan como barreras defensivas del modelo: en la interfaz gráfica el flujo controlado de fases impide habitualmente dispararlas, mientras que en las pruebas automatizadas son verificadas directamente mediante \texttt{assertThrows}.
+\end{itemize}
+
+\section{Diagrama de paquetes}\label{sec:diagramadepaquetes}
+
+La Figura~\ref{fig:paquetes} muestra la organización en paquetes del sistema y sus dependencias principales, con el objetivo de mostrar la separación de responsabilidades y el acoplamiento entre módulos.
+
+\begin{figure}[H]
+    \centering
+    \makebox[\textwidth][c]{\includegraphics[width=1.12\textwidth]{Diagrama Paquete/DiagramaPaquete}}
+    \caption{Diagrama de paquetes y dependencias principales del sistema.}
+    \label{fig:paquetes}
+\end{figure}
+
+Del diagrama se puede ver:
+
+\begin{itemize}
+    \item \textbf{Desacoplamiento entre Modelo y Presentación:} Todas las dependencias entre capas son unidireccionales hacia \texttt{edu.fiuba.algo3.modelo}. Tanto \texttt{controllers} (con su subpaquete \texttt{mapas}) como \texttt{vistas} (con \texttt{componentes}) y los \texttt{tests} dependen del dominio, mientras que ningún paquete del modelo conoce ni importa clases de JavaFX, de las vistas ni de los controladores. Esto permite probar el modelo completo y modificar la interfaz gráfica sin cambiar las reglas del juego.
+    \item \textbf{Organización por cohesión funcional dentro del modelo:} El dominio se dividió en paquetes que separan el control de flujo (\texttt{Juego} y \texttt{Turno}), la estructura espacial (\texttt{Tablero}, \texttt{casillas} y \texttt{Ocupante}), el comportamiento de las entidades (\texttt{unidades}, con sus subpaquetes de capacidades, Mechs y Veks/IA), los efectos y consultas del tablero (\texttt{visitantes}), y los paquetes de soporte (\texttt{posicion}, \texttt{direccion} y \texttt{excepciones}).
+    \item \textbf{Dependencias mutuas controladas:} Los acoplamientos bidireccionales se encuentran en el núcleo del patrón \textit{Visitor} (\texttt{Tablero}, \texttt{casillas}, \texttt{Ocupante}, \texttt{unidades} y \texttt{visitantes}), ya que el \textit{Double Dispatch} requiere que los elementos del tablero acepten visitantes y que estos operen sobre los tipos concretos de ocupantes y casillas. El resto de los módulos, en particular los paquetes de soporte (\texttt{posicion}, \texttt{direccion} y \texttt{excepciones}), tienen dependencias mínimas hacia el resto del dominio.
+\end{itemize}
+
+\section{Diagramas de secuencia}\label{sec:diagramasdesecuencia}
+% Mostrar las secuencias interesantes que hayan implementado. Pueden agregar texto para explicar si algo no queda claro.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{AccionAtaque}
+\caption{\label{fig:seq01}Accion del jugador: Ataque}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{AccionMovimiento}
+    \caption{\label{fig:seq02}Accion del jugador: Moverse}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{AccionFallida}
+    \caption{\label{fig:seq03}Accion del jugador: Excepción}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ControladorAtaque}
+    \caption{\label{fig:seq04}Controlador ante un ataque del jugador}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ControladorMovimiento}
+    \caption{\label{fig:seq05}Controlador ante un movimiento del jugador}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TableroMovimiento}
+    \caption{\label{fig:seq06}Tablero ante un movimiento del jugador}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{TableroAtaque}
+    \caption{\label{fig:seq07}Tablero ante un ataque del jugador}
+\end{figure}
+
+
+\end{document}

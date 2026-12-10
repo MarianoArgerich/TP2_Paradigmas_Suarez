@@ -1,0 +1,66 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Turno completo - Parte 3: FaseResolucion
+
+actor "Test" as actor
+participant "juego: Juego" as juego
+participant "estado: EnCurso" as estado
+participant "turno: Turno" as turno
+participant "faseResolucion: FaseResolucion" as faseResolucion
+participant "tablero: Tablero" as tablero
+
+actor -> juego : avanzarFase()
+activate juego
+
+juego -> estado : avanzarFase(turno, juego)
+activate estado
+
+estado -> turno : avanzarFase(juego)
+activate turno
+
+turno -> faseResolucion : avanzar(tablero)
+activate faseResolucion
+
+faseResolucion -> tablero : resolverAtaques()
+activate tablero
+tablero --> faseResolucion
+deactivate tablero
+
+create "faseEmergencia: FaseEmergencia" as faseEmergencia
+faseResolucion --> faseEmergencia : <<create>>
+
+faseResolucion --> turno : faseEmergencia
+deactivate faseResolucion
+
+note right of turno
+  this.faseActual = faseEmergencia
+end note
+
+turno -> faseResolucion : alFinalizar(juego)
+activate faseResolucion
+
+faseResolucion -> juego : evaluarFinDePartida()
+activate juego
+
+juego -> estado : evaluarFin(tablero, turnoActual, turnosTotales)
+activate estado
+estado --> juego : estadoActualizado (EnCurso / Derrota / Victoria)
+deactivate estado
+
+juego --> faseResolucion
+deactivate juego
+
+faseResolucion --> turno
+deactivate faseResolucion
+
+turno --> estado
+deactivate turno
+
+estado --> juego
+deactivate estado
+
+juego --> actor
+deactivate juego
+@enduml

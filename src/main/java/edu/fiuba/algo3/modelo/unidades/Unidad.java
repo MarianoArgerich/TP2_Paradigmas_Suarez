@@ -3,8 +3,8 @@ package edu.fiuba.algo3.modelo.unidades;
 import edu.fiuba.algo3.modelo.Ocupante.Ocupante;
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
 
-import edu.fiuba.algo3.modelo.Visitante.Visitante.DesplazamientoUnidad;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Visitante;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.DesplazamientoUnidad;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.VisitanteDeTablero;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.casillas.Terreno.Terreno;
 import edu.fiuba.algo3.modelo.direccion.Direccion;
@@ -23,7 +23,7 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
     private final int vidaMax;
     protected final int rangoDeMovimiento;
     protected int vidaActual;
-    private EstadoContaminacion estadoContaminacion;
+    protected EstadoContaminacion estadoContaminacion;
 
     protected Unidad(int vidaMax, int rangoDeMovimiento) {
         this.vidaMax = vidaMax;
@@ -42,7 +42,7 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
         return Objects.hash(vidaMax, rangoDeMovimiento, vidaActual);
     }
 
-    public void aceptar(Visitante visitante, Terreno terreno, Casilla casillaActual, Tablero tablero) {
+    public void aceptar(VisitanteDeTablero visitante, Terreno terreno, Casilla casillaActual, Tablero tablero) {
         visitante.visitar(this,  terreno, casillaActual, tablero);
     }
 
@@ -84,10 +84,6 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
         this.estadoContaminacion.contaminarPorAcido(this);
     }
 
-    public void salirDeAcido() {
-        this.estadoContaminacion.salirDeAcido(this);
-    }
-
     public void recibirDanio(int danio, Casilla casillaActual) {
         estadoContaminacion.recibirDanio(this, danio, casillaActual);
     }
@@ -112,4 +108,20 @@ public abstract class Unidad extends Ocupante implements Movible, Contaminable {
     }
 
     public void verificarAtaqueEnAgua() {}
+
+    public int getVidaActual() {
+        return vidaActual;
+    }
+
+    public int getVidaMax() {
+        return vidaMax;
+    }
+
+    public boolean estaContaminada() {
+        return this.estadoContaminacion.estaContaminado();
+    }
+
+    public int getRangoDeMovimiento() {
+        return rangoDeMovimiento;
+    }
 }

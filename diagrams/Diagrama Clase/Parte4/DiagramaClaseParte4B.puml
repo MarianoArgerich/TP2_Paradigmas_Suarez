@@ -1,0 +1,60 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+abstract class Vek <<abstract>> {
+}
+
+abstract class VisitanteDeAcciones <<abstract>> {
+}
+
+class Desplazamiento {
+}
+
+
+interface ReglaIA <<interface>> {
+    + evaluar(vek: Vek, origen: Posicion, tablero: Tablero): AccionIA
+}
+
+abstract class ReglaAtacar <<abstract>> {
+    - desplazamientoActual: Desplazamiento
+    - objetivoActual: Posicion
+    - accionEncontrada: AccionIA
+    + confirmarObjetivo(): void
+}
+
+class ReglaAtacarEdificio {
+    + visitar(destruible: Destruible): void
+}
+
+class ReglaAtacarMech {
+    + visitar(mech: Mech): void
+}
+
+class ReglaAcercarseAEdificio {
+    + distanciaAlEdificioMasCercano(posicion: Posicion, edificios: List<Posicion>): int
+}
+
+interface AccionIA <<interface>> {
+}
+
+
+
+' Herencia y Realización
+ReglaIA <|.. ReglaAtacar
+VisitanteDeAcciones <|-- ReglaAtacar
+ReglaAtacar <|-- ReglaAtacarEdificio
+ReglaAtacar <|-- ReglaAtacarMech
+ReglaIA <|.. ReglaAcercarseAEdificio
+
+
+' Relaciones estructurales
+Vek "1" *-- "1..*" ReglaIA : "reglasPrioridad"
+ReglaAtacar "1" o-- "1" AccionIA : "accionEncontrada"
+ReglaAtacar "1" o-- "0..1" Desplazamiento : "desplazamientoActual"
+
+
+' Dependencias
+ReglaIA ..> AccionIA : "retorna"
+
+
+@enduml

@@ -1,9 +1,10 @@
 package edu.fiuba.algo3.modelo.unidades.Vek;
 
 import edu.fiuba.algo3.modelo.Tablero.Tablero;
-import edu.fiuba.algo3.modelo.Visitante.SegundoVisitante.SegundoVisitante;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.Disparo;
-import edu.fiuba.algo3.modelo.Visitante.Visitante.ExploradorMovimientoVek;
+
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeAcciones.VisitanteDeAcciones;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.Disparo;
+import edu.fiuba.algo3.modelo.Visitante.VisitanteDeTablero.ExploradorMovimientoVek;
 import edu.fiuba.algo3.modelo.direccion.*;
 import edu.fiuba.algo3.modelo.casillas.Casilla;
 import edu.fiuba.algo3.modelo.posicion.Desplazamiento;
@@ -16,7 +17,7 @@ import edu.fiuba.algo3.modelo.unidades.Vek.IA.Regla.ReglaAtacarEdificio;
 import edu.fiuba.algo3.modelo.unidades.Vek.IA.Regla.ReglaAtacarMech;
 import edu.fiuba.algo3.modelo.unidades.Vek.IA.Regla.ReglaIA;
 
-import edu.fiuba.algo3.modelo.excepciones.AtaqueInvalidoException;
+
 import edu.fiuba.algo3.modelo.unidades.capacidades.Atacante;
 
 import java.util.ArrayList;
@@ -98,14 +99,16 @@ public abstract class Vek extends Unidad implements Atacante {
 
     @Override
     public void caerAlAguaEn(Casilla casilla) {
+        this.vidaActual = 0;
         casilla.vaciar();
     }
 
     @Override
-    public void aceptar(SegundoVisitante visitante) {
-        visitante.visitar(this);
+    public void aceptar(VisitanteDeAcciones visitante) {visitante.visitar(this);
     }
 
-
+    public int getDanio() {
+        return danio;
+    }
 }
 

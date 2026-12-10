@@ -1,0 +1,15 @@
+@startuml
+
+actor Jugador as CasillaClick
+participant ControladorJuego as ControladorJuego
+participant ":VistaJuego" as VistaJuego
+
+CasillaClick ->> ControladorJuego: alHacerClicEnCasilla(posicion)
+activate ControladorJuego
+VistaJuego --> ControladorJuego: RuntimeException(mensaje)
+activate VistaJuego
+ControladorJuego->>VistaJuego: mostrarError(mensaje)
+ControladorJuego->>VistaJuego: actualizar()
+deactivate VistaJuego
+deactivate ControladorJuego
+@enduml

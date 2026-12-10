@@ -1,0 +1,747 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class Destruible extends Obstaculo {
+        - vida: Int
+
+        + Destruible(vida:int)
+        + recibirDanio(danio:int,casillaActual:Casilla,tablero:Tablero): void
+
+}
+
+class Edificio extends Destruible {
+
+        + Edificio()
+        + aceptar(visitante:VisitanteDeAcciones ):void
+        + recibirDanio(danio:int, casillaActual:Casilla, tablero:Tablero):void
+        + agregarPosicionDeEdificioA(posicion:Posicion , posiciones:List<Posicion> ):void
+}
+
+class Montania extends Obstaculo {
+
+}
+
+abstract class Obstaculo extends Ocupante {}
+
+class Acido extends Terreno {
+}
+
+class Agua extends Terreno {
+         + verificarAtaqueDe(unidad:Unidad ):void
+}
+
+class Suelo extends Terreno {
+        + validarEmergencia():void
+        + agregarCandidataParaEmergenciaA(ocupante:Ocupante , posicion:Posicion , posiciones:List<Posicion> ):void
+
+
+}
+
+abstract class Terreno {
+        + {abstract} reaccionarAlIngresoDe(unidad:Unidad, casilla:Casilla ):void
+        + equals(obj:Object ):boolean
+        + verificarAtaqueDe(unidad:Unidad ):void
+        + validarEmergencia():void
+        + agregarCandidataParaEmergenciaA(ocupante:Ocupante , posicion:Posicion , posiciones:List<Posicion> ):void
+        + verificarPuedeIngresar():void
+        + {abstract} evaluarMovimientoVek(vek:Vek , exploradorMovimientoVek:ExploradorMovimientoVek , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class Casilla {
+        - posicion: Posicion
+        - terreno: Terreno
+        - ocupante: Ocupante
+
+        + Casilla(posicion: Posicion)
+        + Casilla(posicion: Posicion, terreno: Terreno)
+        + aceptar(visitante:VisitanteDeTablero , tablero:Tablero ):void
+        + aceptar(visitante:VisitanteDeAcciones ):void
+        + estaEn(otraPosicion:Posicion ):boolean
+        + tieneUnidad(unidad:Unidad ):boolean
+        + colocarOcupante( nuevoOcupante:Ocupante):void
+        + transferirOcupanteA(casillaDestino:Casilla ):void
+        + vaciar():void
+        + siguienteEn(direccion:Direccion ):Posicion
+        + notificarMovimientoA( unidad:Unidad):void
+        + ejecutarAtaque(objetivo:Posicion , tablero:Tablero ):void
+        + deshacerMovimientoOcupante( tablero:Tablero):void
+        + moverOcupante(direccion:Direccion , distancia:int , tablero:Tablero ):void
+        + agregarPosicionDeEdificioA( posiciones:List<Posicion>):void
+        + amenazaPosicion(atacante:Vek , direccion:Direccion , posicionObjetivo:Posicion , tablero:Tablero ):boolean
+        + ejecutarAtaqueVek(atacante:Vek , direccion:Direccion , tablero:Tablero ):void
+        + agregarPosicionCandidataParaEmergenciaA( posiciones:List<Posicion>):void
+        + validarEmergencia():void
+        + ejecutarTurnoVek(tablero:Tablero , yaActuaron:List<Vek> ):void
+        + reiniciarTurnoMech():void
+
+}
+
+class Abajo implements Direccion {
+}
+
+class Arriba implements Direccion {
+}
+
+class Derecha implements Direccion {
+}
+
+class Izquierda implements Direccion {
+}
+
+class SinDireccion implements Direccion {
+}
+
+interface Direccion {
+    calcularSiguientePosicion(posicion:Posicion ):Posicion
+}
+
+class Derrota extends EstadoJuego {
+}
+
+class Victoria extends EstadoJuego {
+}
+
+class EnCurso extends EstadoJuego {
+        + mover(turno:Turno , origen:Posicion , direccion:Direccion , distancia:int ):void
+        + atacar(turno:Turno , origen:Posicion , objetivo:Posicion ):void
+        + deshacerMovimiento(turno:Turno , posicionActual:Posicion ):void
+        + avanzarFase(turno:Turno , juego:Juego ):void
+        + evaluarFin(tablero:Tablero , turnoActual:int , turnosTotales:int ):EstadoJuego
+}
+
+abstract class EstadoJuego {
+        + mover(turno:Turno , origen:Posicion , direccion:Direccion , distancia:int ):void
+        + atacar(turno:Turno , origen:Posicion , objetivo:Posicion ):void
+        + deshacerMovimiento(turno:Turno , posicionActual:Posicion ):void
+        + avanzarFase(turno:Turno , juego:Juego ):void
+        + evaluarFin(tablero:Tablero , turnoActual:int , turnosTotales:int ):EstadoJuego
+        + equals(obj:Object ):boolean
+}
+
+class Juego {
+        - TURNOS_POR_DEFECTO: int
+        - tablero: Tablero
+        - turno: Turno
+        - turnosTotales: int
+        - turnoActual: int
+        - estado: EstadoJuego
+
+        + Juego(tablero: Tablero )
+        + Juego(tablero: Tablero, turno:Turno )
+        + Juego(tablero: Tablero, turno:Turno, turnosTotales:int )
+        + evaluarFinDePartida():void
+        + mover(origen:Posicion , direccion:Direccion , distancia:int ):void
+        + atacar(origen:Posicion , objetivo:Posicion ):void
+        + deshacerMovimiento( posicionActual:Posicion):void
+        + avanzarFase():void
+        + avanzarNumeroDeTurno():void
+
+}
+
+abstract class Ocupante {
+        + {abstract} aceptar(visitante:VisitanteDeTablero , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + {abstract} aceptar(visitante:VisitanteDeAcciones ):void
+        + verificarPuedeRecibirOcupante():void
+        + validarEmergencia():void
+        + agregarCandidataParaEmergenciaA( posicion:Posicion, posiciones:List<Posicion> ):void
+        + equals(obj:Object ):boolean
+        + reaccionarAlTerreno(terreno:Terreno , casilla:Casilla ):void
+        + verificarAtaqueEn(terreno:Terreno ):void
+        + agregarPosicionDeEdificioA(posicion:Posicion , posiciones:List<Posicion> ):void
+}
+
+class SinOcupante extends Ocupante {
+        + validarEmergencia():void
+        + agregarCandidataParaEmergenciaA( posicion:Posicion, posiciones:List<Posicion> ):void
+        + verificarPuedeRecibirOcupante():void
+}
+
+
+class Desplazamiento {
+        - origen:Posicion
+        - direccion:Direccion
+        - distancia:int
+
+        + Desplazamiento(origen:Posicion ,direccion:Direccion , distancia:int )
+        + sinMover(origen: Posicion ):Desplazamiento
+        + destino():Posicion
+        + aplicarEn( tablero:Tablero):void
+        + esMenorQue(otro:Desplazamiento ):boolean
+}
+
+class Posicion {
+        - x:int
+        - y:int
+
+        + Posicion(x:int , y:int )
+        + desplazar(deltaX:int , deltaY:int ):Posicion
+        + siguienteEn(direccion:Direccion ):Posicion
+        - estaEnLineaRectaCon(otra:Posicion ):boolean
+        - estaEnArea(otra:Posicion ):boolean
+        + validarAdyacenciaCon(otra:Posicion ):void
+        + validarAlineacionCon(otra:Posicion ):void
+        + validarFueraDeAreaDe(otra:Posicion ):void
+        - validarPosicionObjetivo(objetivo:Posicion ):void
+        + calcularDireccionHacia(objetivo:Posicion ):Direccion
+        + equals(o:Object ):boolean
+        + hashCode():int
+        + esMenorQue(otra:Posicion ):boolean
+        + distanciaA(otra:Posicion ):int
+}
+
+class RedElectrica {
+        - energia:int
+
+        + RedElectrica()
+        + reducirEnergia():void
+        - hayEnergia():boolean
+
+}
+
+class Tablero {
+
+        - casillas:List<Casilla>
+        - redElectrica:RedElectrica
+        - ataquesAnunciados:List<AtaqueAnunciado>
+        - emergenciaActual:AparicionVek
+        - veksTotales:ContadorVeks
+
+        + Tablero(casillas:List<Casilla> )
+        + aplicarEfecto(posicion:Posicion , visitante:VisitanteDeTablero ):void
+        - casillaEn(posicion:Posicion ):Casilla
+        + transferirOcupanteA(origen:Casilla , destino:Posicion ):void
+        + colocarUnidad(posicion:Posicion , unidad:Unidad ):void
+        + mover(origen:Posicion , direccion:Direccion , distancia:int ):void
+        + atacar(origen:Posicion , objetivo:Posicion ):void
+        + unidadEstaEn(unidad:Unidad , posicion:Posicion ):boolean
+        + anunciarAtaque(atacante:Vek , direccion:Direccion ):void
+        + deshacerMovimiento(posicionActual:Posicion ):void
+        + reducirRedElectrica():void
+        + obtenerPosicionesDeEdificios():List<Posicion>
+        + resolverAtaques():void
+        + ejecutarAtaqueVek(atacante:Vek , direccion:Direccion ):void
+        + resolverEmergencia():void
+        + anunciarEmergencia(vek:Vek ):void
+        + anunciarEmergencia(posicion:Posicion , vek:Vek ):void
+        + obtenerPosicionesDisponiblesParaEmergencia():List<Posicion>
+        + aplicarEnOcupante(posicion:Posicion , visitante:VisitanteDeAcciones ):void
+        + getEnergia():int
+        + vekAmenazaEnDireccion(atacante:Vek , direccion:Direccion , posicionObjetivo:Posicion ):boolean
+        + tieneAtaqueAnunciadoEn(posicion:Posicion ):boolean
+        + tieneEmergenciaAnunciadaEn(posicion:Posicion ):boolean
+        + ejecutarTurnoVeks():void
+        + reiniciarTurnoMechs():void
+        + cantidadDeMechsVivos():void
+        + contienePosicion(posicion:Posicion ):boolean
+
+}
+
+interface AparicionVek {
+        + estaEn(posicion:Posicion ):boolean
+        + resolver(tablero:Tablero ):void
+}
+
+class EmergenciaAnunciada implements AparicionVek {
+        - posicion:Posicion
+        - vek:Vek
+
+        + EmergenciaAnunciada(posicion:Posicion ,vek:Vek )
+}
+
+interface GeneradorEmergencias {
+        + generarEn(tablero: Tablero):void
+}
+
+class GeneradorEmergenciasAleatorio implements GeneradorEmergencias {
+        - random:Random
+
+        crearVekAleatorio():Vek
+}
+
+class GeneradorEmergenciasFijo implements GeneradorEmergencias {
+        - posicion:Posicion
+        - vek:Vek
+
+        + GeneradorEmergenciasFijo(posicion:Posicion , vek:Vek )
+}
+
+class SinEmergencia implements AparicionVek {}
+
+abstract class Fase {
+        + mover(Tablero tablero, Posicion origen, Direccion direccion, int distancia):void
+        + atacar(Tablero tablero, Posicion origen, Posicion objetivo):void
+        + deshacerMovimiento(Tablero tablero, Posicion posicionActual):void
+        + {abstract} avanzar(Tablero tablero):Fase
+        + alFinalizar(Juego juego):void
+}
+
+class FaseEmergencia extends Fase {
+        + alFinalizar(Juego juego):void
+}
+
+class FaseJugador extends Fase {
+        + mover(Tablero tablero, Posicion origen, Direccion direccion, int distancia):void
+        + atacar(Tablero tablero, Posicion origen, Posicion objetivo):void
+        + deshacerMovimiento(Tablero tablero, Posicion posicionActual):void
+}
+
+class FaseResolucion extends Fase {
+        + alFinalizar(Juego juego):void
+}
+
+class FaseVek extends Fase {
+        - generadorEmergencias:GeneradorEmergencias
+
+        + FaseVek()
+        + FaseVek(posicion:Posicion , vek:Vek )
+        + FaseVek(generadorEmergencias:GeneradorEmergencias )
+}
+
+class Turno {
+        - tablero:Tablero
+        - faseActual:Fase
+
+        + Turno(tablero:Tablero )
+        + Turno(tablero:Tablero,faseVek:FaseVek)
+        + avanzarFase():void
+        + avanzarFase(juego:Juego ):void
+        + mover(origen:Posicion , direccion:Direccion , distancia:int ):void
+        + atacar(origen:Posicion , objetivo:Posicion ):void
+        + deshacerMovimiento(posicionActual:Posicion ):void
+}
+
+interface Atacante {
+        + atacar(origen:Posicion , objetivo:Posicion , tablero:Tablero ):void
+}
+
+interface Contaminable {
+        + contaminar():void
+}
+
+interface DeshaceMovimiento {
+        + deshacerMovimientoDesde(casillaActual:Casilla , tablero:Tablero ):void
+}
+
+interface Movible {
+        + moverDesde(origen:Casilla , direccion:Direccion , distancia:int , tablero:Tablero ):void
+}
+
+interface EstadoContaminacion {
+        + contaminar(unidad:Unidad ):void
+        + contaminarPorAcido(unidad:Unidad ):void
+        + recibirDanio(unidad:Unidad , danio:int , casillaActual:Casilla ):void
+        + estaContaminado():boolean
+}
+
+class ContaminadoPorAcido implements EstadoContaminacion {}
+
+class ContaminadoPorLuciernaga implements EstadoContaminacion {}
+
+class NoContaminado implements EstadoContaminacion {}
+
+abstract class Arma {
+        # danio:int
+
+        + {abstract} ejecutarAtaque(origen:Posicion , objetivo:Posicion , tablero:Tablero ):void
+        + getDanio():int
+        # direccionesOrtogonales():List<Direccion>
+
+}
+
+class Arco extends Arma {
+        + Arco()
+}
+
+class DisparoCanion extends Arma {
+        + DisparoCanion()
+}
+
+class Punio extends Arma {
+        + Punio()
+}
+
+interface Estado {
+        + mover(mech:Mech , origen:Casilla , direccion:Direccion , distancia:int , tablero:Tablero ):void
+        + atacar(mech:Mech , arma:Arma , origen:Posicion , objetivo:Posicion , tablero:Tablero ):void
+        + deshacerMovimiento(mech:Mech , casillaActual:Casilla , tablero:Tablero ):void
+
+
+}
+
+class Finalizado implements Estado {}
+
+class InicioTurno implements Estado {}
+
+class Movido implements Estado {
+        - posicionAnterior:Posicion
+        - contaminacionAnterior:EstadoContaminacion
+
+        +Movido()
+}
+
+class MovimientoDeshecho implements Estado {}
+
+interface FabricaMech {
+        + crear():Mech
+}
+
+class FabricaCombate implements FabricaMech {}
+
+class FabricaCanion implements FabricaMech {}
+
+class FabricaArtilleria implements FabricaMech {}
+
+class Mech extends Unidad implements DeshaceMovimiento, Atacante {
+        - arma:Arma
+        - estado:Estado
+
+        + Mech(vidaMax:int , movimiento:int , arma:Arma )
+        + cambiarEstado(estado:Estado ):void
+        + registrarMovimientoDesde(posicion:Posicion ):void
+        + moverDesde(origen:Casilla , direccion:Direccion , distancia:int , tablero:Tablero ):void
+        + ejecutarDesplazamiento(origen:Casilla , direccion:Direccion , distancia:int , tablero:Tablero ):void
+        + verificarAtaqueEnAgua():void
+        + aceptar(visitante:VisitanteDeAcciones ):void
+        + reiniciarTurno():void
+
+
+abstract class Vek extends Unidad implements Atacante {
+        # danio:int
+        - reglasPrioridad:List<ReglaIA>
+
+        # Vek(vidaMax:int , rangoDeMovimiento:int , danio:int )
+        # direccionesOrtogonales():List<Direccion>
+        + ejecutarTurnoIA(posicionActual:Posicion , tablero:Tablero ):void
+        + obtenerDesplazamientosValidos(origen:Posicion , tablero:Tablero ):List<Desplazamiento>
+        + alExplorarAgua(explorador:ExploradorMovimientoVek , casillaActual:Casilla , tablero:Tablero ):void
+        + alExplorarAcido(explorador:ExploradorMovimientoVek , casillaActual:Casilla , tablero:Tablero ):void
+        + obtenerCasillasAtacablesDesde(origen:Posicion , tablero:Tablero ):List<Posicion>
+        # calcularObjetivoEn(origen:Posicion , direccion:Direccion , tablero:Tablero ):Posicion
+        + amenazaDesde(origen:Posicion , direccion:Direccion , objetivo:Posicion ,tablero:Tablero ):boolean
+        + resolverAtaque(posicionActual:Posicion , direccion:Direccion , tablero:Tablero ):void
+        + caerAlAguaEn(casilla:Casilla ):void
+        + aceptar(visitante:VisitanteDeAcciones ):void
+
+}
+
+class Saltador extends Vek {
+        + Saltador()
+}
+
+class Luciernaga extends Vek {
+        + Luciernaga()
+        + atacar(origen:Posicion , objetivo:Posicion , tablero:Tablero ):void
+        + resolverAtaque(posicionActual:Posicion , direccion:Direccion , tablero:Tablero ):void
+        # calcularObjetivoEn(origen:Posicion , direccion:Direccion , tablero:Tablero ):Posicion
+        + amenazaDesde(origen:Posicion , direccion:Direccion , objetivo:Posicion , tablero:Tablero ):boolean
+}
+
+class Avispon extends Vek {
+        + Avispon()
+        + contaminarPorAcido():void
+        + caerAlAguaEn(casilla:Casilla ):void
+        + alExplorarAgua(explorador:ExploradorMovimientoVek , casillaActual:Casilla , tablero:Tablero ):void
+        + alExplorarAcido(explorador:ExploradorMovimientoVek , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class AtaqueAnunciado {
+        - atacante:Vek
+        - direccion:Direccion
+
+        + AtaqueAnunciado(atacante:Vek , direccion:Direccion )
+        + amenazaA(posicionObjetivo:Posicion , tablero:Tablero ):boolean
+        + resolver(tablero:Tablero ):void
+}
+
+interface ReglaIA {
+        + evaluar(Vek vek, Posicion origen, Tablero tablero):AccionIA
+}
+
+abstract class ReglaAtacar extends VisitanteDeAcciones implements ReglaIA {
+        - desplazamientoActual:Desplazamiento
+        - objetivoActual:Posicion
+        - accionEncontrada:AccionIA
+
+        + confirmarObjetivo():void
+}
+
+class ReglaAcercarseAEdificio implements ReglaIA {
+        + distanciaAlEdificioMasCercano(posicion:Posicion , edificios:List<Posicion> ):int
+}
+
+class ReglaAtacarEdificio extends ReglaAtacar {
+        + visitar(destruible:Destruible ):void
+}
+
+class ReglaAtacarMech extends ReglaAtacar {
+        + visitar(mech:Mech ):void
+}
+
+interface AccionIA {
+        + ejecutar(vek:Vek , tablero:Tablero ):void
+        + aceptarCandidata(candidata:AccionIA ):AccionIA
+        + resolverCon(regla:ReglaIA , vek:Vek , origen:Posicion , tablero:Tablero ):AccionIA
+}
+
+class AccionNula implements AccionIA {}
+
+class AccionMover implements AccionIA {
+        # desplazamiento:Desplazamiento
+
+        + AccionMover(desplazamiento:Desplazamiento )
+}
+
+class AccionAtacar extends AccionMover {
+        - objetivoAtaque:Posicion
+
+        + AccionAtacar(desplazamiento:Desplazamiento , objetivoAtaque:Posicion )
+        + ejecutar(vek:Vek , tablero:Tablero ):void
+}
+
+class DisparoAcido extends VisitanteDeTablero {
+        - danio:int
+
+        + DisparoAcido(danio:int )
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+abstract class Unidad extends Ocupante implements Movible, Contaminable {
+        - vidaMax: int
+        # rangoDeMovimiento: int
+        # vidaActual: int
+        # estadoContaminacion: EstadoContaminacion
+
+        # Unidad(vidaMax:int , rangoDeMovimiento:int )
+        + equals(o:Object ):boolean
+        + hashCode():int
+        + aceptar(visitante:VisitanteDeTablero , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + aplicarDanio(danio:int , casillaActual:Casilla ):void
+        + verificarRangoDeMovimiento(distancia:int ):void
+        + suVidaEsIgualA(comparacion:int ):boolean
+        + registrarMovimientoDesde(posicion:Posicion ):void
+        + contaminarPorAcido():void
+        + recibirDanio(danio:int , casillaActual:Casilla ):void
+        + validarEmergencia():void
+        + agregarCandidataParaEmergenciaA(posicion:Posicion , posiciones:List<Posicion> ):void
+        + reaccionarAlTerreno(terreno:Terreno , casilla:Casilla ):void
+        + caerAlAguaEn(casilla:Casilla ):void
+        + verificarAtaqueEn(terreno:Terreno ):void
+        + verificarAtaqueEnAgua():void
+
+}
+
+abstract class VisitanteDeAcciones {
+        + visitar(mech:Mech ):void
+        + visitar(vek:Vek ):void
+        + visitar(sinOcupante:SinOcupante ):void
+        + visitar(destruible:Destruible ):void
+        + visitar(montania:Montania ):void
+}
+
+class AtaqueDesdeCasilla extends VisitanteDeAcciones {
+        - origen:Posicion
+        - objetivo:Posicion
+        - tablero:Tablero
+        - terreno:Terreno
+
+        + AtaqueDesdeCasilla()
+        + visitar(mech:Mech ):void
+        + visitar(vek:Vek ):void
+        + visitar(sinOcupante:SinOcupante ):void
+        + visitar(destruible:Destruible ):void
+        + visitar(montania:Montania ):void
+}
+
+class ContadorMechs extends VisitanteDeAcciones {
+        - cantidad:int
+
+        + visitar(mech:Mech ):void
+        + cantidad():int
+}
+
+class ContaminarOcupante extends VisitanteDeAcciones {
+        - contaminar(contaminable:Contaminable ):void
+        + visitar(mech:Mech ):void
+        + visitar(vek:Vek ):void
+        + visitar(sinOcupante:SinOcupante ):void
+        + visitar(destruible:Destruible ):void
+        + visitar(montania:Montania ):void
+
+}
+
+class DeshacerMovimientoDesdeCasilla extends VisitanteDeAcciones {
+        - casillaActual:Casilla
+        - tablero:Tablero
+
+        + DeshacerMovimientoDesdeCasilla(casillaActual:Casilla ,tablero:Tablero )
+        + visitar(mech:Mech ):void
+        + visitar(vek:Vek ):void
+        + visitar(sinOcupante:SinOcupante ):void
+        + visitar(destruible:Destruible ):void
+        + visitar(montania:Montania ):void
+}
+
+class EjecutarTurnoVek extends VisitanteDeAcciones {
+         - posicionActual:Posicion
+         - tablero:Tablero
+         - veksEfectuados:List<Vek>
+
+         + EjecutarTurnoVek(posicionActual:Posicion , tablero:Tablero , veksEfectuados:List<Vek> )
+         + visitar(vek:Vek):void
+}
+
+class MoverDesdeCasilla extends VisitanteDeAcciones {
+         - origen:Casilla
+         - direccion:Direccion
+         - distancia:int
+         - tablero:Tablero
+
+         + MoverDesdeCasilla(origen:Casilla ,direccion:Direccion ,distancia:int ,tablero:Tablero )
+         + mover(movible:Movible ):void
+         + visitar(mech:Mech ):void
+         + visitar(vek:Vek ):void
+         + visitar(sinOcupante:SinOcupante ):void
+         + visitar(destruible:Destruible ):void
+         + visitar(montania:Montania ):void
+
+}
+
+class ReiniciarTurnoMech extends VisitanteDeAcciones {
+        + visitar(mech:Mech ):void
+}
+
+abstract class VisitanteDeTablero {
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class Proyectil extends VisitanteDeTablero {
+        - direccion:Direccion
+        - impacto:VisitanteDeTablero
+
+        + Proyectil(direccion:Direccion , impacto:VisitanteDeTablero )
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+
+}
+
+class LineaDeTiro extends VisitanteDeTablero {
+        - direccion:Direccion
+        - posicionActual:Posicion
+        - casillasValidas:List<Posicion>
+
+        + LineaDeTiro(origen:Posicion , direccion:Direccion )
+        + explorarEn(Tablero tablero):void
+        + destinoFinal():Posicion
+        + alcanzaA(Posicion objetivo):boolean
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class ImpactoDeEmpuje extends VisitanteDeTablero {
+        - origen:Casilla
+
+        + ImpactoDeEmpuje(origen:Casilla)
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+
+}
+
+class Golpe extends VisitanteDeTablero {
+        - danio:int
+        - direccion:Direccion
+
+        + Golpe(danio:int , direccion:Direccion )
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class ExploradorMovimientoVek extends VisitanteDeTablero {
+        - vek:Vek
+        - origen:Posicion
+        - direccion:Direccion
+        - rangoMax:int
+        - movimientos:List<Desplazamiento>
+        - distanciaActual:int
+
+        + ExploradorMovimientoVek(vek:Vek , origen:Posicion , direccion:Direccion , rangoMax:int , movimientos:List<Desplazamiento>)
+        + explorarDesde(posicionActual:Posicion , tablero:Tablero ):void
+        + aceptarPasoYContinuar(casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class ExploradorMovimientoMech extends VisitanteDeTablero {
+        - direccion:Direccion
+        - posicionActual:Posicion
+        - pasosRestantes:int
+        - alcanzables:List<Posicion>
+
+        + ExploradorMovimientoMech(origen:Posicion , direccion:Direccion , rango:int , alcanzables:List<Posicion> )
+        + explorarEn(tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class Empuje extends VisitanteDeTablero {
+        - direccion:Direccion
+
+        + Empuje(direccion:Direccion )
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class EmergenciaVek extends VisitanteDeTablero {
+        - vekAEmerger:Vek
+
+        + EmergenciaVek(vek:Vek)
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class Disparo extends VisitanteDeTablero {
+        - danio:int
+
+        + Disparo(danio:int)
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+
+class DesplazamientoUnidad extends VisitanteDeTablero {
+        - origen:Casilla
+        - unidad:Unidad
+        - direccion:Direccion
+        - pasosRestantes:int
+
+        + DesplazamientoUnidad(origen:Casilla , unidad:Unidad , direccion:Direccion , distancia:int )
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+
+}
+
+class DanioPorColision extends VisitanteDeTablero {
+        + visitar(unidad:Unidad , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(sinOcupante:SinOcupante , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+        + visitar(destruible:Destruible , terreno:Terreno , casillaActual:Casilla ,tablero:Tablero ):void
+        + visitar(montania:Montania , terreno:Terreno , casillaActual:Casilla , tablero:Tablero ):void
+}
+@enduml
