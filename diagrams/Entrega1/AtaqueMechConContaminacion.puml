@@ -1,6 +1,9 @@
 
 @startuml
 skinparam sequenceMessageAlign center
+
+title Ataque con Mech Cañón: disparo de proyectil e impacto contra una Luciérnaga
+
 skinparam roundcorner 5
 skinparam shadowing false
 skinparam defaultFontSize 13
